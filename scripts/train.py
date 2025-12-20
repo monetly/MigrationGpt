@@ -152,7 +152,7 @@ def prepare_training_data(
     model = AutoModelForCausalLM.from_pretrained(
         model_name_or_path,
         trust_remote_code=True,
-        torch_dtype=torch.bfloat16,
+        dtype=torch.bfloat16,
     )
 
     # Resize embeddings if needed

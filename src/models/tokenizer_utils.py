@@ -86,12 +86,12 @@ def replace_qwen_vocabulary(
     trust_remote_code: bool = True,
 ) -> tuple[PreTrainedTokenizerBase, int]:
     """Completely replace Qwen tokenizer vocabulary with H3 tokens.
-    
+
     This creates a new tokenizer where the vocabulary consists only of:
     - H3 location tokens (e.g., <H3:86...>)
     - Special tokens from the original tokenizer (if keep_special_tokens=True)
     - Additional special tokens for the migration modeling task
-    
+
     Args:
         model_name_or_path: Path to the base Qwen model
         h3_tokens: List of H3 token strings to include in vocabulary
@@ -99,7 +99,7 @@ def replace_qwen_vocabulary(
         keep_special_tokens: Whether to keep the original special tokens
         additional_special_tokens: Extra special tokens to add
         trust_remote_code: Whether to trust remote code for loading tokenizer
-    
+
     Returns:
         tuple: (new_tokenizer, vocabulary_size)
     """
@@ -159,10 +159,10 @@ def create_h3_only_tokenizer(
     unk_token: str = "[UNK]",
 ) -> PreTrainedTokenizerBase:
     """Create a minimal tokenizer with only H3 tokens and special tokens.
-    
+
     This creates a character-level tokenizer optimized for trajectory data,
     where the primary tokens are H3 location indices.
-    
+
     Args:
         h3_tokens: List of H3 token strings
         save_dir: Directory to save the tokenizer
@@ -170,7 +170,7 @@ def create_h3_only_tokenizer(
         eos_token: End of sequence token
         bos_token: Beginning of sequence token
         unk_token: Unknown token
-    
+
     Returns:
         The created tokenizer
     """

@@ -16,7 +16,12 @@ def clean_and_resample(groups: dict, interval_hours: int = 2) -> dict:
             resample_groups[bird_id] = df_clean
             continue
 
-        times = df_clean["datetime"].to_numpy().astype("datetime64[ns]").astype(np.int64)
+        times = (
+            df_clean["datetime"]
+            .to_numpy()
+            .astype("datetime64[ns]")
+            .astype(np.int64)
+        )
 
         keep_mask = np.zeros(len(times), dtype=bool)
 

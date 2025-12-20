@@ -65,7 +65,7 @@ def load_model_and_tokenizer(
     model = AutoModelForCausalLM.from_pretrained(
         str(model_dir),
         trust_remote_code=True,
-        torch_dtype=torch.float16 if device == "cuda" else torch.float32,
+        dtype=torch.float16 if device == "cuda" else torch.float32,
     )
 
     # Resize embeddings if needed

@@ -17,7 +17,9 @@ def load_source_dataset(csv_path: str) -> pl.DataFrame:
         )
     elif "timestamp" in df.columns and "datetime" not in df.columns:
         df = df.with_columns(
-            pl.col("timestamp").str.strptime(pl.Datetime, strict=False).alias("datetime")
+            pl.col("timestamp")
+            .str.strptime(pl.Datetime, strict=False)
+            .alias("datetime")
         )
 
     return df
