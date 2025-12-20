@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>鸟类迁徙建模：QWEN + 混合编码 Pipeline</title>
+    
+    <!-- Tailwind CSS for Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- MathJax for Formulas -->
+    <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']]
+      }
+    };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+
+    <!-- Mermaid for Diagrams -->
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });
+    </script>
+
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; color: #334155; }
+        h1, h2, h3 { color: #0f172a; }
+        .section-card { background: white; border-radius: 12px; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1); margin-bottom: 2rem; padding: 2rem; border: 1px solid #e2e8f0; }
+        pre { background-color: #1e293b; color: #f8fafc; padding: 1rem; border-radius: 0.5rem; overflow-x: auto; font-size: 0.875rem; margin-top: 1rem; margin-bottom: 1rem; }
+        code { font-family: 'Menlo', 'Monaco', 'Courier New', monospace; }
+        .inline-code { background-color: #f1f5f9; color: #ef4444; padding: 0.2rem 0.4rem; border-radius: 0.25rem; font-size: 0.9em; }
+        table { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+        th, td { border: 1px solid #cbd5e1; padding: 0.75rem; text-align: left; }
+        th { background-color: #f1f5f9; font-weight: 600; }
+        .mermaid { display: flex; justify-content: center; margin: 2rem 0; }
+    </style>
+</head>
+<body class="p-6 md:p-12 max-w-5xl mx-auto">
+
+    <!-- Header -->
+    <header class="text-center mb-12">
+        <div class="inline-block p-3 rounded-full bg-blue-100 text-blue-600 mb-4 text-4xl">🦅</div>
+        <h1 class="text-4xl md:text-5xl font-bold mb-4">鸟类迁徙建模技术方案</h1>
+        <p class="text-xl text-slate-500">QWEN + 混合编码 Pipeline</p>
+        
+        <div class="flex flex-wrap justify-center gap-4 mt-6 text-sm font-medium">
+            <span class="bg-slate-200 px-3 py-1 rounded-full">版本: 1.0</span>
+            <span class="bg-indigo-100 text-indigo-700 px-3 py-1 rounded-full">架构: QWEN (Decoder-only)</span>
+            <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">任务: 路径预测 & 记忆量化</span>
+        </div>
+    </header>
+
+    <!-- System Overview -->
+    <section class="section-card">
+        <h2 class="text-2xl font-bold border-b pb-2 mb-4">📊 系统概览</h2>
+        <p class="mb-4">
+            本方案旨在通过高频 GPS 轨迹数据，利用大语言模型（LLM）的序列建模能力，学习鸟类的迁徙行为模式。核心创新在于构建了包含<strong>离散空间 Token</strong>与<strong>连续时空特征</strong>的<strong>混合 Embedding</strong>，并通过计算困惑度（Perplexity）来量化个体的迁徙记忆强度。
+        </p>
+
+        <h3 class="text-lg font-semibold mt-6 mb-2 text-center text-slate-600">核心流程图</h3>
+        <div class="mermaid">
+            graph TD
+            A[原始 GPS 数据] --> B(数据清洗 & 排序)
+            B --> C(轨迹重采样 >2h)
+            C --> D{特征提取}
+            
+            D --> E[H3 离散编码]
+            D --> F[原始经纬度 Norm]
+            D --> G[多尺度位移统计]
+            D --> H[时间周期编码 Sin/Cos]
+            
+            E --> I[Embedding: H3 Token]
+            F --> J[Embedding: Geo MLP]
+            G --> K[Embedding: Dist MLP]
+            H --> L[Embedding: Time MLP]
+            
+            I & J & K & L --> M((特征融合 +))
+            M --> N[QWEN 自回归模型]
+            N --> O[预测下一个 H3 格子]
+            N --> P[计算验证集困惑度]
+            P --> Q[聚类分析: 强/弱记忆群体]
+            
+            style M fill:#dbeafe,stroke:#2563eb,stroke-width:2px
+            style N fill:#d1fae5,stroke:#059669,stroke-width:2px
+            style Q fill:#fce7f3,stroke:#db2777,stroke-width:2px
+        </div>
+    </section>
+
+    <!-- Step 1 & 2: Data Processing -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <section class="section-card">
+            <h2 class="text-xl font-bold mb-4 flex items-center"><span class="bg-gray-800 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">1</span> 数据清洗</h2>
+            <ul class="list-disc pl-5 space-y-2 text-sm md:text-base">
+                <li><strong>时间排序:</strong> 确保序列严格按时间戳递增。</li>
+                <li><strong>异常剔除:</strong> 去除无效经纬度、GPS 漂移点。</li>
+                <li><strong>去重:</strong> 去除完全重复的时间戳。</li>
+                <li><strong>物理约束:</strong> 剔除 $v > 150 \text{ km/h}$ 的数据点。</li>
+            </ul>
+            <div class="mt-4 text-xs font-mono bg-slate-100 p-2 rounded">
+                输出: (bird_id, timestamp, lat, lon)
+            </div>
+        </section>
+
+        <section class="section-card">
+            <h2 class="text-xl font-bold mb-4 flex items-center"><span class="bg-gray-800 text-white rounded-full w-8 h-8 flex items-center justify-center mr-3 text-sm">2</span> 轨迹重采样</h2>
+            <p class="mb-2 text-sm">消除采样频率不一致，保留真实间隔。</p>
+            <pre><code>t0 = 第一条记录
+Result = [ (t0, pos0) ]
+For t_curr in records:
+    If t_curr >= t_prev + 2 hours:
+        Result.append((t_curr, pos_curr))
+        t_prev = t_curr</code></pre>
+            <p class="text-sm mt-2">保留 $\Delta t_i = t_i - t_{i-1}$ 用于编码。</p>
+        </section>
+    </div>
+
+    <!-- Features -->
+    <section class="section-card">
+        <h2 class="text-2xl font-bold border-b pb-2 mb-6">🛠️ 特征工程与编码</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- H3 -->
+            <div>
+                <h3 class="text-lg font-bold text-indigo-600 mb-2">3. H3 离散编码</h3>
+                <p class="text-sm mb-2">将地球表面离散化为六边形网格。</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li><strong>工具:</strong> Uber H3</li>
+                    <li><strong>分辨率:</strong> Res 6 或 7</li>
+                    <li><strong>作用:</strong> 作为 Transformer 的 <span class="inline-code">主 Token</span>。</li>
+                </ul>
+            </div>
+
+            <!-- Geo -->
+            <div>
+                <h3 class="text-lg font-bold text-blue-600 mb-2">4. 原始空间信息</h3>
+                <p class="text-sm mb-2">补充离散化丢失的精度。</p>
+                <code class="block w-full bg-slate-100 p-2 rounded text-sm mb-2">lat_norm, lon_norm = normalize(lat, lon)</code>
+                <p class="text-sm">输入到 <span class="inline-code">MLP_geo</span>。</p>
+            </div>
+
+            <!-- Dist -->
+            <div>
+                <h3 class="text-lg font-bold text-emerald-600 mb-2">5. 多尺度位移统计</h3>
+                <p class="text-sm mb-2">捕捉短/中期运动模式。</p>
+                <div class="text-sm bg-slate-50 p-2 rounded border border-slate-200">
+                    $$ d1_i = \text{Haversine}(pos_i, pos_{i-1}) $$
+                    $$ d3_i = \text{Haversine}(pos_i, pos_{i-3}) $$
+                </div>
+            </div>
+
+            <!-- Time -->
+            <div>
+                <h3 class="text-lg font-bold text-amber-600 mb-2">6. 时间周期编码</h3>
+                <p class="text-sm mb-2">不预测时间，仅作条件变量。</p>
+                <ul class="list-disc pl-5 text-sm space-y-1">
+                    <li><strong>年周期:</strong> Sin/Cos (Seasonality)</li>
+                    <li><strong>日周期:</strong> Sin/Cos (Circadian)</li>
+                    <li><strong>间隔:</strong> $\Delta t$ Clamping</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fusion & Model -->
+    <section class="section-card border-l-4 border-indigo-500">
+        <h2 class="text-2xl font-bold mb-4">7. 特征融合 (Core Mechanism)</h2>
+        <p class="mb-4">为序列中的每个时间步 $t$ 构造融合 Embedding $X_i$。</p>
+        
+        <div class="overflow-x-auto">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Embedding 类型</th>
+                        <th>来源</th>
+                        <th>处理方式</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>主 Token</strong></td>
+                        <td>H3 Index</td>
+                        <td><span class="inline-code">nn.Embedding(vocab, dim)</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>空间 Embed</strong></td>
+                        <td>Lat/Lon</td>
+                        <td><span class="inline-code">MLP_geo([lat, lon])</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>运动 Embed</strong></td>
+                        <td>Distances</td>
+                        <td><span class="inline-code">MLP_dist([d1, d3])</span></td>
+                    </tr>
+                    <tr>
+                        <td><strong>时间 Embed</strong></td>
+                        <td>Time/Delta</td>
+                        <td><span class="inline-code">MLP_time([sin, cos, dt])</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="mt-6 p-4 bg-indigo-50 rounded-lg text-center">
+            <p class="text-sm text-indigo-800 font-semibold mb-2">最终输入向量 (逐元素相加)</p>
+            <div class="text-lg md:text-xl">
+                $$ X_i = \text{Embed}_{H3}(h3_i) + \text{MLP}_{geo} + \text{MLP}_{dist} + \text{MLP}_{time} $$
+            </div>
+        </div>
+    </section>
+
+    <section class="section-card">
+        <h2 class="text-2xl font-bold border-b pb-2 mb-4">🧠 QWEN 模型训练</h2>
+        <div class="flex flex-col md:flex-row gap-8">
+            <div class="flex-1">
+                <h3 class="font-bold mb-2">模型配置</h3>
+                <ul class="list-disc pl-5 space-y-2">
+                    <li><strong>架构:</strong> QWEN Decoder-only Transformer</li>
+                    <li><strong>Attention:</strong> Causal Self-Attention (自回归)</li>
+                    <li><strong>输入:</strong> 融合序列 $X_{\le t}$</li>
+                    <li><strong>上下文窗口:</strong> 512 或 1024</li>
+                </ul>
+            </div>
+            <div class="flex-1">
+                <h3 class="font-bold mb-2">训练目标</h3>
+                <p class="mb-2">预测下一个位置的 H3 Token 概率分布：</p>
+                <div class="bg-slate-100 p-2 rounded text-center mb-2">
+                    $$ P(H_{t+1} | X_{\le t}) $$
+                </div>
+                <p><strong>Loss:</strong> Cross Entropy Loss (仅针对 H3 Token)。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Evaluation -->
+    <section class="section-card bg-gradient-to-br from-white to-slate-50">
+        <h2 class="text-2xl font-bold border-b pb-2 mb-4">📉 评估与应用：困惑度分析</h2>
+        
+        <div class="mb-6">
+            <p class="mb-2"><strong>困惑度 (Perplexity)</strong> 是衡量模型对个体轨迹“惊讶程度”的指标，作为<strong>迁徙记忆强度</strong>的量化代理。</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
+                <div class="bg-white p-4 rounded shadow-sm border">
+                    <h4 class="font-bold text-gray-500 text-xs uppercase tracking-wider">Step 1: 负对数似然 (NLL)</h4>
+                    <div class="py-2">
+                        $$ \text{NLL}_{bird} = \frac{1}{N} \sum - \log P(H_{t+1} | \text{past}) $$
+                    </div>
+                </div>
+                <div class="bg-white p-4 rounded shadow-sm border">
+                    <h4 class="font-bold text-gray-500 text-xs uppercase tracking-wider">Step 2: 困惑度 (PPL)</h4>
+                    <div class="py-2">
+                        $$ \text{Perplexity}_{bird} = \exp(\text{NLL}_{bird}) $$
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+            <div class="p-4 bg-green-50 border border-green-200 rounded-lg">
+                <h4 class="font-bold text-green-800 mb-1">PPL 低 (Low Perplexity)</h4>
+                <p class="text-sm text-green-700">轨迹规律性强，高度可预测。</p>
+                <p class="text-xs text-green-600 mt-2">→ 强记忆 / 经验丰富</p>
+            </div>
+            <div class="p-4 bg-red-50 border border-red-200 rounded-lg">
+                <h4 class="font-bold text-red-800 mb-1">PPL 高 (High Perplexity)</h4>
+                <p class="text-sm text-red-700">轨迹随机性大，难以预测。</p>
+                <p class="text-xs text-red-600 mt-2">→ 弱记忆 / 迷航 / 年幼</p>
+            </div>
+        </div>
+
+        <h3 class="text-lg font-bold mb-2">聚类分析</h3>
+        <p class="text-sm mb-4">使用 <strong>K-means (k=2)</strong> 或 <strong>DBSCAN</strong> 将群体分为“强记忆组”与“弱记忆组”，并结合生物学特征（年龄、性别）进行关联分析。</p>
+    </section>
+
+    <!-- Footer -->
+    <footer class="text-center text-slate-400 text-sm mt-12 mb-6">
+        <p>&copy; 2023 Bird Migration AI Modeling. Generated for Research Proposal.</p>
+    </footer>
+
+</body>
+</html>
