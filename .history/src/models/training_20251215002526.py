@@ -6,7 +6,6 @@ import json
 import math
 from dataclasses import asdict, dataclass
 from pathlib import Path
-from typing import Dict, List, Sequence
 
 import numpy as np
 import polars as pl
@@ -67,7 +66,7 @@ class LLaMAFactoryTrainConfig:
         return asdict(self)
 
 
-def _collect_csv_paths(csv_path: str | Path) -> List[Path]:
+def _collect_csv_paths(csv_path: str | Path) -> list[Path]:
     path = Path(csv_path).expanduser()
     if path.is_file():
         return [path]
@@ -82,7 +81,7 @@ def _collect_csv_paths(csv_path: str | Path) -> List[Path]:
 def load_resampled_dataframe(csv_path: str | Path, interval_hours: int = 2) -> pl.DataFrame:
     """Load a single CSV or an entire directory of CSVs and run the resampling pipeline."""
 
-    frames: List[pl.DataFrame] = []
+    frames: list[pl.DataFrame] = []
     for path in _collect_csv_paths(csv_path):
         df = run_pipeline(str(path), interval_hours=interval_hours)
         if df.is_empty():
@@ -238,7 +237,7 @@ def compute_perplexity_by_bird(
     model.to(device)
 
     pad_id = dataset.tokenizer.pad_token_id
-    stats: Dict[str, Dict[str, float]] = {}
+    stats: dict[str, dict[str, float]] = {}
 
     for start in range(0, len(dataset), batch_size):
         idxs = list(range(start, min(len(dataset), start + batch_size)))

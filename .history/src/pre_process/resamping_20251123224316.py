@@ -1,5 +1,6 @@
-import pandas as pd
 from datetime import timedelta
+
+import pandas as pd
 
 # def clean_and_resample(groups, freq_hours=2):
 #     resampled_groups = {}
@@ -47,8 +48,6 @@ from datetime import timedelta
 #         resampled_groups[bird_id] = new_df.reset_index(drop=True)
 
 #     return resampled_groups
-import pandas as pd
-from datetime import timedelta
 
 def clean_and_resample(groups, freq_hours=2):
     resampled_groups = {}

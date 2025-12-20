@@ -1,3 +1,50 @@
-data/LifeTrack White Stork SW Germany_2016-2023-gps.csv/*
+# General
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.DS_Store
+Thumbs.db
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+
+# IDEs and Editors
+.vscode/
+.idea/
+.history/
+*.swp
+*.swo
+
+# Testing and Linting
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Project Specific - Data and Results
 data/
-LLaMA-Factory/
+results/
+outputs/
+checkpoints/
+wandb/
+
+# Jupyter Notebooks
+.ipynb_checkpoints
+# Ignore experimental/unused notebooks
+main1.ipynb
+
+# Unused/Legacy files
+require.html
+bird_Class.txt
+
+# Logs
+*.log

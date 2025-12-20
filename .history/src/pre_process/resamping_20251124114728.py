@@ -1,18 +1,17 @@
-import pandas as pd
-from datetime import timedelta
 import numpy as np
+
 
 def clean_and_resample(groups:dict, interval_hours=2):
     resample_groups = {}
-    
+
     # 预先计算间隔的纳秒数 (Pandas/Numpy 时间戳底层通常是 ns)
-    interval_ns = interval_hours * 3600 * 1_000_000_000 
+    interval_ns = interval_hours * 3600 * 1_000_000_000
 
     for bird_id, df in groups.items():
         # 1. 数据清洗
         df = df.dropna(subset=["datetime", "location-long", "location-lat"])
         df = df.sort_values("datetime").reset_index(drop=True)
-        
+
         if len(df) == 0:
             resample_groups[bird_id] = df
             continue
@@ -20,14 +19,14 @@ def clean_and_resample(groups:dict, interval_hours=2):
         # 2. 获取 datetime 列的底层 numpy 数组
         # 转换为 int64 (纳秒) 方便比较
         times = df["datetime"].values.astype(np.int64)
-        
+
         # 3. 在 Numpy 数组上通过布尔索引标记要保留的行
         keep_mask = np.zeros(len(times), dtype=bool)
-        
+
         if len(times) > 0:
             last_kept_time = times[0]
             keep_mask[0] = True # 保留第一条
-            
+
             # 使用 range 循环 numpy 数组
             for i in range(1, len(times)):
                 current_time = times[i]

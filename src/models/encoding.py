@@ -4,13 +4,12 @@ from __future__ import annotations
 
 import json
 import math
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
-from typing import Iterable, Iterator, List, Sequence
 
 import polars as pl
-import torch
 from torch.utils.data import Dataset
 from transformers import PreTrainedTokenizerBase
 
@@ -208,8 +207,8 @@ def _format_record(row: dict) -> str:
 def _build_sequence_windows(
     feature_df: pl.DataFrame,
     config: SequenceWindowConfig,
-) -> List[SequenceWindow]:
-    windows: List[SequenceWindow] = []
+) -> list[SequenceWindow]:
+    windows: list[SequenceWindow] = []
     if feature_df.is_empty():
         return windows
 

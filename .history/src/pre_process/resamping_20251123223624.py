@@ -1,5 +1,3 @@
-import pandas as pd
-from datetime import timedelta
 
 # def clean_and_resample(groups, freq_hours=2):
 #     resampled_groups = {}
