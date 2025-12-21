@@ -72,7 +72,7 @@ def create_boxplot(
     fig, ax = plt.subplots(figsize=(12, 6))
 
     species_names = species_groups[species_col].to_list()
-    perplexity_lists = [p.to_list() for p in species_groups["perplexities"].to_list()]
+    perplexity_lists = [p.to_list() for p in species_groups["perplexities"]]
 
     bp = ax.boxplot(perplexity_lists, labels=species_names, patch_artist=True)
 
@@ -111,7 +111,7 @@ def create_violin_plot(
     fig, ax = plt.subplots(figsize=(12, 6))
 
     species_names = species_groups[species_col].to_list()
-    perplexity_lists = [p.to_list() for p in species_groups["perplexities"].to_list()]
+    perplexity_lists = [p.to_list() for p in species_groups["perplexities"]]
 
     parts = ax.violinplot(perplexity_lists, positions=range(len(species_names)), showmeans=True, showmedians=True)
 
@@ -228,7 +228,7 @@ def create_comparison_summary(
     ]).sort("mean_ppl")
 
     species_names = species_groups[species_col].to_list()
-    perplexity_lists = [p.to_list() for p in species_groups["perplexities"].to_list()]
+    perplexity_lists = [p.to_list() for p in species_groups["perplexities"]]
     means = species_groups["mean_ppl"].to_list()
     stds = species_groups["std_ppl"].to_list()
     counts = species_groups["count"].to_list()

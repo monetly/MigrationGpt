@@ -47,6 +47,10 @@ def calculate_bird_durations(csv_files: list[Path]) -> pl.DataFrame:
             ignore_errors=True,
         )
 
+        # Ensure ID is string to avoid schema mismatch during concat
+        if "individual-local-identifier" in df.columns:
+            df = df.with_columns(pl.col("individual-local-identifier").cast(pl.Utf8))
+
         # Parse timestamp to datetime
         if "timestamp" in df.columns:
             df = df.with_columns(
@@ -148,6 +152,41 @@ def stream_filter_and_write(
     return total_records
 
 
+def get_unified_schema(csv_files: list[Path]) -> pl.Schema:
+    """Get the union of all schemas from CSV files."""
+    unified_schema = pl.Schema()
+    
+    print("  Scanning files for schema unification...")
+    for file_path in csv_files:
+        try:
+            # Read a sample to infer schema
+            s = pl.read_csv(
+                file_path, 
+                n_rows=1000, 
+                ignore_errors=True,
+                infer_schema_length=1000
+            ).schema
+            
+            for name, dtype in s.items():
+                if name not in unified_schema:
+                    unified_schema[name] = dtype
+                else:
+                    current_dtype = unified_schema[name]
+                    if current_dtype != dtype:
+                        # Simple type promotion
+                        if current_dtype in (pl.Int64, pl.Int32) and dtype in (pl.Float64, pl.Float32):
+                            unified_schema[name] = pl.Float64
+                        elif current_dtype in (pl.Float64, pl.Float32) and dtype in (pl.Int64, pl.Int32):
+                            pass # Keep Float
+                        elif current_dtype != dtype:
+                            # Fallback to String for other mismatches
+                            unified_schema[name] = pl.Utf8
+        except Exception:
+            pass
+            
+    return unified_schema
+
+
 def stream_filter_to_parquet(
     csv_files: list[Path],
     valid_birds: list[str],
@@ -163,6 +202,16 @@ def stream_filter_to_parquet(
     writer = None
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
+    # Get unified schema first to ensure consistency
+    unified_schema = get_unified_schema(csv_files)
+    
+    # Ensure datetime is in schema (it's created from timestamp)
+    if "datetime" not in unified_schema:
+        unified_schema["datetime"] = pl.Datetime("us")
+
+    # Create a list of columns to select in order
+    final_columns = sorted(unified_schema.names())
+
     try:
         for csv_file in csv_files:
             print(f"  Processing: {csv_file.name}")
@@ -173,6 +222,10 @@ def stream_filter_to_parquet(
                 infer_schema_length=100000,
                 ignore_errors=True,
             )
+
+            # Ensure ID is string to match valid_birds and unified schema
+            if "individual-local-identifier" in df.columns:
+                df = df.with_columns(pl.col("individual-local-identifier").cast(pl.Utf8))
 
             # Ensure datetime column
             if df.schema.get("datetime") == pl.Utf8:
@@ -191,6 +244,18 @@ def stream_filter_to_parquet(
 
             if not filtered.is_empty():
                 total_records += filtered.height
+
+                # Align schema: Add missing columns and cast types
+                for col_name in final_columns:
+                    if col_name not in filtered.columns:
+                        filtered = filtered.with_columns(
+                            pl.lit(None).cast(unified_schema[col_name]).alias(col_name)
+                        )
+                
+                # Select columns in consistent order and cast to unified types
+                filtered = filtered.select([
+                    pl.col(c).cast(unified_schema[c]) for c in final_columns
+                ])
 
                 # Convert to Arrow table
                 arrow_table = filtered.to_arrow()

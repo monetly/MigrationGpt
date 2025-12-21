@@ -30,5 +30,4 @@ __all__ = [
     "replace_qwen_vocabulary",
     "create_h3_only_tokenizer",
     "compute_perplexity_by_bird",
-    "compute_qwen3_perplexity_by_bird",
 ]
