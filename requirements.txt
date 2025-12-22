@@ -13,8 +13,5 @@ h3==4.3.1
 # 4. 可视化
 folium==0.20.0
 
-# 5. LLaMA-Factory
-git+https://github.com/hiyouga/LLaMA-Factory.git@v0.9.4.dev0#egg=llamafactory[metrics]
-
-# 6. Transformers
+# 5. Transformers
 transformers==4.44.2

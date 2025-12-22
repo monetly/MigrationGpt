@@ -165,7 +165,7 @@ class TelemetryFeatureEngineer:
                 return None
             return latlng_to_cell(lat, lon, resolution)
 
-        return pl.struct(["location-lat", "location-long"]).map_elements(_encode)
+        return pl.struct(["location-lat", "location-long"]).map_elements(_encode, return_dtype=pl.Utf8)
 
     @staticmethod
     def _haversine(
@@ -388,61 +388,6 @@ class MigrationSequenceDataset(Dataset):
         return iter(self._windows)
 
 
-def export_llamafactory_dataset(
-    dataset: MigrationSequenceDataset,
-    *,
-    dataset_dir: str | Path,
-    dataset_name: str = "migration_pt",
-    formatting: Literal["pretrain", "sharegpt"] = "pretrain",
-    system_prompt: str = DEFAULT_SYSTEM_PROMPT,
-    user_prompt: str = DEFAULT_USER_PROMPT,
-) -> tuple[Path, Path]:
-    """Write a LLaMAFactory dataset file + dataset_info.json.
-
-    - ``formatting="pretrain"``: produces ``[{\"text\": \"...\"}, ...]``.
-    - ``formatting="sharegpt"``: produces ShareGPT-style conversations (legacy).
-    """
-
-    output_dir = Path(dataset_dir)
-    output_dir.mkdir(parents=True, exist_ok=True)
-
-    data_path = output_dir / f"{dataset_name}.json"
-    records = []
-    for window in dataset.iter_windows():
-        if formatting == "sharegpt":
-            records.append(
-                {
-                    "conversations": [
-                        {"from": "system", "value": system_prompt},
-                        {"from": "human", "value": user_prompt},
-                        {"from": "gpt", "value": window.text},
-                    ]
-                }
-            )
-        else:
-            records.append({"text": window.text})
-
-    data_path.write_text(json.dumps(records, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    dataset_info_path = output_dir / "dataset_info.json"
-    dataset_info = {}
-    if dataset_info_path.exists():
-        dataset_info = json.loads(dataset_info_path.read_text(encoding="utf-8"))
-
-    dataset_info[dataset_name] = {
-        "file_name": data_path.name,
-        "formatting": formatting,
-        "columns": (
-            {"messages": "conversations"} if formatting == "sharegpt" else {"text": "text"}
-        ),
-    }
-
-    dataset_info_path.write_text(
-        json.dumps(dataset_info, ensure_ascii=False, indent=2),
-        encoding="utf-8",
-    )
-
-    return data_path, dataset_info_path
 
 
 __all__ = [
@@ -452,5 +397,4 @@ __all__ = [
     "encode_row_tokens",
     "TelemetryFeatureEngineer",
     "MigrationSequenceDataset",
-    "export_llamafactory_dataset",
 ]
