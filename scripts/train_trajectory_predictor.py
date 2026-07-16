@@ -324,6 +324,28 @@ def main() -> None:
     parser.add_argument("--output-dir", default="results/trajectory_predictor")
     parser.add_argument("--birdflow-prior", default=None)
     parser.add_argument(
+        "--birdflow-prior-scale",
+        type=float,
+        default=0.04858735157374206,
+        help="Initial coefficient on log BirdFlow S1 probability.",
+    )
+    parser.add_argument(
+        "--fixed-birdflow-prior-scale",
+        action="store_true",
+        help="Keep the log-prior coefficient fixed instead of learning it.",
+    )
+    parser.add_argument(
+        "--sparse-benchmark",
+        default=None,
+        help="Frozen M6 benchmark JSON providing train/calibration/test birds.",
+    )
+    parser.add_argument(
+        "--training-fraction",
+        type=float,
+        default=None,
+        help="Nested M6 training-bird fraction selected for --seed.",
+    )
+    parser.add_argument(
         "--species-column",
         default="individual-taxon-canonical-name",
     )
@@ -385,6 +407,17 @@ def main() -> None:
     parser.add_argument("--device", default="auto")
     parser.add_argument("--seed", type=int, default=42)
     args = parser.parse_args()
+
+    sparse_benchmark: dict[str, Any] | None = None
+    if args.sparse_benchmark is not None:
+        if args.training_fraction is None:
+            raise ValueError("--training-fraction is required with --sparse-benchmark")
+        sparse_benchmark = json.loads(
+            Path(args.sparse_benchmark).read_text(encoding="utf-8")
+        )
+        frozen_split = sparse_benchmark["split"]
+        args.validation_bird_ids = frozen_split["calibration_bird_ids"]
+        args.test_bird_ids = frozen_split["external_test_bird_ids"]
 
     random.seed(args.seed)
     torch.manual_seed(args.seed)
@@ -458,6 +491,28 @@ def main() -> None:
         raise RuntimeError("Training and test birds overlap")
     if set(validation_bird_ids).intersection(test_bird_ids):
         raise RuntimeError("Validation and test birds overlap")
+    if sparse_benchmark is not None:
+        fraction_key = f"{args.training_fraction:.2f}"
+        seed_key = str(args.seed)
+        try:
+            selected_training_birds = sparse_benchmark["nested_training_subsets"][
+                seed_key
+            ][fraction_key]
+        except KeyError as error:
+            raise ValueError(
+                f"M6 benchmark has no subset for seed={seed_key}, "
+                f"fraction={fraction_key}"
+            ) from error
+        unknown_subset = set(selected_training_birds).difference(training_bird_ids)
+        if unknown_subset:
+            raise RuntimeError(
+                f"Frozen training subset is outside the training role: {unknown_subset}"
+            )
+        training_frame = training_frame.filter(
+            pl.col(bird_column).is_in(selected_training_birds)
+        )
+        training_bird_ids = sorted(selected_training_birds)
+        split_strategy = "frozen-m6-nested-train-calibration-test-birds"
     context_mean, context_scale = fit_context_statistics(
         training_frame,
         args.context_columns,
@@ -517,6 +572,8 @@ def main() -> None:
         use_gated_context=args.gated_context,
         birdflow_context_dim=(prior.context_dim if prior is not None else 0),
         use_birdflow_context=args.stage >= 2,
+        birdflow_prior_scale=args.birdflow_prior_scale,
+        learn_birdflow_prior_scale=not args.fixed_birdflow_prior_scale,
     )
     if args.initialize_from is None:
         model = HierarchicalTrajectoryPredictor(config)
@@ -629,6 +686,11 @@ def main() -> None:
         "split_unit": args.split_unit,
         "seed": args.seed,
         "birdflow_prior": args.birdflow_prior,
+        "birdflow_prior_scale_initial": args.birdflow_prior_scale,
+        "birdflow_prior_scale_final": float(
+            torch.nn.functional.softplus(model.birdflow_logit_scale_raw.detach().cpu())
+        ),
+        "learn_birdflow_prior_scale": not args.fixed_birdflow_prior_scale,
         "population_loss_weight": (
             args.population_loss_weight if args.stage == 3 else 0.0
         ),

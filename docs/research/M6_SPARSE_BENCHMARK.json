@@ -1,0 +1,1736 @@
+{
+  "milestone": "M6",
+  "status": "DESIGN_FROZEN_NOT_TRAINED",
+  "created_at": "2026-07-16T16:14:37.803037+00:00",
+  "scientific_question": "Does BirdFlow improve spatial-token prediction as individual tracking training data become scarcer and observation gaps become longer?",
+  "primary_endpoint": "external-test S1 token NLL",
+  "source_commit": "45eb97853a6a9d7d576d88b39ebdbf34df3c6726",
+  "git_dirty_at_generation": true,
+  "inputs": [
+    {
+      "path": "docs/research/M5_ARTIFACT_MANIFEST.json",
+      "bytes": 30852,
+      "sha256": "9eb35d405002cc25cacc9f4310958dc50b3365a5ef6ff939236095c11cdcdb5d"
+    },
+    {
+      "path": "data/derived/amewoo_weekly_hierarchical_grid.parquet",
+      "bytes": 110116,
+      "sha256": "29b14ace3de6fe3a267909da73f0e724e18bca163790a54496aab39d4b43df57"
+    }
+  ],
+  "split": {
+    "training_bird_ids": [
+      "15LA01",
+      "15LA02",
+      "15LA03",
+      "15LA04",
+      "15LA05",
+      "15LA07",
+      "15LA09",
+      "15LA11",
+      "15MI01",
+      "15MI02",
+      "15MI03",
+      "15TX01",
+      "15TX02",
+      "15TX03",
+      "15TX04",
+      "15TX05",
+      "15TX06",
+      "15TX07",
+      "15UP02",
+      "15UP03",
+      "16LA03",
+      "16LA04",
+      "16LA05",
+      "16LA06",
+      "16LA07",
+      "16LA08",
+      "16LA09",
+      "16LA11",
+      "16LA12",
+      "16TX01",
+      "16TX02",
+      "16TX03",
+      "LAPP03",
+      "LAPP05",
+      "LAPP06",
+      "LAPP07",
+      "MIPP04",
+      "MNPP02",
+      "TXPP01",
+      "TXPP02",
+      "WIPP02",
+      "Woodcock 1",
+      "Woodcock 2",
+      "Woodcock 3",
+      "Woodcock 5",
+      "Woodcock 7",
+      "Woodcock 8",
+      "Woodcock 9"
+    ],
+    "calibration_bird_ids": [
+      "15LA06",
+      "15LA10",
+      "15MN01",
+      "15NJ02",
+      "16LA01",
+      "16LA10",
+      "16TX04",
+      "MNPP01",
+      "WIPP01",
+      "Woodcock 4"
+    ],
+    "external_test_bird_ids": [
+      "15LA08",
+      "15MN02",
+      "15NJ01",
+      "15UP01",
+      "16LA02",
+      "16TX05",
+      "LAPP08",
+      "MIPP01",
+      "WIPP03",
+      "Woodcock 6"
+    ],
+    "pairwise_overlap": []
+  },
+  "nested_training_subsets": {
+    "42": {
+      "0.10": [
+        "15MI03",
+        "16LA04",
+        "16LA06",
+        "16LA07",
+        "16TX01"
+      ],
+      "0.25": [
+        "15LA04",
+        "15LA05",
+        "15MI02",
+        "15MI03",
+        "15TX02",
+        "16LA04",
+        "16LA06",
+        "16LA07",
+        "16TX01",
+        "16TX02",
+        "LAPP07",
+        "TXPP02"
+      ],
+      "0.50": [
+        "15LA04",
+        "15LA05",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "15UP02",
+        "16LA04",
+        "16LA06",
+        "16LA07",
+        "16LA08",
+        "16LA09",
+        "16LA12",
+        "16TX01",
+        "16TX02",
+        "16TX03",
+        "LAPP03",
+        "LAPP05",
+        "LAPP07",
+        "MIPP04",
+        "TXPP02",
+        "Woodcock 1",
+        "Woodcock 3",
+        "Woodcock 8"
+      ],
+      "1.00": [
+        "15LA01",
+        "15LA02",
+        "15LA03",
+        "15LA04",
+        "15LA05",
+        "15LA07",
+        "15LA09",
+        "15LA11",
+        "15MI01",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "15TX03",
+        "15TX04",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "15UP02",
+        "15UP03",
+        "16LA03",
+        "16LA04",
+        "16LA05",
+        "16LA06",
+        "16LA07",
+        "16LA08",
+        "16LA09",
+        "16LA11",
+        "16LA12",
+        "16TX01",
+        "16TX02",
+        "16TX03",
+        "LAPP03",
+        "LAPP05",
+        "LAPP06",
+        "LAPP07",
+        "MIPP04",
+        "MNPP02",
+        "TXPP01",
+        "TXPP02",
+        "WIPP02",
+        "Woodcock 1",
+        "Woodcock 2",
+        "Woodcock 3",
+        "Woodcock 5",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ]
+    },
+    "43": {
+      "0.10": [
+        "15TX03",
+        "15TX07",
+        "15UP03",
+        "16LA03",
+        "LAPP06"
+      ],
+      "0.25": [
+        "15LA11",
+        "15MI03",
+        "15TX03",
+        "15TX04",
+        "15TX07",
+        "15UP03",
+        "16LA03",
+        "LAPP06",
+        "TXPP02",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ],
+      "0.50": [
+        "15LA01",
+        "15LA07",
+        "15LA11",
+        "15MI01",
+        "15MI03",
+        "15TX03",
+        "15TX04",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "15UP03",
+        "16LA03",
+        "16LA04",
+        "16LA05",
+        "16LA07",
+        "16TX02",
+        "LAPP06",
+        "MIPP04",
+        "TXPP02",
+        "WIPP02",
+        "Woodcock 1",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ],
+      "1.00": [
+        "15LA01",
+        "15LA02",
+        "15LA03",
+        "15LA04",
+        "15LA05",
+        "15LA07",
+        "15LA09",
+        "15LA11",
+        "15MI01",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "15TX03",
+        "15TX04",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "15UP02",
+        "15UP03",
+        "16LA03",
+        "16LA04",
+        "16LA05",
+        "16LA06",
+        "16LA07",
+        "16LA08",
+        "16LA09",
+        "16LA11",
+        "16LA12",
+        "16TX01",
+        "16TX02",
+        "16TX03",
+        "LAPP03",
+        "LAPP05",
+        "LAPP06",
+        "LAPP07",
+        "MIPP04",
+        "MNPP02",
+        "TXPP01",
+        "TXPP02",
+        "WIPP02",
+        "Woodcock 1",
+        "Woodcock 2",
+        "Woodcock 3",
+        "Woodcock 5",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ]
+    },
+    "44": {
+      "0.10": [
+        "15TX05",
+        "16TX03",
+        "MIPP04",
+        "MNPP02",
+        "Woodcock 7"
+      ],
+      "0.25": [
+        "15MI01",
+        "15TX03",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "16LA06",
+        "16TX03",
+        "LAPP07",
+        "MIPP04",
+        "MNPP02",
+        "Woodcock 7",
+        "Woodcock 9"
+      ],
+      "0.50": [
+        "15LA03",
+        "15LA04",
+        "15LA05",
+        "15LA07",
+        "15MI01",
+        "15MI02",
+        "15TX03",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "16LA04",
+        "16LA06",
+        "16LA08",
+        "16LA11",
+        "16TX01",
+        "16TX03",
+        "LAPP07",
+        "MIPP04",
+        "MNPP02",
+        "TXPP01",
+        "Woodcock 2",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ],
+      "1.00": [
+        "15LA01",
+        "15LA02",
+        "15LA03",
+        "15LA04",
+        "15LA05",
+        "15LA07",
+        "15LA09",
+        "15LA11",
+        "15MI01",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "15TX03",
+        "15TX04",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "15UP02",
+        "15UP03",
+        "16LA03",
+        "16LA04",
+        "16LA05",
+        "16LA06",
+        "16LA07",
+        "16LA08",
+        "16LA09",
+        "16LA11",
+        "16LA12",
+        "16TX01",
+        "16TX02",
+        "16TX03",
+        "LAPP03",
+        "LAPP05",
+        "LAPP06",
+        "LAPP07",
+        "MIPP04",
+        "MNPP02",
+        "TXPP01",
+        "TXPP02",
+        "WIPP02",
+        "Woodcock 1",
+        "Woodcock 2",
+        "Woodcock 3",
+        "Woodcock 5",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ]
+    },
+    "45": {
+      "0.10": [
+        "15LA04",
+        "15MI03",
+        "16LA03",
+        "16TX01",
+        "LAPP06"
+      ],
+      "0.25": [
+        "15LA04",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "16LA03",
+        "16LA12",
+        "16TX01",
+        "LAPP06",
+        "MNPP02",
+        "Woodcock 1",
+        "Woodcock 5"
+      ],
+      "0.50": [
+        "15LA04",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "15TX03",
+        "15TX04",
+        "15TX05",
+        "16LA03",
+        "16LA05",
+        "16LA11",
+        "16LA12",
+        "16TX01",
+        "LAPP03",
+        "LAPP05",
+        "LAPP06",
+        "LAPP07",
+        "MNPP02",
+        "WIPP02",
+        "Woodcock 1",
+        "Woodcock 3",
+        "Woodcock 5",
+        "Woodcock 8",
+        "Woodcock 9"
+      ],
+      "1.00": [
+        "15LA01",
+        "15LA02",
+        "15LA03",
+        "15LA04",
+        "15LA05",
+        "15LA07",
+        "15LA09",
+        "15LA11",
+        "15MI01",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "15TX03",
+        "15TX04",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "15UP02",
+        "15UP03",
+        "16LA03",
+        "16LA04",
+        "16LA05",
+        "16LA06",
+        "16LA07",
+        "16LA08",
+        "16LA09",
+        "16LA11",
+        "16LA12",
+        "16TX01",
+        "16TX02",
+        "16TX03",
+        "LAPP03",
+        "LAPP05",
+        "LAPP06",
+        "LAPP07",
+        "MIPP04",
+        "MNPP02",
+        "TXPP01",
+        "TXPP02",
+        "WIPP02",
+        "Woodcock 1",
+        "Woodcock 2",
+        "Woodcock 3",
+        "Woodcock 5",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ]
+    },
+    "46": {
+      "0.10": [
+        "15LA01",
+        "15LA11",
+        "15TX03",
+        "16LA09",
+        "16LA11"
+      ],
+      "0.25": [
+        "15LA01",
+        "15LA07",
+        "15LA09",
+        "15LA11",
+        "15TX03",
+        "15UP03",
+        "16LA09",
+        "16LA11",
+        "16LA12",
+        "16TX03",
+        "LAPP03",
+        "Woodcock 8"
+      ],
+      "0.50": [
+        "15LA01",
+        "15LA07",
+        "15LA09",
+        "15LA11",
+        "15MI01",
+        "15TX01",
+        "15TX02",
+        "15TX03",
+        "15TX05",
+        "15UP02",
+        "15UP03",
+        "16LA04",
+        "16LA06",
+        "16LA09",
+        "16LA11",
+        "16LA12",
+        "16TX01",
+        "16TX02",
+        "16TX03",
+        "LAPP03",
+        "MIPP04",
+        "Woodcock 1",
+        "Woodcock 2",
+        "Woodcock 8"
+      ],
+      "1.00": [
+        "15LA01",
+        "15LA02",
+        "15LA03",
+        "15LA04",
+        "15LA05",
+        "15LA07",
+        "15LA09",
+        "15LA11",
+        "15MI01",
+        "15MI02",
+        "15MI03",
+        "15TX01",
+        "15TX02",
+        "15TX03",
+        "15TX04",
+        "15TX05",
+        "15TX06",
+        "15TX07",
+        "15UP02",
+        "15UP03",
+        "16LA03",
+        "16LA04",
+        "16LA05",
+        "16LA06",
+        "16LA07",
+        "16LA08",
+        "16LA09",
+        "16LA11",
+        "16LA12",
+        "16TX01",
+        "16TX02",
+        "16TX03",
+        "LAPP03",
+        "LAPP05",
+        "LAPP06",
+        "LAPP07",
+        "MIPP04",
+        "MNPP02",
+        "TXPP01",
+        "TXPP02",
+        "WIPP02",
+        "Woodcock 1",
+        "Woodcock 2",
+        "Woodcock 3",
+        "Woodcock 5",
+        "Woodcock 7",
+        "Woodcock 8",
+        "Woodcock 9"
+      ]
+    }
+  },
+  "continuous_gap_masks": [
+    {
+      "bird_id": "15LA08",
+      "gap_steps": 1,
+      "left_anchor_index": 24,
+      "first_hidden_index": 25,
+      "last_hidden_index": 25,
+      "right_anchor_index": 26,
+      "hidden_event_ids": [
+        "942026741"
+      ]
+    },
+    {
+      "bird_id": "15LA08",
+      "gap_steps": 2,
+      "left_anchor_index": 4,
+      "first_hidden_index": 5,
+      "last_hidden_index": 6,
+      "right_anchor_index": 7,
+      "hidden_event_ids": [
+        "571507227",
+        "584491370"
+      ]
+    },
+    {
+      "bird_id": "15LA08",
+      "gap_steps": 4,
+      "left_anchor_index": 30,
+      "first_hidden_index": 31,
+      "last_hidden_index": 34,
+      "right_anchor_index": 35,
+      "hidden_event_ids": [
+        "1018689631",
+        "1025078727",
+        "1033857352",
+        "1038314071"
+      ]
+    },
+    {
+      "bird_id": "15LA08",
+      "gap_steps": 8,
+      "left_anchor_index": 7,
+      "first_hidden_index": 8,
+      "last_hidden_index": 15,
+      "right_anchor_index": 16,
+      "hidden_event_ids": [
+        "606240302",
+        "616677535",
+        "628158437",
+        "635846039",
+        "647372606",
+        "664427104",
+        "681902717",
+        "701832391"
+      ]
+    },
+    {
+      "bird_id": "15MN02",
+      "gap_steps": 1,
+      "left_anchor_index": 23,
+      "first_hidden_index": 24,
+      "last_hidden_index": 24,
+      "right_anchor_index": 25,
+      "hidden_event_ids": [
+        "1457754377"
+      ]
+    },
+    {
+      "bird_id": "15MN02",
+      "gap_steps": 2,
+      "left_anchor_index": 19,
+      "first_hidden_index": 20,
+      "last_hidden_index": 21,
+      "right_anchor_index": 22,
+      "hidden_event_ids": [
+        "1304189790",
+        "1339419555"
+      ]
+    },
+    {
+      "bird_id": "15MN02",
+      "gap_steps": 4,
+      "left_anchor_index": 26,
+      "first_hidden_index": 27,
+      "last_hidden_index": 30,
+      "right_anchor_index": 31,
+      "hidden_event_ids": [
+        "1574368669",
+        "1591400135",
+        "1931694073",
+        "1950019593"
+      ]
+    },
+    {
+      "bird_id": "15MN02",
+      "gap_steps": 8,
+      "left_anchor_index": 25,
+      "first_hidden_index": 26,
+      "last_hidden_index": 33,
+      "right_anchor_index": 34,
+      "hidden_event_ids": [
+        "1546078154",
+        "1574368669",
+        "1591400135",
+        "1931694073",
+        "1950019593",
+        "1981024756",
+        "1992531659",
+        "1999681448"
+      ]
+    },
+    {
+      "bird_id": "15NJ01",
+      "gap_steps": 1,
+      "left_anchor_index": 10,
+      "first_hidden_index": 11,
+      "last_hidden_index": 11,
+      "right_anchor_index": 12,
+      "hidden_event_ids": [
+        "1141077733"
+      ]
+    },
+    {
+      "bird_id": "15NJ01",
+      "gap_steps": 2,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 3,
+      "right_anchor_index": 4,
+      "hidden_event_ids": [
+        "1084199741",
+        "1090768133"
+      ]
+    },
+    {
+      "bird_id": "15NJ01",
+      "gap_steps": 4,
+      "left_anchor_index": 17,
+      "first_hidden_index": 18,
+      "last_hidden_index": 21,
+      "right_anchor_index": 22,
+      "hidden_event_ids": [
+        "1196361589",
+        "1204456528",
+        "1229026817",
+        "1334600419"
+      ]
+    },
+    {
+      "bird_id": "15NJ01",
+      "gap_steps": 8,
+      "left_anchor_index": 5,
+      "first_hidden_index": 6,
+      "last_hidden_index": 13,
+      "right_anchor_index": 14,
+      "hidden_event_ids": [
+        "1108712462",
+        "1116455971",
+        "1118822830",
+        "1127696841",
+        "1131443095",
+        "1141077733",
+        "1144473197",
+        "1153724738"
+      ]
+    },
+    {
+      "bird_id": "15UP01",
+      "gap_steps": 1,
+      "left_anchor_index": 2,
+      "first_hidden_index": 3,
+      "last_hidden_index": 3,
+      "right_anchor_index": 4,
+      "hidden_event_ids": [
+        "1028760123"
+      ]
+    },
+    {
+      "bird_id": "15UP01",
+      "gap_steps": 2,
+      "left_anchor_index": 46,
+      "first_hidden_index": 47,
+      "last_hidden_index": 48,
+      "right_anchor_index": 49,
+      "hidden_event_ids": [
+        "2850270586",
+        "2908098614"
+      ]
+    },
+    {
+      "bird_id": "15UP01",
+      "gap_steps": 4,
+      "left_anchor_index": 37,
+      "first_hidden_index": 38,
+      "last_hidden_index": 41,
+      "right_anchor_index": 42,
+      "hidden_event_ids": [
+        "2423531192",
+        "2488416422",
+        "2527846572",
+        "2559188735"
+      ]
+    },
+    {
+      "bird_id": "15UP01",
+      "gap_steps": 8,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 14,
+      "right_anchor_index": 15,
+      "hidden_event_ids": [
+        "1081167662",
+        "1086546323",
+        "1090007392",
+        "1102534689",
+        "1115530506",
+        "1146792782",
+        "1156886655",
+        "1165851281"
+      ]
+    },
+    {
+      "bird_id": "16LA02",
+      "gap_steps": 1,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 1,
+      "right_anchor_index": 2,
+      "hidden_event_ids": [
+        "1546078159"
+      ]
+    },
+    {
+      "bird_id": "16TX05",
+      "gap_steps": 1,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 1,
+      "right_anchor_index": 2,
+      "hidden_event_ids": [
+        "1142393239"
+      ]
+    },
+    {
+      "bird_id": "16TX05",
+      "gap_steps": 2,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 2,
+      "right_anchor_index": 3,
+      "hidden_event_ids": [
+        "1142393239",
+        "1159817973"
+      ]
+    },
+    {
+      "bird_id": "MIPP01",
+      "gap_steps": 1,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 7,
+      "right_anchor_index": 8,
+      "hidden_event_ids": [
+        "1140025176"
+      ]
+    },
+    {
+      "bird_id": "MIPP01",
+      "gap_steps": 2,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "1140025176",
+        "1140025177"
+      ]
+    },
+    {
+      "bird_id": "MIPP01",
+      "gap_steps": 4,
+      "left_anchor_index": 2,
+      "first_hidden_index": 3,
+      "last_hidden_index": 6,
+      "right_anchor_index": 7,
+      "hidden_event_ids": [
+        "1140025166",
+        "1140025169",
+        "1140025171",
+        "1140025173"
+      ]
+    },
+    {
+      "bird_id": "MIPP01",
+      "gap_steps": 8,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "1140025162",
+        "1140025165",
+        "1140025166",
+        "1140025169",
+        "1140025171",
+        "1140025173",
+        "1140025176",
+        "1140025177"
+      ]
+    },
+    {
+      "bird_id": "WIPP03",
+      "gap_steps": 1,
+      "left_anchor_index": 4,
+      "first_hidden_index": 5,
+      "last_hidden_index": 5,
+      "right_anchor_index": 6,
+      "hidden_event_ids": [
+        "1140025213"
+      ]
+    },
+    {
+      "bird_id": "WIPP03",
+      "gap_steps": 2,
+      "left_anchor_index": 4,
+      "first_hidden_index": 5,
+      "last_hidden_index": 6,
+      "right_anchor_index": 7,
+      "hidden_event_ids": [
+        "1140025213",
+        "1140025215"
+      ]
+    },
+    {
+      "bird_id": "WIPP03",
+      "gap_steps": 4,
+      "left_anchor_index": 4,
+      "first_hidden_index": 5,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "1140025213",
+        "1140025215",
+        "1140025217",
+        "1140025220"
+      ]
+    },
+    {
+      "bird_id": "WIPP03",
+      "gap_steps": 8,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "1140025205",
+        "1140025207",
+        "1140025209",
+        "1140025211",
+        "1140025213",
+        "1140025215",
+        "1140025217",
+        "1140025220"
+      ]
+    },
+    {
+      "bird_id": "Woodcock 6",
+      "gap_steps": 1,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 2,
+      "right_anchor_index": 3,
+      "hidden_event_ids": [
+        "299379928"
+      ]
+    },
+    {
+      "bird_id": "Woodcock 6",
+      "gap_steps": 2,
+      "left_anchor_index": 2,
+      "first_hidden_index": 3,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "303724214",
+        "308085110"
+      ]
+    },
+    {
+      "bird_id": "Woodcock 6",
+      "gap_steps": 4,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "294743225",
+        "299379928",
+        "303724214",
+        "308085110"
+      ]
+    }
+  ],
+  "retained_observation_event_ids": {
+    "15LA08": {
+      "0.10": [
+        "555204645",
+        "893499272",
+        "1033857352",
+        "1090422098"
+      ],
+      "0.25": [
+        "555204645",
+        "559766289",
+        "565320584",
+        "594483641",
+        "933839183",
+        "942026741",
+        "1002765049",
+        "1005850255",
+        "1090422098"
+      ],
+      "0.50": [
+        "555204645",
+        "606240302",
+        "647372606",
+        "664427104",
+        "681902717",
+        "701832391",
+        "711953723",
+        "779058002",
+        "809169824",
+        "933839183",
+        "942026741",
+        "978380003",
+        "1005850255",
+        "1014320695",
+        "1018689631",
+        "1025078727",
+        "1038314071",
+        "1090422098"
+      ],
+      "1.00": [
+        "555204645",
+        "557591527",
+        "559766289",
+        "565320584",
+        "569321765",
+        "571507227",
+        "584491370",
+        "594483641",
+        "606240302",
+        "616677535",
+        "628158437",
+        "635846039",
+        "647372606",
+        "664427104",
+        "681902717",
+        "701832391",
+        "711953723",
+        "719312520",
+        "752228948",
+        "779058002",
+        "809169824",
+        "842937898",
+        "874907060",
+        "893499272",
+        "933839183",
+        "942026741",
+        "972500581",
+        "978380003",
+        "1002765049",
+        "1005850255",
+        "1014320695",
+        "1018689631",
+        "1025078727",
+        "1033857352",
+        "1038314071",
+        "1087052667",
+        "1090422098"
+      ]
+    },
+    "15MN02": {
+      "0.10": [
+        "1038583334",
+        "1118822819",
+        "2444179795",
+        "2664510249",
+        "3323122384",
+        "3395002621"
+      ],
+      "0.25": [
+        "1038583334",
+        "1043846066",
+        "1089550277",
+        "1093438127",
+        "1118822819",
+        "1153724728",
+        "1164315004",
+        "1167544881",
+        "1195530189",
+        "1237128979",
+        "1304189790",
+        "1382879649",
+        "2620064618",
+        "2857990645",
+        "3037554711",
+        "3395002621"
+      ],
+      "0.50": [
+        "1038583334",
+        "1043846066",
+        "1089550277",
+        "1112368155",
+        "1139571778",
+        "1144473188",
+        "1164315004",
+        "1167544881",
+        "1178201668",
+        "1187821711",
+        "1195530189",
+        "1207823733",
+        "1339419555",
+        "1420895873",
+        "1457754377",
+        "1546078154",
+        "1574368669",
+        "1591400135",
+        "1931694073",
+        "1950019593",
+        "1981024756",
+        "2025307043",
+        "2073266096",
+        "2090687810",
+        "2423531181",
+        "2527846565",
+        "2620064618",
+        "2753396634",
+        "2806653993",
+        "2976014444",
+        "3395002621"
+      ],
+      "1.00": [
+        "1038583334",
+        "1043846066",
+        "1080227525",
+        "1085182272",
+        "1089550277",
+        "1093438127",
+        "1112368155",
+        "1118822819",
+        "1128545533",
+        "1139571778",
+        "1144473188",
+        "1153724728",
+        "1164315004",
+        "1167544881",
+        "1178201668",
+        "1187821711",
+        "1195530189",
+        "1207823733",
+        "1237128979",
+        "1270887725",
+        "1304189790",
+        "1339419555",
+        "1382879649",
+        "1420895873",
+        "1457754377",
+        "1507357020",
+        "1546078154",
+        "1574368669",
+        "1591400135",
+        "1931694073",
+        "1950019593",
+        "1981024756",
+        "1992531659",
+        "1999681448",
+        "2013539379",
+        "2025307043",
+        "2056299309",
+        "2073266096",
+        "2090687810",
+        "2102734578",
+        "2135441423",
+        "2423531181",
+        "2444179795",
+        "2502016365",
+        "2527846565",
+        "2559188722",
+        "2620064618",
+        "2664510249",
+        "2711157773",
+        "2753396634",
+        "2806653993",
+        "2857990645",
+        "2916422809",
+        "2976014444",
+        "3037554711",
+        "3081222047",
+        "3146409728",
+        "3202717550",
+        "3235122869",
+        "3274440737",
+        "3323122384",
+        "3395002621"
+      ]
+    },
+    "15NJ01": {
+      "0.10": [
+        "1041954906",
+        "1366185868"
+      ],
+      "0.25": [
+        "1041954906",
+        "1054084607",
+        "1131443095",
+        "1153724738",
+        "1160614762",
+        "1366185868"
+      ],
+      "0.50": [
+        "1041954906",
+        "1054084607",
+        "1108712462",
+        "1116455971",
+        "1118822830",
+        "1131443095",
+        "1144473197",
+        "1153724738",
+        "1160614762",
+        "1169133778",
+        "1176045712",
+        "1366185868"
+      ],
+      "1.00": [
+        "1041954906",
+        "1054084607",
+        "1084199741",
+        "1090768133",
+        "1097737482",
+        "1100670100",
+        "1108712462",
+        "1116455971",
+        "1118822830",
+        "1127696841",
+        "1131443095",
+        "1141077733",
+        "1144473197",
+        "1153724738",
+        "1160614762",
+        "1169133778",
+        "1176045712",
+        "1188758181",
+        "1196361589",
+        "1204456528",
+        "1229026817",
+        "1334600419",
+        "1366185868"
+      ]
+    },
+    "15UP01": {
+      "0.10": [
+        "1007077507",
+        "1591400193",
+        "2423531192",
+        "2908098614",
+        "3146409759",
+        "3431277347"
+      ],
+      "0.25": [
+        "1007077507",
+        "1013219511",
+        "1033422395",
+        "1037941442",
+        "1081167662",
+        "1115530506",
+        "1146792782",
+        "1156886655",
+        "1177158900",
+        "1237115642",
+        "1992531661",
+        "2488416422",
+        "3098053930",
+        "3202717576",
+        "3431277347"
+      ],
+      "0.50": [
+        "1007077507",
+        "1013219511",
+        "1033422395",
+        "1043436232",
+        "1090007392",
+        "1146792782",
+        "1156886655",
+        "1165851281",
+        "1168320718",
+        "1177158900",
+        "1187821739",
+        "1206408761",
+        "1334600441",
+        "1377592029",
+        "1419319219",
+        "1463618762",
+        "1513533433",
+        "1548813297",
+        "1581053447",
+        "1591400193",
+        "1938785729",
+        "2013539389",
+        "2488416422",
+        "2559188735",
+        "2711157804",
+        "2740949000",
+        "2790489817",
+        "2908098614",
+        "2968094293",
+        "3431277347"
+      ],
+      "1.00": [
+        "1007077507",
+        "1013219511",
+        "1022417392",
+        "1028760123",
+        "1033422395",
+        "1037941442",
+        "1043436232",
+        "1081167662",
+        "1086546323",
+        "1090007392",
+        "1102534689",
+        "1115530506",
+        "1146792782",
+        "1156886655",
+        "1165851281",
+        "1168320718",
+        "1177158900",
+        "1187821739",
+        "1195530227",
+        "1206408761",
+        "1237115642",
+        "1261274341",
+        "1294866511",
+        "1334600441",
+        "1377592029",
+        "1419319219",
+        "1463618762",
+        "1513533433",
+        "1548813297",
+        "1581053447",
+        "1591400193",
+        "1938785729",
+        "1981024765",
+        "1992531661",
+        "1996548791",
+        "2013539389",
+        "2107658318",
+        "2384486135",
+        "2423531192",
+        "2488416422",
+        "2527846572",
+        "2559188735",
+        "2620064628",
+        "2664510274",
+        "2711157804",
+        "2740949000",
+        "2790489817",
+        "2850270586",
+        "2908098614",
+        "2968094293",
+        "3037554739",
+        "3098053930",
+        "3146409759",
+        "3202717576",
+        "3225881370",
+        "3279985357",
+        "3311718949",
+        "3386704476",
+        "3408385223",
+        "3431277347"
+      ]
+    },
+    "16LA02": {
+      "0.10": [
+        "1167544886",
+        "1591400136"
+      ],
+      "0.25": [
+        "1167544886",
+        "1591400136"
+      ],
+      "0.50": [
+        "1167544886",
+        "1591400136"
+      ],
+      "1.00": [
+        "1167544886",
+        "1546078159",
+        "1591400136"
+      ]
+    },
+    "16TX05": {
+      "0.10": [
+        "1135041351",
+        "1166642288"
+      ],
+      "0.25": [
+        "1135041351",
+        "1166642288"
+      ],
+      "0.50": [
+        "1135041351",
+        "1166642288"
+      ],
+      "1.00": [
+        "1135041351",
+        "1142393239",
+        "1159817973",
+        "1166642288"
+      ]
+    },
+    "LAPP08": {
+      "0.10": [
+        "1419319198"
+      ],
+      "0.25": [
+        "1419319198"
+      ],
+      "0.50": [
+        "1419319198"
+      ],
+      "1.00": [
+        "1419319198"
+      ]
+    },
+    "MIPP01": {
+      "0.10": [
+        "1140025161",
+        "1139571808"
+      ],
+      "0.25": [
+        "1140025161",
+        "1140025166",
+        "1139571808"
+      ],
+      "0.50": [
+        "1140025161",
+        "1140025166",
+        "1140025169",
+        "1140025176",
+        "1140025177",
+        "1139571808"
+      ],
+      "1.00": [
+        "1140025161",
+        "1140025162",
+        "1140025165",
+        "1140025166",
+        "1140025169",
+        "1140025171",
+        "1140025173",
+        "1140025176",
+        "1140025177",
+        "1140025179",
+        "1139571808"
+      ]
+    },
+    "WIPP03": {
+      "0.10": [
+        "1140025203",
+        "1139571814"
+      ],
+      "0.25": [
+        "1140025203",
+        "1140025205",
+        "1140025215",
+        "1139571814"
+      ],
+      "0.50": [
+        "1140025203",
+        "1140025209",
+        "1140025211",
+        "1140025213",
+        "1140025215",
+        "1140025220",
+        "1139571814"
+      ],
+      "1.00": [
+        "1140025203",
+        "1140025205",
+        "1140025207",
+        "1140025209",
+        "1140025211",
+        "1140025213",
+        "1140025215",
+        "1140025217",
+        "1140025220",
+        "1140025222",
+        "1140025223",
+        "1140025226",
+        "1140025228",
+        "1139571814"
+      ]
+    },
+    "Woodcock 6": {
+      "0.10": [
+        "292928598",
+        "315581246"
+      ],
+      "0.25": [
+        "292928598",
+        "315581246"
+      ],
+      "0.50": [
+        "292928598",
+        "299379928",
+        "308085110",
+        "315581246"
+      ],
+      "1.00": [
+        "292928598",
+        "294743225",
+        "299379928",
+        "303724214",
+        "308085110",
+        "313726684",
+        "315581246"
+      ]
+    }
+  },
+  "experiment_matrix": [
+    {
+      "training_seed": 42,
+      "training_fraction": "0.10",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 42,
+      "training_fraction": "0.10",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 42,
+      "training_fraction": "0.25",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 42,
+      "training_fraction": "0.25",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 42,
+      "training_fraction": "0.50",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 42,
+      "training_fraction": "0.50",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 42,
+      "training_fraction": "1.00",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 42,
+      "training_fraction": "1.00",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "0.10",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "0.10",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "0.25",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "0.25",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "0.50",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "0.50",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "1.00",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 43,
+      "training_fraction": "1.00",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "0.10",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "0.10",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "0.25",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "0.25",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "0.50",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "0.50",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "1.00",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 44,
+      "training_fraction": "1.00",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "0.10",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "0.10",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "0.25",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "0.25",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "0.50",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "0.50",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "1.00",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 45,
+      "training_fraction": "1.00",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "0.10",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "0.10",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "0.25",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "0.25",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "0.50",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "0.50",
+      "model": "birdflow_log_prior_residual"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "1.00",
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 46,
+      "training_fraction": "1.00",
+      "model": "birdflow_log_prior_residual"
+    }
+  ],
+  "model_comparison": {
+    "treatment": "birdflow_log_prior_residual",
+    "control": "observation_only",
+    "birdflow_only": "reported as a population reference, not the main control"
+  },
+  "success_rule": {
+    "minimum": "At 10% or 25% training birds, paired bird-level bootstrap 95% CI for S1 NLL improvement excludes zero and at least 4/5 seeds agree.",
+    "strong": "BirdFlow gain increases as training fraction decreases or gap length increases without worsening calibration."
+  },
+  "independence_caveat": "Before paper claims, verify whether external-test tracking records or their source were used to tune the official BirdFlow archive."
+}

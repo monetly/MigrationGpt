@@ -95,6 +95,24 @@ Stage3 微调对照为 443.33 km，群体约束带来 5.97 km 正信号；BirdFl
 292.33 km。NASA 历史气候态将 Stage1 从 595.08 改善到 463.46 km，但使 Stage2/3
 退化，因此未选入主模型。以上均为单随机种子第一遍结果，不支持“优于 BirdFlow”。
 
+## 施工中：M6 稀疏观测 token 预测基准
+
+| 状态 | 文件/实验 | 完成内容 | 验证 |
+|---|---|---|---|
+| `DONE` | `src/models/sparse_observation.py` | 嵌套训练鸟子集、确定性稀疏采样、固定连续缺口与 split 职责检查 | `tests/test_sparse_benchmark.py` |
+| `DONE` | `src/evaluation/token_metrics.py` | token NLL、Top-k、Brier、ECE 与预测集 coverage | 合成概率分布单元测试 |
+| `DONE` | `scripts/build_m6_sparse_benchmark.py` | 冻结 5 seeds × 4 fractions × 2 models 实验矩阵 | 共 40 个实验配置 |
+| `DONE` | `docs/research/M6_SPARSE_BENCHMARK.json` | 48 训练鸟的 5/12/24/48 嵌套子集及外部测试固定缺口 | 30 个缺口；1/2/4/8 步覆盖 9/8/7/6 鸟 |
+| `DONE` | `src/models/trajectory_predictor.py` | BirdFlow log-prior 残差强度可配置为固定或可学习 | 固定 scale 的 logits 精确测试 |
+| `DONE` | `scripts/train_trajectory_predictor.py` | 从冻结 benchmark 选择 seed/fraction 训练鸟并记录 prior scale | 25%/seed42 双臂 smoke |
+| `DONE` | `scripts/evaluate_m6_token_prediction.py` | 排除右 anchor，在固定缺口上计算因果 teacher-forced 序列 token likelihood | 25%/seed42 双臂外部 smoke |
+| `DONE` | `tests/test_sparse_benchmark.py` | 子集、缺口、泄漏边界、指标与 prior 残差测试 | 与 predictor focused tests 合计 12/12 |
+| `DONE_SMOKE_ONLY` | `results/paper/m6/smoke_25pct_*` | 小模型单轮打通 Observation-only 与 BirdFlow residual 全链路 | 训练 loss 11.446/7.939，验证 loss 11.513/7.782；不是科学结果 |
+| `PLANNED` | M6 完整实验矩阵 | 5 seeds × 4 fractions × 2 models，逐鸟配对 bootstrap 与稀缺度/缺口交互 | clean commit、固定配置、完整 hash |
+
+M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow-only 只作为群体
+参考线。预注册主要终点是外部测试 S1 token NLL，不能用 smoke loss 或单种子最佳值替代。
+
 ## 已完成：研究记录基础设施
 
 | 状态 | 文件 | 完成内容 | 验证 |
@@ -109,6 +127,8 @@ Stage3 微调对照为 443.33 km，群体约束带来 5.97 km 正信号；BirdFl
 | `DONE` | `docs/research/M3_ARTIFACT_MANIFEST.json` | M3 编码、切分、校准先验、三阶段模型、整季输出、QA 与哈希清单 | JSON 解析、路径与 SHA-256 核验 |
 | `DONE` | `docs/research/M4_ARTIFACT_MANIFEST.json` | 分层网格拟合、周编码、BirdFlow 直接投影、三阶段重训和新 M4 结果哈希 | JSON 解析、路径与 SHA-256 核验 |
 | `DONE` | `docs/research/M5_ARTIFACT_MANIFEST.json` | 三路切分、校准、NASA POWER 环境、Stage3 对照和外部测试结果哈希 | JSON 解析、路径与 SHA-256 核验 |
+| `DONE` | `docs/research/MILESTONE_PROVENANCE_POLICY.md` | 区分冻结产物失败与后续源码演化 | `scripts/validate_milestone_manifests.py` |
+| `DONE` | `scripts/build_m1_artifact_manifest.py` | 补齐 M1 研究记录基础设施 manifest | 路径、大小与 SHA-256 |
 | `DONE` | `scripts/export_birdflow_rds.py` | 官方 BirdFlowR RDS 导出为可移植无 pickle NPZ，并核验 52 周分布/转移 | American Woodcock 官方模型 722 格点、52 周导出 |
 | `DONE` | `scripts/project_birdflow_to_s1.py` | 官方 BirdFlow 归档、坐标长表/GeoTIFF 与流量端点投影到冻结 S1 | 正式 American Woodcock：52 周、338 abundance 行、2,353 transition 行；质量守恒 |
 | `DONE` | `scripts/visualize_birdflow_s1_projection.py` | 全年质量/先验自动检查与 4 个代表周空间对照图 | `results/paper/m2/qa/birdflow_s1_spatial_qa.json` 为 `PASS`；PNG 人工审阅通过 |
@@ -133,8 +153,9 @@ Stage3 微调对照为 443.33 km，群体约束带来 5.97 km 正信号；BirdFl
   已降至 6.30 km。M5 已修复历史验证集复用问题；真正外部测试上当前最佳 Stage3
   为 437.37 km，仍未优于 BirdFlow 的 292.33 km。此前 Stage2 364.86 km 只保留为
   存在 checkpoint 选择偏差的历史诊断，不能作为论文主结果。
-- M5 第一遍校准、历史气候态和群体约束已完成。下一科学阻塞是多随机种子、环境
-  异常/迁徙机制特征与更合理的 BirdFlow 残差融合，而不是继续堆叠多年平均气候态。
+- M5 第一遍校准、历史气候态和群体约束已完成。M6 已转向 BirdFlow 是否在训练个体稀缺、
+  观测缺口增长时改善 token 预测；当前下一步是运行冻结的五种子完整矩阵及逐鸟配对推断。
+- 正式解释 BirdFlow 增益前，仍需核验官方模型训练/调参与本项目外部测试鸟的数据独立性。
 - 历史 `data/*.csv` 尚未补齐 DOI、许可和推荐引用，暂不能进入正式论文实验。
 
-最后更新：2026-07-16。
+最后更新：2026-07-17。

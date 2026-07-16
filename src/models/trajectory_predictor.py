@@ -32,6 +32,8 @@ class TrajectoryPredictorConfig:
     birdflow_context_dim: int = 0
     use_birdflow_context: bool = False
     use_gated_context: bool = False
+    birdflow_prior_scale: float = 0.04858735157374206
+    learn_birdflow_prior_scale: bool = True
     coarse_temperature: float = 1.0
     fine_temperature: float = 1.0
 
@@ -52,6 +54,8 @@ class TrajectoryPredictorConfig:
             )
         if self.coarse_temperature <= 0.0 or self.fine_temperature <= 0.0:
             raise ValueError("calibration temperatures must be positive")
+        if self.birdflow_prior_scale <= 0.0:
+            raise ValueError("birdflow_prior_scale must be positive")
 
 
 @dataclass
@@ -282,8 +286,12 @@ class HierarchicalTrajectoryPredictor(nn.Module):
         )
         self.fine_condition_norm = nn.LayerNorm(dim)
         self.fine_head = nn.Linear(dim, self.config.fine_vocabulary_size)
-        # A small positive initial scale makes BirdFlow a soft, learnable bias.
-        self.birdflow_logit_scale_raw = nn.Parameter(torch.tensor(-3.0))
+        initial_scale = torch.tensor(self.config.birdflow_prior_scale)
+        initial_raw = torch.log(torch.expm1(initial_scale))
+        self.birdflow_logit_scale_raw = nn.Parameter(
+            initial_raw,
+            requires_grad=self.config.learn_birdflow_prior_scale,
+        )
 
     def _validate_history(self, coarse_ids: Tensor, fine_ids: Tensor) -> None:
         if coarse_ids.ndim != 2 or fine_ids.shape != coarse_ids.shape:
