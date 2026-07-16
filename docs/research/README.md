@@ -14,6 +14,10 @@
   `BLOCKED`，并记录验证证据。
 - `M*_ARTIFACT_MANIFEST.json`：每阶段的输入、代码、模型、评估结果和 SHA-256
   冻结清单；M5 另记录校准集与外部测试集角色。
+- `M7_INDEPENDENT_TRACKING_PROTOCOL.md`：独立测试队列与 tracking-free BirdFlow
+  prior 的双门槛、停止规则和授权流程。
+- `M7_BIRDFLOW_LOO_PARAMETER_AUDIT.json`：官方跨物种 LOO 选择实现、归档哈希和
+  American Woodcock 参数证据。
 
 ## 强制规则
 
@@ -38,4 +42,4 @@
 - `PLANNED`：尚未下载或尚未生成。
 - `NOT_FOR_PAPER`：仅供冒烟、调试或历史兼容，不得形成论文结论。
 
-最后更新：2026-07-16。
+最后更新：2026-07-17。

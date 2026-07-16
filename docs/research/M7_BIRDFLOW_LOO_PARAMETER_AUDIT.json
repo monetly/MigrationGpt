@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-17T02:13:55+08:00",
+  "purpose": "Verify a focal-species tracking-free BirdFlow parameter combination for American Woodcock",
+  "focal_species": {
+    "ebird_code": "amewoo",
+    "scientific_name": "Scolopax minor",
+    "common_name": "American Woodcock"
+  },
+  "source_archive": {
+    "title": "Models, data, and code for: Population-level migration modeling of North America's birds through data integration with BirdFlow",
+    "doi": "10.5281/zenodo.19634291",
+    "publication_date": "2026-04-17/2026-05-17",
+    "file": "data.tar.gz",
+    "bytes": 46948696,
+    "md5": "fb99925872ab0c32c631c42857ef9dca",
+    "sha256": "cb825b980544b73d85e1d1654d0086c0ccdd0c808813d70aed1abe0d3a57ae9b"
+  },
+  "source_table": {
+    "path_inside_archive": "data/03.All_validation_summary/validation_final_summary_filtered.csv",
+    "bytes": 643437,
+    "sha256": "efa98bbe1f70e9f5ae769a9bbe3dadc658b29c11fac7c3638484d90170491823"
+  },
+  "selection_implementation": {
+    "repository": "https://github.com/birdflow-science/BirdFlowTuning",
+    "commit": "9b8dbafba56bc497dcc7c59de892339e2e556cf3",
+    "path": "scripts/02.Summarize_validation_preliminary/load_data_functions.R",
+    "sha256": "4e86131de01a2422dee2dc2608ebbd71882076ed0cc3898b615679acc554476f",
+    "rule": "filter sp != focal species, group remaining species by model_param, average the requested validation objective, and choose the highest value"
+  },
+  "verified_row": {
+    "method": "LOO_ST098_and_LL",
+    "model": "amewoo_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "ebirdst_year": 2023,
+    "resolution_km": 150,
+    "obs_weight": 1.0,
+    "ent_weight": 0.001443,
+    "dist_weight": 0.008658,
+    "dist_pow": 0.2,
+    "training_n_intervals_reported_for_focal_evaluation": 7000,
+    "train_tracking_intervals_reported_for_focal_evaluation": 6840,
+    "test_tracking_intervals_reported_for_focal_evaluation": 2923
+  },
+  "gate_assessment": {
+    "loo_parameter_provenance": "VERIFIED",
+    "american_woodcock_tracking_used_to_select_parameters": false,
+    "american_woodcock_tracking_used_to_evaluate_reported_row": true,
+    "ready_loo_model_artifact_in_repository": false,
+    "status": "BLOCKED_REBUILD_OR_AUTHOR_RELEASE",
+    "paper_use": false,
+    "reason": "The parameter tuple is tracking-free for the focal species, but the corresponding trained American Woodcock model artifact has not yet been acquired or rebuilt and frozen."
+  }
+}

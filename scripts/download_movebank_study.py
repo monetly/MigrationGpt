@@ -1,0 +1,332 @@
+#!/usr/bin/env python3
+"""Download a Movebank study with an explicit human license-review stop."""
+
+from __future__ import annotations
+
+import argparse
+import base64
+import csv
+import hashlib
+import json
+import os
+import re
+import tempfile
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+from collections.abc import Mapping
+from dataclasses import dataclass
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+
+API_ENDPOINT = "https://www.movebank.org/movebank/service/direct-read"
+DEFAULT_STUDY_ID = "3515664596"
+DEFAULT_SENSOR_TYPE_ID = "653"
+DEFAULT_OUTPUT_DIR = "data/external/movebank/ewmrc_american_woodcock"
+RELEASE_CUTOFF = "2023-07-20"
+EVENT_ATTRIBUTES = (
+    "event_id",
+    "individual_local_identifier",
+    "tag_local_identifier",
+    "timestamp",
+    "location_long",
+    "location_lat",
+    "visible",
+    "individual_taxon_canonical_name",
+    "sensor_type_id",
+    "study_id",
+)
+
+
+@dataclass(frozen=True)
+class Credential:
+    """In-memory authentication material; never serialized."""
+
+    api_token: str | None = None
+    username: str | None = None
+    password: str | None = None
+
+
+@dataclass(frozen=True)
+class LicenseRequired(Exception):
+    """Raised after license text is saved for explicit human review."""
+
+    path: Path
+    md5: str
+
+
+def _sha256(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _md5(path: Path) -> str:
+    digest = hashlib.md5(usedforsecurity=False)
+    with path.open("rb") as handle:
+        for block in iter(lambda: handle.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _credential_from_environment() -> Credential:
+    token = os.environ.get("MOVEBANK_API_TOKEN")
+    username = os.environ.get("MOVEBANK_USERNAME")
+    password = os.environ.get("MOVEBANK_PASSWORD")
+    if token:
+        return Credential(api_token=token)
+    if username and password:
+        return Credential(username=username, password=password)
+    raise RuntimeError(
+        "Movebank credentials are missing. Set MOVEBANK_API_TOKEN, or both "
+        "MOVEBANK_USERNAME and MOVEBANK_PASSWORD."
+    )
+
+
+def _request(
+    parameters: Mapping[str, str],
+    credential: Credential,
+    *,
+    license_md5: str | None,
+) -> urllib.request.Request:
+    query = dict(parameters)
+    if license_md5:
+        query["license-md5"] = license_md5
+    headers = {"User-Agent": "MigrationGPT-research/1.0"}
+    if credential.api_token:
+        query["api-token"] = credential.api_token
+    elif credential.username is not None and credential.password is not None:
+        raw = f"{credential.username}:{credential.password}".encode()
+        headers["Authorization"] = "Basic " + base64.b64encode(raw).decode()
+    url = f"{API_ENDPOINT}?{urllib.parse.urlencode(query)}"
+    return urllib.request.Request(url, headers=headers)
+
+
+def _is_license_response(headers: Mapping[str, str], prefix: bytes) -> bool:
+    accept_license = str(headers.get("accept-license", "")).lower() == "true"
+    text = prefix.decode("utf-8", errors="ignore").lower()
+    return accept_license or ("license terms:" in text and "<html" in text)
+
+
+def _valid_csv(path: Path) -> bool:
+    if not path.is_file() or path.stat().st_size == 0:
+        return False
+    try:
+        with path.open("r", encoding="utf-8-sig", newline="") as handle:
+            header = next(csv.reader(handle), [])
+    except (OSError, UnicodeDecodeError, csv.Error):
+        return False
+    return len(header) > 0 and not header[0].lstrip().startswith("<")
+
+
+def _download_entity(
+    parameters: Mapping[str, str],
+    destination: Path,
+    credential: Credential,
+    *,
+    license_md5: str | None,
+    timeout: float,
+    retries: int,
+    force: bool,
+) -> str:
+    if not force and _valid_csv(destination):
+        return "skipped"
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    request = _request(parameters, credential, license_md5=license_md5)
+    error: Exception | None = None
+    for attempt in range(retries + 1):
+        temporary_path: Path | None = None
+        try:
+            with urllib.request.urlopen(request, timeout=timeout) as response:
+                with tempfile.NamedTemporaryFile(
+                    dir=destination.parent, delete=False
+                ) as temporary:
+                    temporary_path = Path(temporary.name)
+                    prefix = response.read(16384)
+                    temporary.write(prefix)
+                    while block := response.read(1024 * 1024):
+                        temporary.write(block)
+                if _is_license_response(response.headers, prefix):
+                    terms_path = destination.parent / "license_terms.html"
+                    temporary_path.replace(terms_path)
+                    raise LicenseRequired(terms_path, _md5(terms_path))
+            if not _valid_csv(temporary_path):
+                raise RuntimeError(
+                    f"Movebank returned a non-CSV response for "
+                    f"{parameters['entity_type']}"
+                )
+            temporary_path.replace(destination)
+            return "downloaded"
+        except LicenseRequired:
+            raise
+        except urllib.error.HTTPError as caught:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+            if caught.code in (401, 403):
+                raise RuntimeError(
+                    "Movebank rejected authentication or study access. Confirm "
+                    "the credential and that the account can download this study."
+                ) from caught
+            error = caught
+            if caught.code < 500 or attempt == retries:
+                break
+        except (OSError, RuntimeError, urllib.error.URLError) as caught:
+            if temporary_path is not None:
+                temporary_path.unlink(missing_ok=True)
+            error = caught
+            if attempt == retries:
+                break
+        time.sleep(min(2**attempt, 8))
+    entity_type = parameters["entity_type"]
+    raise RuntimeError(
+        f"Movebank {entity_type} download failed after {retries + 1} attempts"
+    ) from error
+
+
+def _csv_record(path: Path) -> dict[str, Any]:
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        reader = csv.reader(handle)
+        header = next(reader, [])
+        rows = sum(1 for _ in reader)
+    return {
+        "path": str(path.resolve()),
+        "bytes": path.stat().st_size,
+        "sha256": _sha256(path),
+        "rows": rows,
+        "columns": header,
+    }
+
+
+def build_manifest(
+    output_dir: Path,
+    *,
+    study_id: str,
+    sensor_type_id: str,
+    status: str,
+    license_md5: str | None,
+    entity_statuses: Mapping[str, str],
+) -> dict[str, Any]:
+    """Build provenance without accepting or exposing authentication material."""
+    files = {
+        path.stem: _csv_record(path)
+        for path in sorted(output_dir.glob("*.csv"))
+        if _valid_csv(path)
+    }
+    terms_path = output_dir / "license_terms.html"
+    license_record = None
+    if terms_path.exists():
+        license_record = {
+            "path": str(terms_path.resolve()),
+            "bytes": terms_path.stat().st_size,
+            "sha256": _sha256(terms_path),
+            "md5": _md5(terms_path),
+            "review_required": license_md5 is None,
+        }
+    return {
+        "schema_version": 1,
+        "created_at": datetime.now(timezone.utc).isoformat(),
+        "status": status,
+        "endpoint": API_ENDPOINT,
+        "study_id": study_id,
+        "sensor_type_id": sensor_type_id,
+        "birdflow_release_cutoff": RELEASE_CUTOFF,
+        "license_md5_supplied": license_md5,
+        "license_terms": license_record,
+        "entity_statuses": dict(entity_statuses),
+        "files": files,
+        "authentication_serialized": False,
+    }
+
+
+def _entities(study_id: str, sensor_type_id: str) -> list[tuple[str, dict[str, str]]]:
+    return [
+        ("study", {"entity_type": "study", "study_id": study_id}),
+        ("individual", {"entity_type": "individual", "study_id": study_id}),
+        ("deployment", {"entity_type": "deployment", "study_id": study_id}),
+        ("tag", {"entity_type": "tag", "study_id": study_id}),
+        ("sensor", {"entity_type": "sensor", "tag_study_id": study_id}),
+        (
+            "study_attribute",
+            {
+                "entity_type": "study_attribute",
+                "study_id": study_id,
+                "sensor_type_id": sensor_type_id,
+            },
+        ),
+        (
+            "events",
+            {
+                "entity_type": "event",
+                "study_id": study_id,
+                "sensor_type_id": sensor_type_id,
+                "attributes": ",".join(EVENT_ATTRIBUTES),
+            },
+        ),
+    ]
+
+
+def _validate_license_md5(value: str) -> str:
+    if not re.fullmatch(r"[0-9a-fA-F]{32}", value):
+        raise argparse.ArgumentTypeError("license MD5 must contain 32 hex digits")
+    return value.lower()
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--study-id", default=DEFAULT_STUDY_ID)
+    parser.add_argument("--sensor-type-id", default=DEFAULT_SENSOR_TYPE_ID)
+    parser.add_argument("--output-dir", default=DEFAULT_OUTPUT_DIR)
+    parser.add_argument("--license-md5", type=_validate_license_md5)
+    parser.add_argument("--timeout", type=float, default=120.0)
+    parser.add_argument("--retries", type=int, default=3)
+    parser.add_argument("--force", action="store_true")
+    args = parser.parse_args()
+
+    output_dir = Path(args.output_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    credential = _credential_from_environment()
+    statuses: dict[str, str] = {}
+    blocked: LicenseRequired | None = None
+    for name, parameters in _entities(args.study_id, args.sensor_type_id):
+        try:
+            statuses[name] = _download_entity(
+                parameters,
+                output_dir / f"{name}.csv",
+                credential,
+                license_md5=args.license_md5,
+                timeout=args.timeout,
+                retries=args.retries,
+                force=args.force,
+            )
+        except LicenseRequired as caught:
+            statuses[name] = "blocked_license_review"
+            blocked = caught
+            break
+
+    status = "BLOCKED_LICENSE_REVIEW" if blocked else "DOWNLOADED"
+    manifest = build_manifest(
+        output_dir,
+        study_id=args.study_id,
+        sensor_type_id=args.sensor_type_id,
+        status=status,
+        license_md5=args.license_md5,
+        entity_statuses=statuses,
+    )
+    manifest_path = output_dir / "download_manifest.json"
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    if blocked:
+        print(f"License terms saved to {blocked.path}")
+        print(f"Review the terms, then rerun with --license-md5 {blocked.md5}")
+        raise SystemExit(2)
+    print(f"Downloaded Movebank study {args.study_id} to {output_dir}")
+
+
+if __name__ == "__main__":
+    main()

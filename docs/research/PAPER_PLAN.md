@@ -15,8 +15,9 @@
 
 我们提出一种连接个体迁徙历史与群体迁徙流的层级生成模型。模型使用训练鸟拟合、
 对当前坐标确定的 S1 粗格/S2 格内残差表示，以个体完整历史进行自回归预测，并使用 BirdFlow 周丰度和
-转移概率作为软先验及群体约束。目标是在未见个体和长预测跨度上优于 BirdFlow，
-同时保持迁徙速度、路径、停歇行为、时间和群体分布的生态真实性。
+转移概率作为软先验及群体约束。核心目标是检验：在跟踪个体和连续观测稀缺时，
+tracking-free BirdFlow 群体先验能否改善未见个体的 token 级条件预测，同时保持概率
+校准和生态真实性。
 
 “优于 BirdFlow”只限定在相同训练数据预算、相同测试个体和相同预测任务下；不作
 全面替代 BirdFlow 的表述。
@@ -187,7 +188,7 @@ M5 审计确认历史 M4 的 10 只验证鸟也用于 checkpoint 选择，因此
 需要检验的天气/植被异常尚未完成：下一步必须使用预测发起时可获得的天气预报或只由
 训练年代拟合的异常，并增加 NDVI/植被状态、tailwind/crosswind 等迁徙机制变量。
 
-### M6：BirdFlow 引导的稀疏观测 token 预测 — `IN_PROGRESS`
+### M6：BirdFlow 引导的稀疏观测 token 预测 — `DONE_DIAGNOSTIC`
 
 M6 不再把“整体轨迹误差直接击败 BirdFlow”作为唯一切入口。核心科学问题改为：当个体
 跟踪训练数据更少、连续观测缺口更长时，BirdFlow 的群体迁徙分布能否作为 population
@@ -225,5 +226,23 @@ prior，改善由有限个体历史驱动的空间 token 条件预测。
    没有帮助。
 5. 数据许可、引用、BirdFlow 数据独立性、完整配置、checkpoint 与结果 hash 必须在最终
    manifest 中登记后，结果才具备论文使用资格。
+
+### M7：论文资格修复 — `IN_PROGRESS`
+
+M7 不改变 M6 的预注册主终点和矩阵，只修复两个互不替代的资格门槛：
+
+- `tracking-free prior gate`：使用官方跨物种 LOO 规则选择、完全排除 American
+  Woodcock tracking 的 BirdFlow 参数；
+- `independent-test gate`：取得未进入 BirdFlow 调参/验证参考队列的跟踪事件，并在任何
+  模型选择前冻结鸟、周、缺口和哈希。
+
+官方 2026 BirdFlowTuning 数据已核验 American Woodcock 的 all-species LOO 参数为
+`obs1.0/ent0.001443/dist0.008658/pow0.2`（2023 eBird S&T、150 km）。参数来源已通过
+Gate A，但对应 American Woodcock LOO 模型尚未取得或重建。Movebank study
+`3515664596` 已建立授权下载和质量审计入口，但当前缺凭据、人工许可确认和发布后覆盖
+结果。详细规则与停止条件见 `M7_INDEPENDENT_TRACKING_PROTOCOL.md`。
+
+只有两个门槛都通过，才复制 M6 的 5 seeds × 4 fractions × 2 arms 正式矩阵。不得根据
+新测试队列结果改变 LOO 参数、阈值、残差强度或缺口定义。
 
 最后更新：2026-07-17。

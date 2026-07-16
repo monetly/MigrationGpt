@@ -1,0 +1,166 @@
+from __future__ import annotations
+
+import io
+import json
+from datetime import datetime, timedelta
+from pathlib import Path
+
+import polars as pl
+import pytest
+
+from scripts.download_movebank_study import (
+    Credential,
+    LicenseRequired,
+    _download_entity,
+    _is_license_response,
+    build_manifest,
+)
+from src.evaluation.tracking_data_quality import audit_tracking_events
+
+
+def _events(
+    *,
+    birds: int = 8,
+    weeks: int = 12,
+    start: datetime = datetime(2024, 1, 4, 12),
+) -> pl.DataFrame:
+    return pl.DataFrame(
+        [
+            {
+                "event_id": f"new-{bird}-{week}",
+                "individual_local_identifier": f"new-bird-{bird}",
+                "tag_local_identifier": f"new-tag-{bird}",
+                "timestamp": start + timedelta(weeks=week),
+                "location_long": -80.0 + bird / 10 + week / 1000,
+                "location_lat": 40.0 + bird / 10 + week / 1000,
+                "visible": True,
+            }
+            for bird in range(birds)
+            for week in range(weeks)
+        ]
+    )
+
+
+def _reference() -> pl.DataFrame:
+    return pl.DataFrame(
+        {
+            "event-id": ["old-event"],
+            "individual-local-identifier": ["old-bird"],
+            "tag-local-identifier": ["old-tag"],
+            "timestamp": [datetime(2015, 1, 1)],
+            "location-long": [-90.0],
+            "location-lat": [45.0],
+            "visible": [True],
+        }
+    )
+
+
+def test_post_release_cohort_with_coverage_is_eligible() -> None:
+    result = audit_tracking_events(_events(), _reference())
+    assert result.report["eligibility"] == "ELIGIBLE_POST_RELEASE_CANDIDATE"
+    assert result.report["independent_test_gate_passed"] is True
+    assert result.report["paper_eligible"] is False
+    assert result.report["birds"]["meeting_week_threshold"] == 8
+    assert result.candidate_events.height == 8 * 12
+
+
+def test_pre_release_cohort_needs_provenance_confirmation() -> None:
+    result = audit_tracking_events(
+        _events(start=datetime(2022, 1, 6, 12)), _reference()
+    )
+    assert (
+        result.report["eligibility"]
+        == "NEEDS_PROVENANCE_CONFIRMATION_PRE_RELEASE_ONLY"
+    )
+    assert result.candidate_events.is_empty()
+
+
+def test_any_reference_identifier_overlap_rejects_cohort() -> None:
+    events = _events().with_columns(
+        pl.when(pl.col("event_id") == "new-0-0")
+        .then(pl.lit("old-event"))
+        .otherwise(pl.col("event_id"))
+        .alias("event_id")
+    )
+    result = audit_tracking_events(events, _reference())
+    assert result.report["eligibility"] == "REJECT_REFERENCE_OVERLAP"
+    assert result.report["reference_overlap"]["event_identifiers"]["count"] == 1
+
+
+def test_invalid_and_duplicate_rows_remain_visible_in_evidence() -> None:
+    valid = _events(birds=1, weeks=2).with_columns(
+        pl.col("timestamp").cast(pl.String)
+    )
+    duplicate = valid.row(0, named=True)
+    invalid = {
+        **valid.row(1, named=True),
+        "event_id": "invalid",
+        "timestamp": "not-a-time",
+        "location_lat": 120.0,
+    }
+    frame = pl.concat(
+        [valid, pl.DataFrame([duplicate, invalid])], how="diagonal_relaxed"
+    )
+    result = audit_tracking_events(frame, _reference())
+    quality = result.report["quality"]
+    assert quality["duplicate_event_id_extra_rows"] == 1
+    assert quality["duplicate_bird_timestamp_coordinate_extra_rows"] == 1
+    assert quality["invalid_timestamp_rows"] == 1
+    assert quality["invalid_latitude_rows"] == 1
+
+
+class _FakeResponse:
+    def __init__(self, payload: bytes, headers: dict[str, str]) -> None:
+        self._stream = io.BytesIO(payload)
+        self.headers = headers
+
+    def __enter__(self) -> _FakeResponse:
+        return self
+
+    def __exit__(self, *args: object) -> None:
+        return None
+
+    def read(self, size: int = -1) -> bytes:
+        return self._stream.read(size)
+
+
+def test_downloader_saves_license_and_stops(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    payload = b"<html><body>License Terms: review me</body></html>"
+    response = _FakeResponse(payload, {"accept-license": "true"})
+    monkeypatch.setattr(
+        "urllib.request.urlopen", lambda request, timeout: response
+    )
+    destination = tmp_path / "events.csv"
+    with pytest.raises(LicenseRequired) as caught:
+        _download_entity(
+            {"entity_type": "event", "study_id": "1"},
+            destination,
+            Credential(api_token="never-serialize-this-token"),
+            license_md5=None,
+            timeout=1,
+            retries=0,
+            force=False,
+        )
+    assert caught.value.path.read_bytes() == payload
+    assert len(caught.value.md5) == 32
+    assert not destination.exists()
+    assert _is_license_response({}, payload)
+
+
+def test_download_manifest_never_serializes_credentials(tmp_path: Path) -> None:
+    (tmp_path / "study.csv").write_text("id,name\n1,test\n", encoding="utf-8")
+    manifest = build_manifest(
+        tmp_path,
+        study_id="1",
+        sensor_type_id="653",
+        status="DOWNLOADED",
+        license_md5=None,
+        entity_statuses={"study": "downloaded"},
+    )
+    serialized = json.dumps(manifest)
+    assert "never-serialize-this-token" not in serialized
+    assert "username" not in serialized
+    assert "password" not in serialized
+    assert manifest["authentication_serialized"] is False

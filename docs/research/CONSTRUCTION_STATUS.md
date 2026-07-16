@@ -114,6 +114,23 @@ Stage3 微调对照为 443.33 km，群体约束带来 5.97 km 正信号；BirdFl
 M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow-only 只作为群体
 参考线。预注册主要终点是外部测试 S1 token NLL，不能用 smoke loss 或单种子最佳值替代。
 
+## 施工中：M7 独立队列与 tracking-free prior
+
+| 状态 | 文件/门槛 | 完成内容 | 验证 |
+|---|---|---|---|
+| `DONE` | `src/evaluation/tracking_data_quality.py` | Movebank 字段标准化、有效性/重复/重叠、发布后覆盖与资格状态 | 合成审计通过；全项目 53/53 tests |
+| `DONE` | `scripts/download_movebank_study.py` | token/basic auth、可恢复下载、reference tables、人工许可停点与无凭据 manifest | license response 和 secret serialization 单元测试 |
+| `DONE` | `scripts/audit_independent_tracking.py` | 调用统一审计；仅合格时生成真实周观测候选及输入/输出哈希 | 合成 8 鸟×12 周通过；发布前/重叠失败即停 |
+| `DONE` | `notebooks/m7_independent_tracking_quality.ipynb` | acquisition、参考队列 profile、审计结果与周覆盖的可复现伴随 notebook | 从头执行；`BLOCKED_DOWNLOAD`；参考表 23,799 行/71 鸟 |
+| `DONE` | `docs/research/M7_BIRDFLOW_LOO_PARAMETER_AUDIT.json` | 冻结官方 2026 all-species LOO 规则、源文件哈希与 American Woodcock 参数 | Zenodo `data.tar.gz` MD5 和结果行交叉核验 |
+| `DONE` | `docs/research/M7_INDEPENDENT_TRACKING_PROTOCOL.md` | 两个正交门槛、阈值、状态、许可和停止规则 | 代码/官方 API/论文与归档逐项对照 |
+| `BLOCKED` | Movebank study `3515664596` | 候选事件尚未下载 | 缺账户凭据与人工 license review |
+| `BLOCKED` | American Woodcock LOO model artifact | LOO 参数已核验；对应 2023 eBird S&T 150 km 模型尚未取得/重建 | 取得后必须做 52 周、质量守恒和 S1 投影 QA |
+
+M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说明测试队列候选合格；
+`LOO_PARAMETER_PROVENANCE=VERIFIED` 只说明参数未读取目标物种 tracking。二者都不等同于
+完整论文资格。
+
 ## 已完成：研究记录基础设施
 
 | 状态 | 文件 | 完成内容 | 验证 |
@@ -129,6 +146,7 @@ M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow
 | `DONE` | `docs/research/M4_ARTIFACT_MANIFEST.json` | 分层网格拟合、周编码、BirdFlow 直接投影、三阶段重训和新 M4 结果哈希 | JSON 解析、路径与 SHA-256 核验 |
 | `DONE` | `docs/research/M5_ARTIFACT_MANIFEST.json` | 三路切分、校准、NASA POWER 环境、Stage3 对照和外部测试结果哈希 | JSON 解析、路径与 SHA-256 核验 |
 | `DONE` | `docs/research/MILESTONE_PROVENANCE_POLICY.md` | 区分冻结产物失败与后续源码演化 | `scripts/validate_milestone_manifests.py` |
+| `DONE` | `docs/research/M7_INDEPENDENT_TRACKING_PROTOCOL.md` | 独立队列与 tracking-free prior 双门槛 | 官方代码、数据归档和本地审计实现交叉核验 |
 | `DONE` | `scripts/build_m1_artifact_manifest.py` | 补齐 M1 研究记录基础设施 manifest | 路径、大小与 SHA-256 |
 | `DONE` | `scripts/export_birdflow_rds.py` | 官方 BirdFlowR RDS 导出为可移植无 pickle NPZ，并核验 52 周分布/转移 | American Woodcock 官方模型 722 格点、52 周导出 |
 | `DONE` | `scripts/project_birdflow_to_s1.py` | 官方 BirdFlow 归档、坐标长表/GeoTIFF 与流量端点投影到冻结 S1 | 正式 American Woodcock：52 周、338 abundance 行、2,353 transition 行；质量守恒 |
@@ -154,11 +172,12 @@ M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow
   已降至 6.30 km。M5 已修复历史验证集复用问题；真正外部测试上当前最佳 Stage3
   为 437.37 km，仍未优于 BirdFlow 的 292.33 km。此前 Stage2 364.86 km 只保留为
   存在 checkpoint 选择偏差的历史诊断，不能作为论文主结果。
-- M5 第一遍校准、历史气候态和群体约束已完成。M6 已转向 BirdFlow 是否在训练个体稀缺、
-  观测缺口增长时改善 token 预测；当前下一步是运行冻结的五种子完整矩阵及逐鸟配对推断。
-- BirdFlow 数据独立性核验已完成且不通过：官方 American Woodcock 模型用同一
-  `10.5441/001/1.8764q39q` tracking dataset 做物种特异超参数选择。下一科学阻塞是获得
-  独立 tracking cohort，或用跨物种 LOO 超参数重建不看 woodcock tracking 的 prior。
+- M5 第一遍校准、历史气候态和群体约束已完成。M6 的五种子完整矩阵及逐鸟配对推断
+  已冻结；因目标物种 tracking 调参泄漏，只能作为诊断上界。
+- BirdFlow 数据独立性核验已完成且不通过：官方 legacy American Woodcock 模型用同一
+  `10.5441/001/1.8764q39q` tracking dataset 做物种特异超参数选择。2026 官方归档已将
+  all-species LOO 组合核验为 `obs1.0/ent0.001443/dist0.008658/pow0.2`；当前科学阻塞是
+  重建/取得该 LOO 模型，以及完成 Movebank `3515664596` 的人工授权和发布后队列审计。
 - 历史 `data/*.csv` 尚未补齐 DOI、许可和推荐引用，暂不能进入正式论文实验。
 
 最后更新：2026-07-17。

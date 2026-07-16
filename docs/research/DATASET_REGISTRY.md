@@ -9,10 +9,13 @@
 | ID | 数据集/资源 | 本地路径 | 来源与引用 | 许可 | 下载日期 | citation_status | paper_use |
 |---|---|---|---|---|---|---|---|
 | `BF-AMEWOO-RASTER-EXAMPLE` | American Woodcock eBird S&T 52-band 示例 GeoTIFF | `data/external/birdflow/ebird_st/amewoo-moll-2019-croptoextent-100.tif` | BirdFlowPy 官方仓库；不是完整论文数据 | 产品版本引用待补 | 2026-07-14 | `PENDING_CITATION` | `NO`，仅冒烟 |
-| `MB-AMEWOO-2021` | USGS Woodcock Migration tracking package | `data/external/birdflow/tracking/american_woodcock/` | Moore et al. (2021), Movebank Data Repository, DOI `10.5441/001/1.8764q39q`, BibTeX `moore2021woodcockdataset` | CC0 1.0 | 2026-07-14 | `VERIFIED` | `YES` |
+| `MB-AMEWOO-2021` | USGS Woodcock Migration tracking package | `data/external/birdflow/tracking/american_woodcock/` | Moore et al. (2021), Movebank Data Repository, DOI `10.5441/001/1.8764q39q`, BibTeX `moore2021woodcockdataset` | CC0 1.0 | 2026-07-14 | `VERIFIED` | `YES`，历史 predictor 训练；`NO`，独立 BirdFlow 测试 |
 | `USGS-BWTE-KMZ` | Blue-winged Teal filtered Argos tracks | `data/external/birdflow/tracking/blue_winged_teal/blueWingedTeal_USGS_ASC_argos_all_filtered.kmz` | USGS Alaska Science Center tracking portal | 许可和推荐引用待核验 | 2026-07-14 | `PENDING_CITATION` | `NO` |
 | `BF-COLLECTION-METADATA` | BirdFlow 2026/legacy collection indexes | `data/external/birdflow/metadata/` | BirdFlow S3 collection indexes和美国丘鹬 bitstream 清单 | 元数据镜像，仅用于来源核验 | 2026-07-14 | `VERIFIED` | `NO`，非观测数据 |
-| `BF-AMEWOO-LEGACY-MODEL` | American Woodcock 官方 BirdFlowR legacy model，100 km、52 周 | `data/external/birdflow/models/amewoo_prebreeding.Rds`；可移植副本 `amewoo_prebreeding_portable.npz` | BirdFlow 官方 model collection；BirdFlow `fuentes2023birdflow`；模型内 eBird 版本年 2021、BirdFlow v3 | collection 未单列模型许可；只用于研究和派生、不随 Git 再分发 | 2026-07-16 | `VERIFIED` | `YES`，当前 American Woodcock M2/M3 |
+| `BF-AMEWOO-LEGACY-MODEL` | American Woodcock 官方 BirdFlowR legacy model，100 km、52 周 | `data/external/birdflow/models/amewoo_prebreeding.Rds`；可移植副本 `amewoo_prebreeding_portable.npz` | BirdFlow 官方 model collection；BirdFlow `fuentes2023birdflow`；模型内 eBird 版本年 2021、BirdFlow v3 | collection 未单列模型许可；只用于研究和派生、不随 Git 再分发 | 2026-07-16 | `VERIFIED` | `YES`，历史 M2–M6 诊断；`NO`，M7 正式 prior |
+| `BF-TUNING-2026-AMEWOO-LOO` | 2026 BirdFlow 跨物种 LOO 参数证据 | `docs/research/M7_BIRDFLOW_LOO_PARAMETER_AUDIT.json` | Chen et al. (2026)；Zenodo `10.5281/zenodo.19634291`；BirdFlowTuning commit `9b8dbaf` | CC BY 4.0 | 2026-07-17 | `VERIFIED_PARAMETERS` | `NO`，对应 LOO 模型尚未取得/重建 |
+| `DRYAD-AMEWOO-CLEMENTS-2024` | Clements et al. American Woodcock 季节迁徙汇总数据 | 尚未下载；Dryad version `278741` | Dryad `10.5061/dryad.2bvq83bxq`；BibTeX `clements2024woodcockdataset` | Dryad 元数据已核验；下载当前需 API token | 未下载 | `VERIFIED_METADATA` | `NO`，2017–2022 发布前汇总 RDS，不是 token 级原始位置 |
+| `MB-AMEWOO-EWMRC-3515664596` | American Woodcock Migration Ecology in Eastern North America | `data/external/movebank/ewmrc_american_woodcock/`（待授权下载） | Movebank Study ID `3515664596`；Clements et al. (2024) 为相关研究 | 账户权限与 study license 待人工确认 | 未下载 | `BLOCKED_AUTH_LICENSE` | `NO`，许可、发布后覆盖和重叠审计通过后再评估 |
 | `EBIRD-ST-FULL` | 完整 eBird Status & Trends 周丰度产品 | `data/external/birdflow/ebird_st/`（待下载） | 需通过 eBird S&T access key 获取并记录产品版本、物种、年份、周和裁剪范围 | 待申请时核验 | 未下载 | `PLANNED` | `NO`，取得并核验后改为 YES |
 
 ## 环境数据
@@ -35,7 +38,7 @@
 | `DERIVED-BF-S1-ABUNDANCE` | `VERIFIED` | `data/derived/birdflow_s1_abundance.parquet` | `BF-AMEWOO-LEGACY-MODEL`、`MB-AMEWOO-2021` 训练的冻结 tokenizer | `scripts/project_birdflow_to_s1.py`；相邻 provenance JSON | `YES`，American Woodcock；52 周质量与空间 QA 通过 |
 | `DERIVED-BF-S1-TRANSITIONS` | `VERIFIED` | `data/derived/birdflow_s1_transitions.parquet` | `BF-AMEWOO-LEGACY-MODEL`、同一冻结 tokenizer | `scripts/project_birdflow_to_s1.py`；相邻 provenance JSON | `YES`，American Woodcock；52 周 joint marginal 质量 QA 通过 |
 | `DERIVED-BF-S1-PRIOR` | `VERIFIED` | `data/derived/birdflow_s1_prior.npz` | `DERIVED-BF-S1-ABUNDANCE`、`DERIVED-BF-S1-TRANSITIONS` | `scripts/prepare_birdflow_prior.py` | `YES`，M2 网格投影 QA 和 M3 支持空间对照；不作为正式 contextual predictor 输入 |
-| `DERIVED-BF-CONTEXTUAL-S1` | `VERIFIED` | `data/derived/birdflow_tracking_s1_abundance.parquet`、`birdflow_tracking_s1_transitions.parquet`、`birdflow_tracking_s1_prior.npz` 与 provenance | `BF-AMEWOO-LEGACY-MODEL`、`DERIVED-AMEWOO-S1-ENCODED` 中排除 10 只验证鸟后的训练数据 | `scripts/calibrate_birdflow_to_tracking_s1.py`、`scripts/prepare_birdflow_prior.py` | `YES`，正式 American Woodcock Stage 2/3 输入；验证 S1 非零覆盖 98.84% |
+| `DERIVED-BF-CONTEXTUAL-S1` | `VERIFIED` | `data/derived/birdflow_tracking_s1_abundance.parquet`、`birdflow_tracking_s1_transitions.parquet`、`birdflow_tracking_s1_prior.npz` 与 provenance | `BF-AMEWOO-LEGACY-MODEL`、`DERIVED-AMEWOO-S1-ENCODED` 中排除 10 只验证鸟后的训练数据 | `scripts/calibrate_birdflow_to_tracking_s1.py`、`scripts/prepare_birdflow_prior.py` | `NO`，历史 M3/M5/M6 诊断；含目标物种 tracking 校准 |
 | `DERIVED-MC-ROLLOUTS` | `VERIFIED` | `results/paper/m3/rollouts/stage_1_heldout_52w.parquet` 至 `stage_3_heldout_52w.parquet` 与相邻 provenance JSON | 已核验追踪数据、冻结 tokenizer/predictor、`DERIVED-BF-CONTEXTUAL-S1` | `scripts/sample_trajectories.py`；逐条记录路径种子并自动写输入/模型/输出 SHA-256 | `YES`，M3 工程与 M4 输入；每阶段 10 鸟×100 路径×52 周，M3 QA 通过 |
 
 投影固定使用“格点中心、长度 1、`delta_hours=0` 的静止空间原型”；不能使用 raster
@@ -117,7 +120,9 @@ eaee71edb41ead72e8237cbc85e472525046325c3b150fc20d1bd68adc7e937b  USGS_Woodcock_
 ```
 
 GPS 表只有 316 条记录，适合管线验证，不足以单独支撑正式比较；正式实验需要按
-许可和质量规则评估完整 Argos 记录，并严格按个体切分。
+许可和质量规则评估完整 Argos 记录，并严格按个体切分。该数据已经参与官方
+American Woodcock BirdFlow 超参数选择，因此无论怎样重新切分，都不能再充当该模型的
+独立测试集。
 
 ## 历史 Movebank 下载库存
 
@@ -175,4 +180,4 @@ intended_split:
 notes:
 ```
 
-最后更新：2026-07-16。
+最后更新：2026-07-17。
