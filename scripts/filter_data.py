@@ -31,7 +31,7 @@ def get_csv_files(data_dir: str | Path) -> list[Path]:
 
 def calculate_bird_durations(csv_files: list[Path]) -> pl.DataFrame:
     """Calculate recording duration for each bird using lazy scanning.
-    
+
     Only loads the datetime and bird_id columns to minimize memory usage.
     """
     duration_frames: list[pl.DataFrame] = []
@@ -54,17 +54,18 @@ def calculate_bird_durations(csv_files: list[Path]) -> pl.DataFrame:
         # Parse timestamp to datetime
         if "timestamp" in df.columns:
             df = df.with_columns(
-                pl.col("timestamp").str.strptime(pl.Datetime, strict=False).alias("datetime")
+                pl.col("timestamp")
+                .str.strptime(pl.Datetime, strict=False)
+                .alias("datetime")
             ).drop("timestamp")
 
         # Calculate min/max datetime per bird in this file
-        file_durations = (
-            df.group_by("individual-local-identifier")
-            .agg([
+        file_durations = df.group_by("individual-local-identifier").agg(
+            [
                 pl.col("datetime").min().alias("min_datetime"),
                 pl.col("datetime").max().alias("max_datetime"),
                 pl.len().alias("record_count"),
-            ])
+            ]
         )
 
         duration_frames.append(file_durations)
@@ -78,15 +79,17 @@ def calculate_bird_durations(csv_files: list[Path]) -> pl.DataFrame:
     # Get global min/max per bird
     durations = (
         combined.group_by("individual-local-identifier")
-        .agg([
-            pl.col("min_datetime").min().alias("first_record"),
-            pl.col("max_datetime").max().alias("last_record"),
-            pl.col("record_count").sum().alias("record_count"),
-        ])
+        .agg(
+            [
+                pl.col("min_datetime").min().alias("first_record"),
+                pl.col("max_datetime").max().alias("last_record"),
+                pl.col("record_count").sum().alias("record_count"),
+            ]
+        )
         .with_columns(
-            (
-                (pl.col("last_record") - pl.col("first_record")).dt.total_hours()
-            ).alias("duration_hours")
+            ((pl.col("last_record") - pl.col("first_record")).dt.total_hours()).alias(
+                "duration_hours"
+            )
         )
         .sort("duration_hours", descending=True)
     )
@@ -100,7 +103,7 @@ def stream_filter_and_write(
     output_path: Path,
 ) -> int:
     """Stream process each CSV file and write filtered data.
-    
+
     Processes one file at a time to minimize memory usage.
     """
     total_records = 0
@@ -123,13 +126,13 @@ def stream_filter_and_write(
             )
         elif "timestamp" in df.columns and "datetime" not in df.columns:
             df = df.with_columns(
-                pl.col("timestamp").str.strptime(pl.Datetime, strict=False).alias("datetime")
+                pl.col("timestamp")
+                .str.strptime(pl.Datetime, strict=False)
+                .alias("datetime")
             )
 
         # Filter to valid birds
-        filtered = df.filter(
-            pl.col("individual-local-identifier").is_in(valid_birds)
-        )
+        filtered = df.filter(pl.col("individual-local-identifier").is_in(valid_birds))
 
         if not filtered.is_empty():
             total_records += filtered.height
@@ -155,18 +158,15 @@ def stream_filter_and_write(
 def get_unified_schema(csv_files: list[Path]) -> pl.Schema:
     """Get the union of all schemas from CSV files."""
     unified_schema = pl.Schema()
-    
+
     print("  Scanning files for schema unification...")
     for file_path in csv_files:
         try:
             # Read a sample to infer schema
             s = pl.read_csv(
-                file_path, 
-                n_rows=1000, 
-                ignore_errors=True,
-                infer_schema_length=1000
+                file_path, n_rows=1000, ignore_errors=True, infer_schema_length=1000
             ).schema
-            
+
             for name, dtype in s.items():
                 if name not in unified_schema:
                     unified_schema[name] = dtype
@@ -174,16 +174,22 @@ def get_unified_schema(csv_files: list[Path]) -> pl.Schema:
                     current_dtype = unified_schema[name]
                     if current_dtype != dtype:
                         # Simple type promotion
-                        if current_dtype in (pl.Int64, pl.Int32) and dtype in (pl.Float64, pl.Float32):
+                        if current_dtype in (pl.Int64, pl.Int32) and dtype in (
+                            pl.Float64,
+                            pl.Float32,
+                        ):
                             unified_schema[name] = pl.Float64
-                        elif current_dtype in (pl.Float64, pl.Float32) and dtype in (pl.Int64, pl.Int32):
-                            pass # Keep Float
+                        elif current_dtype in (pl.Float64, pl.Float32) and dtype in (
+                            pl.Int64,
+                            pl.Int32,
+                        ):
+                            pass  # Keep Float
                         elif current_dtype != dtype:
                             # Fallback to String for other mismatches
                             unified_schema[name] = pl.Utf8
         except Exception:
             pass
-            
+
     return unified_schema
 
 
@@ -193,7 +199,7 @@ def stream_filter_to_parquet(
     output_path: Path,
 ) -> int:
     """Stream process and write filtered data to a single Parquet file.
-    
+
     Uses PyArrow ParquetWriter for incremental writes to avoid memory issues.
     """
     import pyarrow.parquet as pq
@@ -204,7 +210,7 @@ def stream_filter_to_parquet(
 
     # Get unified schema first to ensure consistency
     unified_schema = get_unified_schema(csv_files)
-    
+
     # Ensure datetime is in schema (it's created from timestamp)
     if "datetime" not in unified_schema:
         unified_schema["datetime"] = pl.Datetime("us")
@@ -225,7 +231,9 @@ def stream_filter_to_parquet(
 
             # Ensure ID is string to match valid_birds and unified schema
             if "individual-local-identifier" in df.columns:
-                df = df.with_columns(pl.col("individual-local-identifier").cast(pl.Utf8))
+                df = df.with_columns(
+                    pl.col("individual-local-identifier").cast(pl.Utf8)
+                )
 
             # Ensure datetime column
             if df.schema.get("datetime") == pl.Utf8:
@@ -234,7 +242,9 @@ def stream_filter_to_parquet(
                 )
             elif "timestamp" in df.columns and "datetime" not in df.columns:
                 df = df.with_columns(
-                    pl.col("timestamp").str.strptime(pl.Datetime, strict=False).alias("datetime")
+                    pl.col("timestamp")
+                    .str.strptime(pl.Datetime, strict=False)
+                    .alias("datetime")
                 )
 
             # Filter to valid birds
@@ -251,11 +261,11 @@ def stream_filter_to_parquet(
                         filtered = filtered.with_columns(
                             pl.lit(None).cast(unified_schema[col_name]).alias(col_name)
                         )
-                
+
                 # Select columns in consistent order and cast to unified types
-                filtered = filtered.select([
-                    pl.col(c).cast(unified_schema[c]) for c in final_columns
-                ])
+                filtered = filtered.select(
+                    [pl.col(c).cast(unified_schema[c]) for c in final_columns]
+                )
 
                 # Convert to Arrow table
                 arrow_table = filtered.to_arrow()
@@ -282,7 +292,7 @@ def stream_filter_to_parquet(
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Filter trajectory data by recording duration (memory-efficient streaming)."
+        description="Filter trajectory data by recording duration (memory-efficient streaming)."  # noqa: E501
     )
     parser.add_argument(
         "--input",
@@ -328,15 +338,15 @@ def main() -> None:
         print(durations)
 
     # Get valid birds
-    valid_birds = durations.filter(
-        pl.col("duration_hours") > args.min_hours
-    )["individual-local-identifier"].to_list()
+    valid_birds = durations.filter(pl.col("duration_hours") > args.min_hours)[
+        "individual-local-identifier"
+    ].to_list()
 
     total_birds = durations.height
     total_records = durations["record_count"].sum()
-    valid_records = durations.filter(
-        pl.col("duration_hours") > args.min_hours
-    )["record_count"].sum()
+    valid_records = durations.filter(pl.col("duration_hours") > args.min_hours)[
+        "record_count"
+    ].sum()
 
     print("\nFiltering summary:")
     print(f"  Total birds: {total_birds}")

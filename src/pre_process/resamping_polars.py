@@ -17,10 +17,7 @@ def clean_and_resample(groups: dict, interval_hours: int = 2) -> dict:
             continue
 
         times = (
-            df_clean["datetime"]
-            .to_numpy()
-            .astype("datetime64[ns]")
-            .astype(np.int64)
+            df_clean["datetime"].to_numpy().astype("datetime64[ns]").astype(np.int64)
         )
 
         keep_mask = np.zeros(len(times), dtype=bool)

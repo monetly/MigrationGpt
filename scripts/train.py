@@ -20,16 +20,16 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-import polars as pl
-import torch
-from transformers import (
+import polars as pl  # noqa: E402
+import torch  # noqa: E402
+from transformers import (  # noqa: E402
     AutoModelForCausalLM,
     DataCollatorForLanguageModeling,
     Trainer,
     TrainingArguments,
 )
 
-from src.models import (
+from src.models import (  # noqa: E402
     HybridEncodingConfig,
     MigrationSequenceDataset,
     SequenceWindowConfig,
@@ -38,7 +38,7 @@ from src.models import (
     create_h3_only_tokenizer,
     save_h3_vocabulary,
 )
-from src.pre_process.pipeline_polars import run_pipeline
+from src.pre_process.pipeline_polars import run_pipeline  # noqa: E402
 
 
 def load_filtered_data(
@@ -82,22 +82,28 @@ def load_filtered_data(
     if min_duration_hours > 0 and "datetime" in df.columns:
         durations = (
             df.group_by("individual-local-identifier")
-            .agg([
-                pl.col("datetime").min().alias("first_record"),
-                pl.col("datetime").max().alias("last_record"),
-            ])
+            .agg(
+                [
+                    pl.col("datetime").min().alias("first_record"),
+                    pl.col("datetime").max().alias("last_record"),
+                ]
+            )
             .with_columns(
-                (pl.col("last_record") - pl.col("first_record")).dt.total_hours().alias("duration_hours")
+                (pl.col("last_record") - pl.col("first_record"))
+                .dt.total_hours()
+                .alias("duration_hours")
             )
         )
 
-        valid_birds = durations.filter(
-            pl.col("duration_hours") > min_duration_hours
-        )["individual-local-identifier"].to_list()
+        valid_birds = durations.filter(pl.col("duration_hours") > min_duration_hours)[
+            "individual-local-identifier"
+        ].to_list()
 
         if valid_birds:
             df = df.filter(pl.col("individual-local-identifier").is_in(valid_birds))
-            print(f"After filtering (>{min_duration_hours}h): {df.height:,} records, {len(valid_birds)} birds")
+            print(
+                f"After filtering (>{min_duration_hours}h): {df.height:,} records, {len(valid_birds)} birds"  # noqa: E501
+            )
 
     return df
 
@@ -157,7 +163,9 @@ def prepare_training_data(
 
     # Resize embeddings if needed
     if model.get_input_embeddings().num_embeddings != len(tokenizer):
-        print(f"  Resizing embeddings: {model.get_input_embeddings().num_embeddings} -> {len(tokenizer)}")
+        print(
+            f"  Resizing embeddings: {model.get_input_embeddings().num_embeddings} -> {len(tokenizer)}"  # noqa: E501
+        )
         model.resize_token_embeddings(len(tokenizer))
 
     # Create dataset
@@ -211,19 +219,37 @@ def main() -> None:
 
     # Encoding arguments
     parser.add_argument("--h3-resolution", type=int, default=6, help="H3 resolution.")
-    parser.add_argument("--window-size", type=int, default=64, help="Sequence window size.")
+    parser.add_argument(
+        "--window-size", type=int, default=64, help="Sequence window size."
+    )
     parser.add_argument("--stride", type=int, default=32, help="Window stride.")
-    parser.add_argument("--min-window-size", type=int, default=8, help="Minimum window size.")
-    parser.add_argument("--sequence-length", type=int, default=512, help="Max sequence length.")
+    parser.add_argument(
+        "--min-window-size", type=int, default=8, help="Minimum window size."
+    )
+    parser.add_argument(
+        "--sequence-length", type=int, default=512, help="Max sequence length."
+    )
 
     # Training arguments
-    parser.add_argument("--batch-size", type=int, default=4, help="Per-device batch size.")
-    parser.add_argument("--grad-accum", type=int, default=4, help="Gradient accumulation steps.")
-    parser.add_argument("--learning-rate", type=float, default=2e-5, help="Learning rate.")
+    parser.add_argument(
+        "--batch-size", type=int, default=4, help="Per-device batch size."
+    )
+    parser.add_argument(
+        "--grad-accum", type=int, default=4, help="Gradient accumulation steps."
+    )
+    parser.add_argument(
+        "--learning-rate", type=float, default=2e-5, help="Learning rate."
+    )
     parser.add_argument("--epochs", type=float, default=3.0, help="Number of epochs.")
-    parser.add_argument("--warmup-ratio", type=float, default=0.03, help="Warmup ratio.")
-    parser.add_argument("--logging-steps", type=int, default=10, help="Logging interval.")
-    parser.add_argument("--save-steps", type=int, default=500, help="Checkpoint save interval.")
+    parser.add_argument(
+        "--warmup-ratio", type=float, default=0.03, help="Warmup ratio."
+    )
+    parser.add_argument(
+        "--logging-steps", type=int, default=10, help="Logging interval."
+    )
+    parser.add_argument(
+        "--save-steps", type=int, default=500, help="Checkpoint save interval."
+    )
     parser.add_argument("--fp16", action="store_true", help="Use FP16 mixed precision.")
     parser.add_argument("--bf16", action="store_true", help="Use BF16 mixed precision.")
 

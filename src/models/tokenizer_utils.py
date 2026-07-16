@@ -17,12 +17,7 @@ def collect_h3_vocabulary(df: pl.DataFrame) -> list[str]:
     """Return sorted vocabulary strings like ``<H3:8a2a...>``."""
     if "h3_index" not in df.columns or df.is_empty():
         return []
-    values = (
-        pl.Series("h3_index", df["h3_index"])
-        .drop_nulls()
-        .unique()
-        .to_list()
-    )
+    values = pl.Series("h3_index", df["h3_index"]).drop_nulls().unique().to_list()
     tokens = {f"{H3_TOKEN_PREFIX}{value}{H3_TOKEN_SUFFIX}" for value in values}
     return sorted(tokens)
 
@@ -30,7 +25,9 @@ def collect_h3_vocabulary(df: pl.DataFrame) -> list[str]:
 def save_h3_vocabulary(tokens: Sequence[str], path: str | Path) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(sorted(set(tokens)), ensure_ascii=False, indent=2), encoding="utf-8")
+    path.write_text(
+        json.dumps(sorted(set(tokens)), ensure_ascii=False, indent=2), encoding="utf-8"
+    )
     return path
 
 
@@ -185,10 +182,23 @@ def create_h3_only_tokenizer(
 
     # Additional tokens for the encoding format
     encoding_tokens = [
-        "<GEO", "<DIST", "<TIME", ">",  # Tag markers
-        "lat=", "lon=", "short=", "medium=",  # Attribute names
-        "year_sin=", "year_cos=", "day_sin=", "day_cos=", "dt=",  # Time attributes
-        "+", "-", ".", " ",  # Number formatting
+        "<GEO",
+        "<DIST",
+        "<TIME",
+        ">",  # Tag markers
+        "lat=",
+        "lon=",
+        "short=",
+        "medium=",  # Attribute names
+        "year_sin=",
+        "year_cos=",
+        "day_sin=",
+        "day_cos=",
+        "dt=",  # Time attributes
+        "+",
+        "-",
+        ".",
+        " ",  # Number formatting
     ]
     # Add digits
     encoding_tokens.extend([str(i) for i in range(10)])
@@ -211,6 +221,3 @@ def create_h3_only_tokenizer(
 
     fast_tokenizer.save_pretrained(save_dir)
     return fast_tokenizer, len(fast_tokenizer)
-
-
-

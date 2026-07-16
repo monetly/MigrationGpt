@@ -12,9 +12,7 @@ def load_source_dataset(csv_path: str) -> pl.DataFrame:
     df = pl.read_csv(csv_path)
 
     if df.schema.get("datetime") == pl.Utf8:
-        df = df.with_columns(
-            pl.col("datetime").str.strptime(pl.Datetime, strict=False)
-        )
+        df = df.with_columns(pl.col("datetime").str.strptime(pl.Datetime, strict=False))
     elif "timestamp" in df.columns and "datetime" not in df.columns:
         df = df.with_columns(
             pl.col("timestamp")

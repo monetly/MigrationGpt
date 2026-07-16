@@ -17,18 +17,18 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-import polars as pl
-import torch
-from transformers import AutoModelForCausalLM, AutoTokenizer
+import polars as pl  # noqa: E402
+import torch  # noqa: E402
+from transformers import AutoModelForCausalLM, AutoTokenizer  # noqa: E402
 
-from src.models import (
+from src.models import (  # noqa: E402
     HybridEncodingConfig,
     MigrationSequenceDataset,
     SequenceWindowConfig,
     TelemetryFeatureEngineer,
     compute_perplexity_by_bird,
 )
-from src.pre_process.pipeline_polars import run_pipeline
+from src.pre_process.pipeline_polars import run_pipeline  # noqa: E402
 
 
 def load_model_and_tokenizer(
@@ -36,7 +36,7 @@ def load_model_and_tokenizer(
     device: str | None = None,
 ) -> tuple:
     """Load finetuned model and tokenizer from checkpoint directory.
-    
+
     Returns:
         tuple: (model, tokenizer, device)
     """
@@ -89,14 +89,12 @@ def compute_single_bird_perplexity(
     sequence_length: int = 512,
 ) -> dict:
     """Compute perplexity for a single bird.
-    
+
     Returns:
         dict with bird_id, avg_nll, perplexity, and sample count
     """
     # Filter to single bird
-    bird_df = df.filter(
-        pl.col("individual-local-identifier") == bird_id
-    )
+    bird_df = df.filter(pl.col("individual-local-identifier") == bird_id)
 
     if bird_df.is_empty():
         return {"bird_id": bird_id, "error": "Bird not found in data"}
@@ -154,11 +152,15 @@ def compute_all_birds_perplexity(
         window_config=window_config,
     )
 
-    print(f"Computing perplexity for {feature_df['individual-local-identifier'].n_unique()} birds...")
+    print(
+        f"Computing perplexity for {feature_df['individual-local-identifier'].n_unique()} birds..."  # noqa: E501
+    )
     print(f"Total windows: {len(dataset)}")
 
     # Compute perplexity
-    result_df = compute_perplexity_by_bird(model, dataset, batch_size=batch_size, device=device)
+    result_df = compute_perplexity_by_bird(
+        model, dataset, batch_size=batch_size, device=device
+    )
 
     return result_df
 
@@ -168,19 +170,21 @@ def compute_species_average_perplexity(
     species_df: pl.DataFrame,
 ) -> pl.DataFrame:
     """Compute average perplexity per species.
-    
+
     Args:
         perplexity_df: DataFrame with bird_id, perplexity columns
         species_df: DataFrame with bird_id and species (individual-taxon-canonical-name) columns
-    
+
     Returns:
         DataFrame with species-level statistics
-    """
+    """  # noqa: E501
     # Get unique bird-species mapping
-    species_mapping = species_df.select([
-        "individual-local-identifier",
-        "individual-taxon-canonical-name",
-    ]).unique()
+    species_mapping = species_df.select(
+        [
+            "individual-local-identifier",
+            "individual-taxon-canonical-name",
+        ]
+    ).unique()
 
     # Join with perplexity data
     joined = perplexity_df.join(
@@ -193,14 +197,16 @@ def compute_species_average_perplexity(
     # Group by species and compute statistics
     species_stats = (
         joined.group_by("individual-taxon-canonical-name")
-        .agg([
-            pl.len().alias("bird_count"),
-            pl.col("perplexity").mean().alias("mean_perplexity"),
-            pl.col("perplexity").std().alias("std_perplexity"),
-            pl.col("perplexity").min().alias("min_perplexity"),
-            pl.col("perplexity").max().alias("max_perplexity"),
-            pl.col("perplexity").median().alias("median_perplexity"),
-        ])
+        .agg(
+            [
+                pl.len().alias("bird_count"),
+                pl.col("perplexity").mean().alias("mean_perplexity"),
+                pl.col("perplexity").std().alias("std_perplexity"),
+                pl.col("perplexity").min().alias("min_perplexity"),
+                pl.col("perplexity").max().alias("max_perplexity"),
+                pl.col("perplexity").median().alias("median_perplexity"),
+            ]
+        )
         .sort("mean_perplexity")
     )
 
@@ -255,10 +261,16 @@ def main() -> None:
 
     # Encoding arguments
     parser.add_argument("--h3-resolution", type=int, default=6, help="H3 resolution.")
-    parser.add_argument("--window-size", type=int, default=64, help="Sequence window size.")
+    parser.add_argument(
+        "--window-size", type=int, default=64, help="Sequence window size."
+    )
     parser.add_argument("--stride", type=int, default=32, help="Window stride.")
-    parser.add_argument("--min-window-size", type=int, default=8, help="Minimum window size.")
-    parser.add_argument("--sequence-length", type=int, default=512, help="Max sequence length.")
+    parser.add_argument(
+        "--min-window-size", type=int, default=8, help="Minimum window size."
+    )
+    parser.add_argument(
+        "--sequence-length", type=int, default=512, help="Max sequence length."
+    )
 
     # Output arguments
     parser.add_argument(
@@ -305,7 +317,9 @@ def main() -> None:
 
         df = pl.concat(frames, how="vertical")
 
-    print(f"Loaded {df.height:,} records, {df['individual-local-identifier'].n_unique()} birds")
+    print(
+        f"Loaded {df.height:,} records, {df['individual-local-identifier'].n_unique()} birds"  # noqa: E501
+    )
 
     # Configure encoding
     encoding_config = HybridEncodingConfig(h3_resolution=args.h3_resolution)
@@ -319,9 +333,13 @@ def main() -> None:
     if args.bird_id:
         print(f"\nComputing perplexity for bird: {args.bird_id}")
         result = compute_single_bird_perplexity(
-            model, tokenizer, device, df,
+            model,
+            tokenizer,
+            device,
+            df,
             args.bird_id,
-            encoding_config, window_config,
+            encoding_config,
+            window_config,
             sequence_length=args.sequence_length,
         )
         print("\nResult:")
@@ -350,8 +368,12 @@ def main() -> None:
 
         # Compute perplexity for all birds of this species
         result_df = compute_all_birds_perplexity(
-            model, tokenizer, device, species_df,
-            encoding_config, window_config,
+            model,
+            tokenizer,
+            device,
+            species_df,
+            encoding_config,
+            window_config,
             sequence_length=args.sequence_length,
             batch_size=args.batch_size,
         )
@@ -375,8 +397,12 @@ def main() -> None:
         print("\nComputing perplexity for all birds...")
 
         result_df = compute_all_birds_perplexity(
-            model, tokenizer, device, df,
-            encoding_config, window_config,
+            model,
+            tokenizer,
+            device,
+            df,
+            encoding_config,
+            window_config,
             sequence_length=args.sequence_length,
             batch_size=args.batch_size,
         )

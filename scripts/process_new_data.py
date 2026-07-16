@@ -20,14 +20,17 @@ from pathlib import Path
 PROJECT_ROOT = Path(__file__).parent.parent
 sys.path.insert(0, str(PROJECT_ROOT))
 
-import polars as pl
+import polars as pl  # noqa: E402
 
-from src.models.encoding import (
+from src.models.encoding import (  # noqa: E402
     HybridEncodingConfig,
     TelemetryFeatureEngineer,
 )
-from src.models.tokenizer_utils import collect_h3_vocabulary, save_h3_vocabulary
-from src.pre_process.resamping_polars import resample_dataframe
+from src.models.tokenizer_utils import (  # noqa: E402
+    collect_h3_vocabulary,
+    save_h3_vocabulary,
+)
+from src.pre_process.resamping_polars import resample_dataframe  # noqa: E402
 
 
 def load_data_file(file_path: str | Path) -> pl.DataFrame:
@@ -45,19 +48,21 @@ def load_data_file(file_path: str | Path) -> pl.DataFrame:
 
     # Ensure datetime column exists
     if df.schema.get("datetime") == pl.Utf8:
-        df = df.with_columns(
-            pl.col("datetime").str.strptime(pl.Datetime, strict=False)
-        )
+        df = df.with_columns(pl.col("datetime").str.strptime(pl.Datetime, strict=False))
     elif "timestamp" in df.columns and "datetime" not in df.columns:
         df = df.with_columns(
-            pl.col("timestamp").str.strptime(pl.Datetime, strict=False).alias("datetime")
+            pl.col("timestamp")
+            .str.strptime(pl.Datetime, strict=False)
+            .alias("datetime")
         )
 
     # Ensure coordinates are float
-    df = df.with_columns([
-        pl.col("location-lat").cast(pl.Float64, strict=False),
-        pl.col("location-long").cast(pl.Float64, strict=False),
-    ])
+    df = df.with_columns(
+        [
+            pl.col("location-lat").cast(pl.Float64, strict=False),
+            pl.col("location-long").cast(pl.Float64, strict=False),
+        ]
+    )
 
     return df
 
@@ -68,7 +73,7 @@ def process_data_file(
     encoding_config: HybridEncodingConfig | None = None,
 ) -> tuple[pl.DataFrame, pl.DataFrame]:
     """Load, resample, and engineer features for a single data file.
-    
+
     Returns:
         tuple: (resampled_df, feature_df)
     """
@@ -97,9 +102,9 @@ def process_directory(
     encoding_config: HybridEncodingConfig | None = None,
 ) -> tuple[pl.DataFrame, pl.DataFrame]:
     """Process all data files in a directory.
-    
+
     Supports both CSV and Parquet files. Skips non-data files.
-    
+
     Returns:
         tuple: (combined_resampled_df, combined_feature_df)
     """
@@ -109,13 +114,15 @@ def process_directory(
     data_files = list(input_path.glob("*.csv")) + list(input_path.glob("*.parquet"))
 
     if not data_files:
-        data_files = list(input_path.rglob("*.csv")) + list(input_path.rglob("*.parquet"))
+        data_files = list(input_path.rglob("*.csv")) + list(
+            input_path.rglob("*.parquet")
+        )
 
     # Filter out non-trajectory files (like bird_durations.csv)
     data_files = [
-        f for f in data_files
-        if not f.name.startswith("bird_durations")
-        and "processed" not in f.name.lower()
+        f
+        for f in data_files
+        if not f.name.startswith("bird_durations") and "processed" not in f.name.lower()
     ]
 
     if not data_files:
@@ -170,79 +177,97 @@ def process_parquet_in_chunks(
     batch_size: int = 41,
 ) -> tuple[Path, Path]:
     """Process a large Parquet file in chunks to avoid OOM.
-    
+
     Writes output as a partitioned parquet dataset (directory of files).
     """
     print(f"Processing large Parquet file in chunks: {parquet_path.name}")
-    
+
     # Prepare output directories
     resampled_dir = output_dir / "resampled.parquet"
     features_dir = output_dir / "features.parquet"
-    
+
     if resampled_dir.exists():
         shutil.rmtree(resampled_dir)
     resampled_dir.mkdir(parents=True, exist_ok=True)
-    
+
     if features_dir.exists():
         shutil.rmtree(features_dir)
     features_dir.mkdir(parents=True, exist_ok=True)
 
     # Scan to get unique birds
     lf = pl.scan_parquet(parquet_path)
-    
+
     # Ensure datetime column exists in lazy plan
     schema = lf.collect_schema()
     if "datetime" not in schema.names() and "timestamp" in schema.names():
         lf = lf.with_columns(
-            pl.col("timestamp").str.strptime(pl.Datetime, strict=False).alias("datetime")
+            pl.col("timestamp")
+            .str.strptime(pl.Datetime, strict=False)
+            .alias("datetime")
         )
-    
+
     # Ensure coordinates are float
-    lf = lf.with_columns([
-        pl.col("location-lat").cast(pl.Float64, strict=False),
-        pl.col("location-long").cast(pl.Float64, strict=False),
-    ])
-    
+    lf = lf.with_columns(
+        [
+            pl.col("location-lat").cast(pl.Float64, strict=False),
+            pl.col("location-long").cast(pl.Float64, strict=False),
+        ]
+    )
+
     print("Scanning for unique bird IDs...")
     try:
-        bird_ids = lf.select("individual-local-identifier").unique().collect().get_column("individual-local-identifier").to_list()
+        bird_ids = (
+            lf.select("individual-local-identifier")
+            .unique()
+            .collect()
+            .get_column("individual-local-identifier")
+            .to_list()
+        )
     except Exception as e:
         print(f"Error getting unique IDs: {e}")
         # Fallback: try to read just that column
-        bird_ids = pl.read_parquet(parquet_path, columns=["individual-local-identifier"])["individual-local-identifier"].unique().to_list()
-        
+        bird_ids = (
+            pl.read_parquet(parquet_path, columns=["individual-local-identifier"])[
+                "individual-local-identifier"
+            ]
+            .unique()
+            .to_list()
+        )
+
     print(f"Found {len(bird_ids)} birds. Processing in batches of {batch_size}...")
-    
+
     num_batches = math.ceil(len(bird_ids) / batch_size)
-    
+
     total_resampled_rows = 0
-    
+
     for i in range(num_batches):
         batch_ids = bird_ids[i * batch_size : (i + 1) * batch_size]
-        print(f"  Batch {i+1}/{num_batches} ({len(batch_ids)} birds)...")
-        
+        print(f"  Batch {i + 1}/{num_batches} ({len(batch_ids)} birds)...")
+
         # Filter and materialize batch
-        batch_df = lf.filter(pl.col("individual-local-identifier").is_in(batch_ids)).collect()
-        
+        batch_df = lf.filter(
+            pl.col("individual-local-identifier").is_in(batch_ids)
+        ).collect()
+
         if batch_df.is_empty():
             continue
-            
+
         # Resample
         resampled_df = resample_dataframe(batch_df, interval_hours=interval_hours)
         total_resampled_rows += resampled_df.height
-        
+
         # Feature engineering
         engineer = TelemetryFeatureEngineer(encoding_config or HybridEncodingConfig())
         feature_df = engineer.transform(resampled_df)
-        
+
         # Write batch
         part_name = f"part_{i:04d}.parquet"
         resampled_df.write_parquet(resampled_dir / part_name)
         feature_df.write_parquet(features_dir / part_name)
-        
+
     print(f"Total resampled records: {total_resampled_rows:,}")
     print(f"Saved partitioned data to:\n  {resampled_dir}\n  {features_dir}")
-    
+
     return resampled_dir, features_dir
 
 
@@ -302,10 +327,10 @@ def main() -> None:
 
     resampled_path = None
     features_path = None
-    
+
     # Check if input is a large parquet file
     is_large_parquet = input_path.is_file() and input_path.suffix == ".parquet"
-    
+
     if is_large_parquet:
         resampled_path, features_path = process_parquet_in_chunks(
             input_path,
@@ -346,7 +371,9 @@ def main() -> None:
             # Summary
             print("-" * 50)
             print(f"Total resampled records: {resampled_df.height:,}")
-            print(f"Total birds: {resampled_df['individual-local-identifier'].n_unique()}")
+            print(
+                f"Total birds: {resampled_df['individual-local-identifier'].n_unique()}"
+            )
 
             # Save outputs
             if args.format == "parquet":
@@ -368,10 +395,15 @@ def main() -> None:
         print("Collecting H3 vocabulary...")
         if features_path.is_dir():
             # Read from partitioned dataset
-            vocab_df = pl.scan_parquet(features_path / "*.parquet").select("h3_index").unique().collect()
+            vocab_df = (
+                pl.scan_parquet(features_path / "*.parquet")
+                .select("h3_index")
+                .unique()
+                .collect()
+            )
         else:
             vocab_df = pl.read_parquet(features_path, columns=["h3_index"]).unique()
-            
+
         vocab_tokens = collect_h3_vocabulary(vocab_df)
         vocab_path = output_dir / "h3_vocabulary.json"
         save_h3_vocabulary(vocab_tokens, vocab_path)

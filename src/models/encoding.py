@@ -7,13 +7,10 @@ This module therefore avoids chat-style (system/user) formatting by default.
 
 from __future__ import annotations
 
-import json
 import math
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import datetime
-from pathlib import Path
-from typing import Literal
 
 import polars as pl
 from torch.utils.data import Dataset
@@ -98,7 +95,12 @@ class TelemetryFeatureEngineer:
         if df.is_empty():
             return df
 
-        required = {"individual-local-identifier", "location-lat", "location-long", "datetime"}
+        required = {
+            "individual-local-identifier",
+            "location-lat",
+            "location-long",
+            "datetime",
+        }
         missing = required.difference(df.columns)
         if missing:
             missing_cols = ", ".join(sorted(missing))
@@ -134,19 +136,27 @@ class TelemetryFeatureEngineer:
             + pl.col("datetime").dt.second() / 60
         )
         minute_of_year = (
-            (pl.col("datetime").dt.ordinal_day() - 1) * MINUTES_PER_DAY + minute_of_day
-        )
+            pl.col("datetime").dt.ordinal_day() - 1
+        ) * MINUTES_PER_DAY + minute_of_day
 
         engineered = sorted_df.with_columns(
             [
                 self._h3_expr().alias("h3_index"),
                 delta_hours.alias("delta_hours"),
-                self._haversine(lat_rad, lon_rad, lat_prev_short, lon_prev_short).alias("d1_km"),
-                self._haversine(lat_rad, lon_rad, lat_prev_medium, lon_prev_medium).alias("d3_km"),
+                self._haversine(lat_rad, lon_rad, lat_prev_short, lon_prev_short).alias(
+                    "d1_km"
+                ),
+                self._haversine(
+                    lat_rad, lon_rad, lat_prev_medium, lon_prev_medium
+                ).alias("d3_km"),
                 minute_of_day.alias("minute_of_day"),
                 minute_of_year.alias("minute_of_year"),
-                (2 * math.pi * minute_of_year / MINUTES_PER_YEAR).sin().alias("year_sin"),
-                (2 * math.pi * minute_of_year / MINUTES_PER_YEAR).cos().alias("year_cos"),
+                (2 * math.pi * minute_of_year / MINUTES_PER_YEAR)
+                .sin()
+                .alias("year_sin"),
+                (2 * math.pi * minute_of_year / MINUTES_PER_YEAR)
+                .cos()
+                .alias("year_cos"),
                 (2 * math.pi * minute_of_day / MINUTES_PER_DAY).sin().alias("day_sin"),
                 (2 * math.pi * minute_of_day / MINUTES_PER_DAY).cos().alias("day_cos"),
             ]
@@ -165,7 +175,9 @@ class TelemetryFeatureEngineer:
                 return None
             return latlng_to_cell(lat, lon, resolution)
 
-        return pl.struct(["location-lat", "location-long"]).map_elements(_encode, return_dtype=pl.Utf8)
+        return pl.struct(["location-lat", "location-long"]).map_elements(
+            _encode, return_dtype=pl.Utf8
+        )
 
     @staticmethod
     def _haversine(
@@ -176,13 +188,21 @@ class TelemetryFeatureEngineer:
     ) -> pl.Expr:
         dlat = lat_rad - prev_lat_rad
         dlon = lon_rad - prev_lon_rad
-        a = (dlat / 2).sin() ** 2 + prev_lat_rad.cos() * lat_rad.cos() * (dlon / 2).sin() ** 2
+        a = (dlat / 2).sin() ** 2 + prev_lat_rad.cos() * lat_rad.cos() * (
+            dlon / 2
+        ).sin() ** 2
         a = a.clip(lower_bound=0.0, upper_bound=1.0)
         return 2 * EARTH_RADIUS_KM * a.sqrt().arcsin()
 
     def _add_normalized_columns(self, df: pl.DataFrame) -> pl.DataFrame:
         stats = {}
-        for column in ["location-lat", "location-long", "d1_km", "d3_km", "delta_hours"]:
+        for column in [
+            "location-lat",
+            "location-long",
+            "d1_km",
+            "d3_km",
+            "delta_hours",
+        ]:
             if column in df.columns:
                 series = df[column]
                 mean = float(series.mean() or 0.0)
@@ -196,15 +216,27 @@ class TelemetryFeatureEngineer:
 
         df = df.with_columns(
             [
-                ((pl.col("location-lat") - lat_stats[0]) / lat_stats[1]).fill_null(0.0).alias("lat_norm"),
-                ((pl.col("location-long") - lon_stats[0]) / lon_stats[1]).fill_null(0.0).alias("lon_norm"),
-                ((pl.col("d1_km") - d1_stats[0]) / d1_stats[1]).fill_null(0.0).alias("d1_norm"),
-                ((pl.col("d3_km") - d3_stats[0]) / d3_stats[1]).fill_null(0.0).alias("d3_norm"),
+                ((pl.col("location-lat") - lat_stats[0]) / lat_stats[1])
+                .fill_null(0.0)
+                .alias("lat_norm"),
+                ((pl.col("location-long") - lon_stats[0]) / lon_stats[1])
+                .fill_null(0.0)
+                .alias("lon_norm"),
+                ((pl.col("d1_km") - d1_stats[0]) / d1_stats[1])
+                .fill_null(0.0)
+                .alias("d1_norm"),
+                ((pl.col("d3_km") - d3_stats[0]) / d3_stats[1])
+                .fill_null(0.0)
+                .alias("d3_norm"),
             ]
         )
 
-        delta_norm = (pl.col("delta_hours") / self.config.delta_reference_hours).fill_null(0.0)
-        delta_norm = delta_norm.clip(lower_bound=0.0, upper_bound=self.config.delta_hours_cap)
+        delta_norm = (
+            pl.col("delta_hours") / self.config.delta_reference_hours
+        ).fill_null(0.0)
+        delta_norm = delta_norm.clip(
+            lower_bound=0.0, upper_bound=self.config.delta_hours_cap
+        )
         df = df.with_columns(delta_norm.alias("delta_hours_clamped"))
         return df
 
@@ -239,9 +271,13 @@ def encode_row_tokens(row: dict, config: TelemetryTokenizationConfig) -> list[st
             [
                 "<GEO",
                 "lat=",
-                *_float_to_char_tokens(row.get("lat_norm"), precision=config.geo_precision),
+                *_float_to_char_tokens(
+                    row.get("lat_norm"), precision=config.geo_precision
+                ),
                 "lon=",
-                *_float_to_char_tokens(row.get("lon_norm"), precision=config.geo_precision),
+                *_float_to_char_tokens(
+                    row.get("lon_norm"), precision=config.geo_precision
+                ),
                 ">",
             ]
         )
@@ -251,9 +287,13 @@ def encode_row_tokens(row: dict, config: TelemetryTokenizationConfig) -> list[st
             [
                 "<DIST",
                 "short=",
-                *_float_to_char_tokens(row.get("d1_norm"), precision=config.distance_precision),
+                *_float_to_char_tokens(
+                    row.get("d1_norm"), precision=config.distance_precision
+                ),
                 "medium=",
-                *_float_to_char_tokens(row.get("d3_norm"), precision=config.distance_precision),
+                *_float_to_char_tokens(
+                    row.get("d3_norm"), precision=config.distance_precision
+                ),
                 ">",
             ]
         )
@@ -263,15 +303,25 @@ def encode_row_tokens(row: dict, config: TelemetryTokenizationConfig) -> list[st
             [
                 "<TIME",
                 "year_sin=",
-                *_float_to_char_tokens(row.get("year_sin"), precision=config.time_precision),
+                *_float_to_char_tokens(
+                    row.get("year_sin"), precision=config.time_precision
+                ),
                 "year_cos=",
-                *_float_to_char_tokens(row.get("year_cos"), precision=config.time_precision),
+                *_float_to_char_tokens(
+                    row.get("year_cos"), precision=config.time_precision
+                ),
                 "day_sin=",
-                *_float_to_char_tokens(row.get("day_sin"), precision=config.time_precision),
+                *_float_to_char_tokens(
+                    row.get("day_sin"), precision=config.time_precision
+                ),
                 "day_cos=",
-                *_float_to_char_tokens(row.get("day_cos"), precision=config.time_precision),
+                *_float_to_char_tokens(
+                    row.get("day_cos"), precision=config.time_precision
+                ),
                 "dt=",
-                *_float_to_char_tokens(row.get("delta_hours_clamped"), precision=config.time_precision),
+                *_float_to_char_tokens(
+                    row.get("delta_hours_clamped"), precision=config.time_precision
+                ),
                 ">",
             ]
         )
@@ -317,7 +367,9 @@ def _build_sequence_windows(
             for record_tokens, _dt in window:
                 tokens.extend(record_tokens)
 
-            windows.append(SequenceWindow(tokens=tokens, bird_id=bird_id, start=start, end=end))
+            windows.append(
+                SequenceWindow(tokens=tokens, bird_id=bird_id, start=start, end=end)
+            )
             idx += max(1, config.stride)
 
     return windows
@@ -344,7 +396,7 @@ class MigrationSequenceDataset(Dataset):
 
         if self.tokenizer.pad_token_id is None:
             raise ValueError(
-                "Tokenizer must define pad_token_id (set tokenizer.pad_token) for padding."
+                "Tokenizer must define pad_token_id (set tokenizer.pad_token) for padding."  # noqa: E501
             )
 
         self._windows = _build_sequence_windows(
@@ -386,8 +438,6 @@ class MigrationSequenceDataset(Dataset):
 
     def iter_windows(self) -> Iterator[SequenceWindow]:
         return iter(self._windows)
-
-
 
 
 __all__ = [

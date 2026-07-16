@@ -38,10 +38,12 @@ def load_perplexity_data(
 
         # Merge on bird_id
         if "individual-taxon-canonical-name" in species_df.columns:
-            species_mapping = species_df.select([
-                "individual-local-identifier",
-                "individual-taxon-canonical-name",
-            ]).unique()
+            species_mapping = species_df.select(
+                [
+                    "individual-local-identifier",
+                    "individual-taxon-canonical-name",
+                ]
+            ).unique()
 
             df = df.join(
                 species_mapping,
@@ -62,12 +64,19 @@ def create_boxplot(
     """Create box plot of perplexity by species."""
     import matplotlib
     import matplotlib.pyplot as plt
-    matplotlib.use('Agg')  # Non-interactive backend
+
+    matplotlib.use("Agg")  # Non-interactive backend
 
     # Prepare data for plotting
-    species_groups = df.group_by(species_col).agg([
-        pl.col("perplexity").alias("perplexities"),
-    ]).sort(species_col)
+    species_groups = (
+        df.group_by(species_col)
+        .agg(
+            [
+                pl.col("perplexity").alias("perplexities"),
+            ]
+        )
+        .sort(species_col)
+    )
 
     fig, ax = plt.subplots(figsize=(12, 6))
 
@@ -78,16 +87,16 @@ def create_boxplot(
 
     # Color the boxes
     colors = plt.cm.Set3(range(len(species_names)))
-    for patch, color in zip(bp['boxes'], colors):
+    for patch, color in zip(bp["boxes"], colors, strict=False):
         patch.set_facecolor(color)
 
     ax.set_xlabel("Species", fontsize=12)
     ax.set_ylabel("Perplexity", fontsize=12)
     ax.set_title(title, fontsize=14)
-    ax.tick_params(axis='x', rotation=45)
+    ax.tick_params(axis="x", rotation=45)
 
     plt.tight_layout()
-    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
 
     print(f"Saved box plot to: {output_path}")
@@ -102,33 +111,45 @@ def create_violin_plot(
     """Create violin plot of perplexity by species."""
     import matplotlib
     import matplotlib.pyplot as plt
-    matplotlib.use('Agg')
 
-    species_groups = df.group_by(species_col).agg([
-        pl.col("perplexity").alias("perplexities"),
-    ]).sort(species_col)
+    matplotlib.use("Agg")
+
+    species_groups = (
+        df.group_by(species_col)
+        .agg(
+            [
+                pl.col("perplexity").alias("perplexities"),
+            ]
+        )
+        .sort(species_col)
+    )
 
     fig, ax = plt.subplots(figsize=(12, 6))
 
     species_names = species_groups[species_col].to_list()
     perplexity_lists = [p.to_list() for p in species_groups["perplexities"]]
 
-    parts = ax.violinplot(perplexity_lists, positions=range(len(species_names)), showmeans=True, showmedians=True)
+    parts = ax.violinplot(
+        perplexity_lists,
+        positions=range(len(species_names)),
+        showmeans=True,
+        showmedians=True,
+    )
 
     # Color the violins
     colors = plt.cm.Set3(range(len(species_names)))
-    for pc, color in zip(parts['bodies'], colors):
+    for pc, color in zip(parts["bodies"], colors, strict=False):
         pc.set_facecolor(color)
         pc.set_alpha(0.7)
 
     ax.set_xticks(range(len(species_names)))
-    ax.set_xticklabels(species_names, rotation=45, ha='right')
+    ax.set_xticklabels(species_names, rotation=45, ha="right")
     ax.set_xlabel("Species", fontsize=12)
     ax.set_ylabel("Perplexity", fontsize=12)
     ax.set_title(title, fontsize=14)
 
     plt.tight_layout()
-    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
 
     print(f"Saved violin plot to: {output_path}")
@@ -144,7 +165,8 @@ def create_histogram(
     """Create overlapping histograms of perplexity by species."""
     import matplotlib
     import matplotlib.pyplot as plt
-    matplotlib.use('Agg')
+
+    matplotlib.use("Agg")
 
     species_list = df[species_col].unique().to_list()
 
@@ -152,17 +174,24 @@ def create_histogram(
 
     colors = plt.cm.Set2(range(len(species_list)))
 
-    for species, color in zip(species_list, colors):
+    for species, color in zip(species_list, colors, strict=False):
         species_data = df.filter(pl.col(species_col) == species)["perplexity"].to_list()
-        ax.hist(species_data, bins=bins, alpha=0.5, label=species, color=color, edgecolor='black')
+        ax.hist(
+            species_data,
+            bins=bins,
+            alpha=0.5,
+            label=species,
+            color=color,
+            edgecolor="black",
+        )
 
     ax.set_xlabel("Perplexity", fontsize=12)
     ax.set_ylabel("Count", fontsize=12)
     ax.set_title(title, fontsize=14)
-    ax.legend(loc='upper right')
+    ax.legend(loc="upper right")
 
     plt.tight_layout()
-    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
 
     print(f"Saved histogram to: {output_path}")
@@ -177,7 +206,8 @@ def create_density_plot(
     """Create kernel density estimate plot of perplexity by species."""
     import matplotlib
     import matplotlib.pyplot as plt
-    matplotlib.use('Agg')
+
+    matplotlib.use("Agg")
     import numpy as np
     from scipy import stats
 
@@ -187,8 +217,10 @@ def create_density_plot(
 
     colors = plt.cm.Set2(range(len(species_list)))
 
-    for species, color in zip(species_list, colors):
-        species_data = df.filter(pl.col(species_col) == species)["perplexity"].to_numpy()
+    for species, color in zip(species_list, colors, strict=False):
+        species_data = df.filter(pl.col(species_col) == species)[
+            "perplexity"
+        ].to_numpy()
 
         if len(species_data) > 1:
             kde = stats.gaussian_kde(species_data)
@@ -199,10 +231,10 @@ def create_density_plot(
     ax.set_xlabel("Perplexity", fontsize=12)
     ax.set_ylabel("Density", fontsize=12)
     ax.set_title(title, fontsize=14)
-    ax.legend(loc='upper right')
+    ax.legend(loc="upper right")
 
     plt.tight_layout()
-    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
 
     print(f"Saved density plot to: {output_path}")
@@ -216,16 +248,23 @@ def create_comparison_summary(
     """Create a summary comparison figure with multiple subplots."""
     import matplotlib
     import matplotlib.pyplot as plt
-    matplotlib.use('Agg')
+
+    matplotlib.use("Agg")
     import numpy as np
     from scipy import stats
 
-    species_groups = df.group_by(species_col).agg([
-        pl.col("perplexity").alias("perplexities"),
-        pl.len().alias("count"),
-        pl.col("perplexity").mean().alias("mean_ppl"),
-        pl.col("perplexity").std().alias("std_ppl"),
-    ]).sort("mean_ppl")
+    species_groups = (
+        df.group_by(species_col)
+        .agg(
+            [
+                pl.col("perplexity").alias("perplexities"),
+                pl.len().alias("count"),
+                pl.col("perplexity").mean().alias("mean_ppl"),
+                pl.col("perplexity").std().alias("std_ppl"),
+            ]
+        )
+        .sort("mean_ppl")
+    )
 
     species_names = species_groups[species_col].to_list()
     perplexity_lists = [p.to_list() for p in species_groups["perplexities"]]
@@ -239,32 +278,36 @@ def create_comparison_summary(
     ax1 = fig.add_subplot(2, 2, 1)
     bp = ax1.boxplot(perplexity_lists, labels=species_names, patch_artist=True)
     colors = plt.cm.Set3(range(len(species_names)))
-    for patch, color in zip(bp['boxes'], colors):
+    for patch, color in zip(bp["boxes"], colors, strict=False):
         patch.set_facecolor(color)
     ax1.set_title("Box Plot", fontsize=12)
     ax1.set_ylabel("Perplexity")
-    ax1.tick_params(axis='x', rotation=45)
+    ax1.tick_params(axis="x", rotation=45)
 
     # 2. Bar chart with error bars (top right)
     ax2 = fig.add_subplot(2, 2, 2)
     x_pos = range(len(species_names))
-    ax2.bar(x_pos, means, yerr=stds, capsize=5, color=colors, edgecolor='black', alpha=0.7)
+    ax2.bar(
+        x_pos, means, yerr=stds, capsize=5, color=colors, edgecolor="black", alpha=0.7
+    )
     ax2.set_xticks(x_pos)
-    ax2.set_xticklabels(species_names, rotation=45, ha='right')
+    ax2.set_xticklabels(species_names, rotation=45, ha="right")
     ax2.set_title("Mean Perplexity ± Std", fontsize=12)
     ax2.set_ylabel("Perplexity")
 
     # 3. Sample count (bottom left)
     ax3 = fig.add_subplot(2, 2, 3)
-    ax3.bar(x_pos, counts, color=colors, edgecolor='black')
+    ax3.bar(x_pos, counts, color=colors, edgecolor="black")
     ax3.set_xticks(x_pos)
-    ax3.set_xticklabels(species_names, rotation=45, ha='right')
+    ax3.set_xticklabels(species_names, rotation=45, ha="right")
     ax3.set_title("Sample Count by Species", fontsize=12)
     ax3.set_ylabel("Number of Birds")
 
     # 4. Density plot (bottom right)
     ax4 = fig.add_subplot(2, 2, 4)
-    for species, data, color in zip(species_names, perplexity_lists, colors):
+    for species, data, color in zip(
+        species_names, perplexity_lists, colors, strict=False
+    ):  # noqa: E501
         if len(data) > 1:
             data_arr = np.array(data)
             kde = stats.gaussian_kde(data_arr)
@@ -273,12 +316,14 @@ def create_comparison_summary(
     ax4.set_title("Density Plot", fontsize=12)
     ax4.set_xlabel("Perplexity")
     ax4.set_ylabel("Density")
-    ax4.legend(loc='upper right', fontsize=8)
+    ax4.legend(loc="upper right", fontsize=8)
 
-    plt.suptitle("Perplexity Distribution Comparison by Species", fontsize=14, fontweight='bold')
+    plt.suptitle(
+        "Perplexity Distribution Comparison by Species", fontsize=14, fontweight="bold"
+    )
     plt.tight_layout()
     plt.subplots_adjust(top=0.93)
-    plt.savefig(output_path, dpi=300, bbox_inches='tight')
+    plt.savefig(output_path, dpi=300, bbox_inches="tight")
     plt.close()
 
     print(f"Saved summary figure to: {output_path}")
@@ -304,12 +349,13 @@ def create_interactive_html(
 
     # Create subplot figure
     fig = make_subplots(
-        rows=2, cols=2,
+        rows=2,
+        cols=2,
         subplot_titles=("Box Plot", "Strip Plot", "Histogram", "Statistics"),
         specs=[
             [{"type": "box"}, {"type": "scatter"}],
             [{"type": "histogram"}, {"type": "table"}],
-        ]
+        ],
     )
 
     species_list = pandas_df[species_col].unique()
@@ -320,7 +366,8 @@ def create_interactive_html(
         species_data = pandas_df[pandas_df[species_col] == species]["perplexity"]
         fig.add_trace(
             go.Box(y=species_data, name=species, marker_color=colors[i % len(colors)]),
-            row=1, col=1
+            row=1,
+            col=1,
         )
 
     # 2. Strip plot
@@ -330,39 +377,59 @@ def create_interactive_html(
             go.Scatter(
                 x=[species] * len(species_data),
                 y=species_data["perplexity"],
-                mode='markers',
+                mode="markers",
                 name=species,
                 marker=dict(color=colors[i % len(colors)], size=8, opacity=0.6),
                 showlegend=False,
             ),
-            row=1, col=2
+            row=1,
+            col=2,
         )
 
     # 3. Histogram
     for i, species in enumerate(species_list):
         species_data = pandas_df[pandas_df[species_col] == species]["perplexity"]
         fig.add_trace(
-            go.Histogram(x=species_data, name=species, opacity=0.5, marker_color=colors[i % len(colors)]),
-            row=2, col=1
+            go.Histogram(
+                x=species_data,
+                name=species,
+                opacity=0.5,
+                marker_color=colors[i % len(colors)],
+            ),
+            row=2,
+            col=1,
         )
 
     # 4. Statistics table
-    stats_data = df.group_by(species_col).agg([
-        pl.len().alias("Count"),
-        pl.col("perplexity").mean().alias("Mean"),
-        pl.col("perplexity").std().alias("Std"),
-        pl.col("perplexity").min().alias("Min"),
-        pl.col("perplexity").max().alias("Max"),
-    ]).sort("Mean")
+    stats_data = (
+        df.group_by(species_col)
+        .agg(
+            [
+                pl.len().alias("Count"),
+                pl.col("perplexity").mean().alias("Mean"),
+                pl.col("perplexity").std().alias("Std"),
+                pl.col("perplexity").min().alias("Min"),
+                pl.col("perplexity").max().alias("Max"),
+            ]
+        )
+        .sort("Mean")
+    )
 
     stats_pandas = stats_data.to_pandas()
     fig.add_trace(
         go.Table(
             header=dict(values=list(stats_pandas.columns)),
-            cells=dict(values=[stats_pandas[col].round(3) if col != species_col else stats_pandas[col]
-                              for col in stats_pandas.columns]),
+            cells=dict(
+                values=[
+                    stats_pandas[col].round(3)
+                    if col != species_col
+                    else stats_pandas[col]
+                    for col in stats_pandas.columns
+                ]
+            ),
         ),
-        row=2, col=2
+        row=2,
+        col=2,
     )
 
     fig.update_layout(
@@ -384,7 +451,7 @@ def main() -> None:
         "--input",
         "-i",
         required=True,
-        help="Input CSV/Parquet file with perplexity data (must have bird_id, perplexity columns).",
+        help="Input CSV/Parquet file with perplexity data (must have bird_id, perplexity columns).",  # noqa: E501
     )
     parser.add_argument(
         "--species-data",
