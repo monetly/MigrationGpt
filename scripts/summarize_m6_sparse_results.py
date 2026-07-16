@@ -59,8 +59,27 @@ def main() -> None:
     root = PROJECT_ROOT / config["output_root"]
     inference = config["inference"]
     model_rows: dict[tuple[int, str, str, str, int], float] = {}
+    aggregate_rows: list[dict[str, Any]] = []
     for path in root.glob("seed_*/fraction_*/*/token_evaluation.json"):
         payload = json.loads(path.read_text(encoding="utf-8"))
+        for gap_steps, block in payload["aggregate_by_gap_steps"].items():
+            aggregate_rows.append(
+                {
+                    "seed": int(payload["seed"]),
+                    "training_fraction": f"{float(payload['training_fraction']):.2f}",
+                    "model": str(payload["model_name"]),
+                    "gap_steps": int(gap_steps),
+                    **{
+                        name: float(block["coarse"][name])
+                        for name in (
+                            "nll",
+                            "top1_accuracy",
+                            "brier_score",
+                            "ece_15",
+                        )
+                    },
+                }
+            )
         for row in payload["per_bird_gap"]:
             key = (
                 int(payload["seed"]),
@@ -122,6 +141,45 @@ def main() -> None:
             sum(np.mean(values) > 0.0 for values in seed_means.values())
         )
 
+    aggregate_groups: dict[tuple[str, int, str], list[dict[str, Any]]] = defaultdict(
+        list
+    )
+    for row in aggregate_rows:
+        aggregate_groups[
+            (row["training_fraction"], row["gap_steps"], row["model"])
+        ].append(row)
+    model_metrics: dict[str, Any] = {}
+    for (fraction, gap_steps, model), rows in sorted(aggregate_groups.items()):
+        key = f"fraction_{fraction}_gap_{gap_steps}_{model}"
+        model_metrics[key] = {
+            "seed_count": len(rows),
+            **{
+                f"mean_{name}": float(np.mean([row[name] for row in rows]))
+                for name in ("nll", "top1_accuracy", "brier_score", "ece_15")
+            },
+        }
+
+    calibration_comparisons: dict[str, Any] = {}
+    comparison_keys = {
+        (row["training_fraction"], row["gap_steps"]) for row in aggregate_rows
+    }
+    for fraction, gap_steps in sorted(comparison_keys):
+        prefix = f"fraction_{fraction}_gap_{gap_steps}"
+        control = model_metrics[f"{prefix}_observation_only"]
+        treatment = model_metrics[f"{prefix}_birdflow_log_prior_residual"]
+        calibration_comparisons[prefix] = {
+            "s1_nll_improvement": control["mean_nll"] - treatment["mean_nll"],
+            "ece_change_treatment_minus_control": (
+                treatment["mean_ece_15"] - control["mean_ece_15"]
+            ),
+            "brier_change_treatment_minus_control": (
+                treatment["mean_brier_score"] - control["mean_brier_score"]
+            ),
+            "top1_change_treatment_minus_control": (
+                treatment["mean_top1_accuracy"] - control["mean_top1_accuracy"]
+            ),
+        }
+
     output = PROJECT_ROOT / args.output
     output.parent.mkdir(parents=True, exist_ok=True)
     payload = {
@@ -130,6 +188,8 @@ def main() -> None:
         "effect_direction": "positive means BirdFlow residual has lower S1 NLL",
         "complete_pair_count": len(paired),
         "cells": cells,
+        "model_metrics": model_metrics,
+        "calibration_comparisons": calibration_comparisons,
         "paired_rows": paired,
     }
     output.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
