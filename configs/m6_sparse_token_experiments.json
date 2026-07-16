@@ -4,7 +4,7 @@
   "data_path": "data/derived/amewoo_weekly_hierarchical_grid.parquet",
   "birdflow_prior": "data/derived/birdflow_hierarchical_grid_s1_prior.npz",
   "species_column": "birdflow_species",
-  "output_root": "results/paper/m6/formal",
+  "output_root": "results/paper/m6/formal_calibrated",
   "training": {
     "sequence_length": 64,
     "stride": 32,
@@ -25,6 +25,11 @@
   "treatment": {
     "birdflow_prior_scale": 1.0,
     "fixed_birdflow_prior_scale": true
+  },
+  "calibration": {
+    "enabled": true,
+    "partition": "M5 internal calibration birds",
+    "checkpoint_name": "calibrated"
   },
   "inference": {
     "bootstrap_replicates": 10000,

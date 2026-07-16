@@ -184,11 +184,50 @@ def main() -> None:
         if not (stage_dir / "best/trajectory_predictor.pt").is_file():
             _run(train_command, experiment_dir / "train.log")
 
+        calibration = config.get("calibration", {})
+        checkpoint_name = (
+            str(calibration.get("checkpoint_name", "calibrated"))
+            if calibration.get("enabled", False)
+            else "best"
+        )
+        checkpoint_dir = stage_dir / checkpoint_name
+        if calibration.get("enabled", False) and not (
+            checkpoint_dir / "trajectory_predictor.pt"
+        ).is_file():
+            calibrate_command = [
+                sys.executable,
+                "scripts/calibrate_trajectory_predictor.py",
+                "--stage-dir",
+                str(stage_dir),
+                "--data-path",
+                config["data_path"],
+                "--source-checkpoint-name",
+                "best",
+                "--output-checkpoint-name",
+                checkpoint_name,
+                "--batch-size",
+                str(config["training"]["batch_size"]),
+                "--num-workers",
+                str(config["training"]["num_workers"]),
+                "--device",
+                config["training"]["device"],
+            ]
+            if stage == 2:
+                calibrate_command.extend(
+                    [
+                        "--birdflow-prior",
+                        config["birdflow_prior"],
+                        "--species-column",
+                        config["species_column"],
+                    ]
+                )
+            _run(calibrate_command, experiment_dir / "calibrate.log")
+
         evaluate_command = [
             sys.executable,
             "scripts/evaluate_m6_token_prediction.py",
             "--model-dir",
-            str(stage_dir / "best"),
+            str(checkpoint_dir),
             "--data-path",
             config["data_path"],
             "--benchmark",

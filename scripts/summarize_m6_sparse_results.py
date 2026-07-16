@@ -50,7 +50,9 @@ def main() -> None:
         "--config", default="configs/m6_sparse_token_experiments.json", type=Path
     )
     parser.add_argument(
-        "--output", default="results/paper/m6/formal/paired_summary.json", type=Path
+        "--output",
+        default="results/paper/m6/formal_calibrated/paired_summary.json",
+        type=Path,
     )
     args = parser.parse_args()
     config = json.loads((PROJECT_ROOT / args.config).read_text(encoding="utf-8"))
