@@ -116,8 +116,8 @@ def main() -> None:
             str(seed): float(np.mean(values))
             for seed, values in sorted(seed_means.items())
         }
-        cells[key]["positive_seed_count"] = sum(
-            np.mean(values) > 0.0 for values in seed_means.values()
+        cells[key]["positive_seed_count"] = int(
+            sum(np.mean(values) > 0.0 for values in seed_means.values())
         )
 
     output = PROJECT_ROOT / args.output
