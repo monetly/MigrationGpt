@@ -1,0 +1,1450 @@
+{
+  "milestone": "M6",
+  "status": "DONE_DIAGNOSTIC_NOT_PAPER_ELIGIBLE_TRACKING_REUSE",
+  "created_at": "2026-07-16T17:27:31.897181+00:00",
+  "source_commit": "fdb73121981dcc3ce1f28cc6950331d76bfe35cb",
+  "git_dirty_at_generation": false,
+  "paper_eligibility_blocker": "Official amewoo_prebreeding hyperparameters were selected with the same 10.5441/001/1.8764q39q tracking dataset used by this benchmark.",
+  "completion": {
+    "experiments": 40,
+    "paired_bird_gap_seed_rows": 600,
+    "result_family_counts": {
+      "seed_*/fraction_*/*/token_evaluation.json": 40,
+      "seed_*/fraction_*/*/stage_*/training_metrics.json": 40,
+      "seed_*/fraction_*/*/stage_*/calibration_metrics.json": 40,
+      "seed_*/fraction_*/*/stage_*/best/trajectory_predictor_config.json": 40,
+      "seed_*/fraction_*/*/stage_*/best/trajectory_predictor.pt": 40,
+      "seed_*/fraction_*/*/stage_*/calibrated/trajectory_predictor_config.json": 40,
+      "seed_*/fraction_*/*/stage_*/calibrated/trajectory_predictor.pt": 40
+    }
+  },
+  "required_inputs_and_summaries": [
+    {
+      "path": "configs/m6_sparse_token_experiments.json",
+      "bytes": 1028,
+      "sha256": "09d3029915ca43b437c799055ff6eebdb0a9a931e5cbde4cac6feb2570aa9695"
+    },
+    {
+      "path": "docs/research/M6_SPARSE_BENCHMARK.json",
+      "bytes": 35572,
+      "sha256": "85a0e73e7f37698d953be86fd7accd9b0e07df6088d40468c0904cd81bbe4f6c"
+    },
+    {
+      "path": "docs/research/M6_FIRST_PASS_RESULTS.md",
+      "bytes": 3829,
+      "sha256": "a8ec652e0415967db0066db8b7ceaa6ffcc0beb8f9c01c05dd188d36eeb2ed0f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/run_manifest.json",
+      "bytes": 17306,
+      "sha256": "f6109f588bb95a2902f22e113407e6cf9c0dca06872a844d545a821b3be4f971"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/paired_summary.json",
+      "bytes": 168765,
+      "sha256": "4449a9d43fcd99c04960c69eaa1058f448e1cabb049aec63451da5decf9f64d3"
+    }
+  ],
+  "result_artifacts": [
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "add2a391d38c51c5cb9d742cc475bf0f95e4b219eaf52e9bf6dcbfff25bbdd94"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "add2a391d38c51c5cb9d742cc475bf0f95e4b219eaf52e9bf6dcbfff25bbdd94"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 463,
+      "sha256": "4b48c04821abdb683ec43e89bc81d78efa171f793420a027c673f6580c9ac2e3"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4039,
+      "sha256": "e2543b596d62d14675df0d53d702618f8b3128bdb8ae53792b0883c0fa53231c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 24969,
+      "sha256": "1952f454b4cdf3f78636551fd02509fb3d7c23471699bca91bf5f4a1f57dc547"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10285,
+      "sha256": "421d03b2ab1e655b4ba0ee13c4a709844b2298ff10686eb0be6878ae9bbcf813"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "5c3debd837b61d21868f160eee27181fccfd2fe12f6fad18a7fdf91ae8bc8033"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "5c3debd837b61d21868f160eee27181fccfd2fe12f6fad18a7fdf91ae8bc8033"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "a0c1c4e1093c3c6a3f70c51b038f703c425a7e7e52b364f8f84511cd0c5f132e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3727,
+      "sha256": "a8a7d40c1f5003284a613cc24892c5381b4fa6352296801616ba8a4a940094fa"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/observation_only/stage_1/training_metrics.json",
+      "bytes": 24708,
+      "sha256": "ea18cc6297f6cd8fb54249f823ee516f56d9b13e0647e802d6c203c2d82ad966"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p10/observation_only/token_evaluation.json",
+      "bytes": 10194,
+      "sha256": "f331bed269885e35332db69236a2fb6a99924b091bb5591e176fd10fbbdb1254"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "3cf0692289f046c7d9adbc6ae39f6b954b1b071aacd8fe9d66586adcc110ead9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "3cf0692289f046c7d9adbc6ae39f6b954b1b071aacd8fe9d66586adcc110ead9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 463,
+      "sha256": "15f0d1d818d12833a1814280c907cb576c5135707aa76c7fb3235f9da7d6d79f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4040,
+      "sha256": "94254acbf0cd85ff3e444168f8e2bd14c22df1e953f9cb767c155df2d8ef5d54"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 24909,
+      "sha256": "8e9c995244b4ccb9ed0db02c4fee6d9ee622ef9cffe70edcbadfa81caef2d087"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10429,
+      "sha256": "ef2e4d5a81dca986d66b7c2407428e0904e6271dde553667788f0133d952444d"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "81e50b28f6c751158b208e6d812b631bf900411ddcd53156c596cd77148865f2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "81e50b28f6c751158b208e6d812b631bf900411ddcd53156c596cd77148865f2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "a1e76374e35009ee528e6ad314393b00a8c7801fb3f2404c7e12d22a30a10269"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3730,
+      "sha256": "c3391f7a27f0500534db2bae940b088250bc22dfc6e74422b62e961e18964277"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/observation_only/stage_1/training_metrics.json",
+      "bytes": 24742,
+      "sha256": "f8a21f28f2f529a5a678a479206e7630d0c26ed71ffa4e004cab397019b06b37"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p25/observation_only/token_evaluation.json",
+      "bytes": 10225,
+      "sha256": "22235c057411a365f197ca5a32cb35a3caab0ca5c335b891b90ff68069e4617d"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "c9d07be79a9efcb8677ce9217167e91b330550015728cc8beab883ea4267f2d1"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "c9d07be79a9efcb8677ce9217167e91b330550015728cc8beab883ea4267f2d1"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "f87725a6feba198aa93e24e34564e7a1f078e93758c9fe7e9c79468910b101a5"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4043,
+      "sha256": "a9481587d78195fc3d2358281d96cd557b0579b754df7184a51a70a1cd0fea8c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25358,
+      "sha256": "0de55f8d979187fb430b86cdbbc7eda25ff9a594753ac2eaa529e855f95d3440"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10469,
+      "sha256": "380b2b666f1a34ff2ea8dd06a7219424e6efd7f287fa04c5e08825d4d76002c9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "cf4370e9eafc91e9b5be0c3691022d1b04199e7d167a7464756f9555d9b5b572"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "cf4370e9eafc91e9b5be0c3691022d1b04199e7d167a7464756f9555d9b5b572"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "913bae64b2581f77e4a88557d12ba86daaebb8a22633a7c0ed34cb0b3f24c97e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3725,
+      "sha256": "8935bca5db4ccbcfa3b0ff5f14248a73655b4c6a898151bb8dc97053d3b038e6"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/observation_only/stage_1/training_metrics.json",
+      "bytes": 24971,
+      "sha256": "4bf1ace60b806a5550d9e7d34a1f8cada18a97817d6335bfbe2e1acf8910c738"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_0p50/observation_only/token_evaluation.json",
+      "bytes": 10261,
+      "sha256": "971c2fc8d656b5aed1b223c017ec449701a479d6867aff7052e4dfb7d3604b19"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "f17e2f552f094dbe970fdd19a6d07ce4c1bd021e1543fde5b45b3b3a3bc216b4"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "f17e2f552f094dbe970fdd19a6d07ce4c1bd021e1543fde5b45b3b3a3bc216b4"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "46eba9dd0485b4b8fa6b3da4cc5515472edbe806d347e7a493af363a8d42b59d"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4034,
+      "sha256": "b8b4c295b428fabdeb32cca324a33fab0de9704369106f702189dddd9d97635d"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25757,
+      "sha256": "ef8f31014f59461a86752a166d08837e77f27de4916b627ba81bd4aaea149c12"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10420,
+      "sha256": "f3ae4622e54e0e4de66e35c262eebb623266359b52869247be2235a58aa6b45f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "6512f8f49e8526f932906248155d73976140fc59c29f5480d9e6144121ea1240"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "6512f8f49e8526f932906248155d73976140fc59c29f5480d9e6144121ea1240"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "a89e82013efdda252b7d17f930ee634cbf9c2cd2bccd0bd19e4d267243e98eef"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3723,
+      "sha256": "a24a48b39e0597a02a812202138397cc3522d3d629e996cc05d24a05a88ca564"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/observation_only/stage_1/training_metrics.json",
+      "bytes": 25367,
+      "sha256": "5ebbc4331b558dfd0d6c9e74d723cf8d87243d863a1f698f8d22adcae147d136"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_42/fraction_1p00/observation_only/token_evaluation.json",
+      "bytes": 10251,
+      "sha256": "e0117e06f53d52cb0629d397890807a0290414c13dfcab3fadac3e7073a13ea1"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "9e169dcbf16842db908db6b633e2a386a323c4f0abc3577f7c5351aa106ce856"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "9e169dcbf16842db908db6b633e2a386a323c4f0abc3577f7c5351aa106ce856"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "017ee5783fe7747965351ce399356542f70dd0e1865c25ac87b0ca76349a8285"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4042,
+      "sha256": "40a90fb61936e75f476667e2f2238f80662532837e2414b819ef8998a519e9a1"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25165,
+      "sha256": "14c56218c941cabf32d51ee57ee43213fa873bcbf5382b5eaf9208c6c14febf5"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10393,
+      "sha256": "644803ce5d107761f7e40a720e4f2a7d203e1ed30a644bb46e33281a8230c0ac"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "f56d1602b67fc39fb4706e95d57ec0ae65eb9e804e2c853affe58cf4fdc40fc2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "f56d1602b67fc39fb4706e95d57ec0ae65eb9e804e2c853affe58cf4fdc40fc2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "caa8b4986a77a812313ded350243ab04f9f6bb897ab95c2927ee2e7a10ec93b7"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3730,
+      "sha256": "ed362739e26927acdf7e59c6afb2b9edfef52c66d9b67668f8b9c27f7b9f80f3"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/observation_only/stage_1/training_metrics.json",
+      "bytes": 24834,
+      "sha256": "daf4ed67fa97a7022d589beb29b571728a82c07b157c73bd0c404e91fce775ae"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p10/observation_only/token_evaluation.json",
+      "bytes": 10136,
+      "sha256": "4ea264c917f5c55f7b3647e58c1258174748d92815c925f8d268f6e5554c1760"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "a7343104b61680953c86327a2b4d008944a0e1b9b56d5576b7b5fc431dccf28f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "a7343104b61680953c86327a2b4d008944a0e1b9b56d5576b7b5fc431dccf28f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 463,
+      "sha256": "7da26bccdbcb0605ed4618c94c6a05a272c0a2a36c5c69b063a893b58963d39a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4038,
+      "sha256": "5a9d3dfecdb061d6deb2b620380a1d6ed7f9059606aae81a6b8bcf92b09b7f0f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25126,
+      "sha256": "a9493eaadc87f7dd70b9f5bfa58a7bc2070e4dd072e7234e011e0ecc56790666"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10418,
+      "sha256": "c5fb0fad747d9332074975380a184ba06be0216bc2b9f0f8ba9cf8005850c0a3"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "5ed1e97ee34d86e49a0dcc82bf7fa37894aa5b1143da1a3507ab22fb65493af5"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "5ed1e97ee34d86e49a0dcc82bf7fa37894aa5b1143da1a3507ab22fb65493af5"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "0b56ca326d547b1eeea06c350f57455f3a56cf675eb62feb3b6d08912fd48589"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3725,
+      "sha256": "e34fde0ae6c66862bf12394b64f0fb40bb6c3bb9a4e5936f620f0c85985f4ea0"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/observation_only/stage_1/training_metrics.json",
+      "bytes": 24896,
+      "sha256": "f84e28dbc4c2b5f210e8fbecb0912711ec2f1f1cd815f7acc4d2b257871cfc95"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p25/observation_only/token_evaluation.json",
+      "bytes": 10160,
+      "sha256": "9cc7cc5def5c94bb33c94bccaaa4934137793f5bd4f29842effae92155f432f8"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "8c6b39ceee79e832d5e7f635ee88a49d63971a43784f5e615b5a180d6c468f01"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "8c6b39ceee79e832d5e7f635ee88a49d63971a43784f5e615b5a180d6c468f01"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "a92e2d0a90617902e2e0881cfe10e7fcf6e70bfcdaa2256d3d5fde47dfe32735"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4033,
+      "sha256": "6a03487aca0dafccc5ce2d3ffc45c68887cd0d1dd3583b5f8cc284a4ec3bdcff"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25276,
+      "sha256": "0841c4c8bc41b13a3ca1ae41f72031abd465ff6213aa8db4192c0a5a79872f9a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10431,
+      "sha256": "534a8c7034e2f6ff7f682aac924b56f30dbb572d47d7a27c0f9ba1b10bd520f7"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "2efff8860c538602b50ec5d13a5605505c575181ed6f16d75db595186cabf562"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "2efff8860c538602b50ec5d13a5605505c575181ed6f16d75db595186cabf562"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "54d5964ee3c0ecbb279da46bb3569340f0e11f55f2b9115645c43ab9a65355ec"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3728,
+      "sha256": "5b2eca01752e891049a0a3682aa357a72750e91a45b56d1507afe9a48f21dfd9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/observation_only/stage_1/training_metrics.json",
+      "bytes": 24954,
+      "sha256": "37162204e43e1794d44f468e5e980f07b0e0edb7342e004c6611950cee99254c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_0p50/observation_only/token_evaluation.json",
+      "bytes": 10167,
+      "sha256": "b18ff780d9164e3fb251033bf3117ad03495b6ca83819e3fb6ff673794180482"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "633edb6402c7c7daa494c27058d3abb51ff313605527bf56ccc7556deffba9bf"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "633edb6402c7c7daa494c27058d3abb51ff313605527bf56ccc7556deffba9bf"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 461,
+      "sha256": "07887c989979530b5eb44f3a5f0a03e3c946b8ee66326ca830568a624ce19c70"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4035,
+      "sha256": "72b391c05037cbb89e01fda32b09703cebd05faf779b92549772af749600e5cf"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25688,
+      "sha256": "1229c2ee8beb35147e34452f7def9638b1d1b3d9a64b543ee2c924e4b2aaec65"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10453,
+      "sha256": "d802cd1861888e50ec8700aea9c7e30f8d5429fccbf1b61a4c1320c011e2c851"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "e2d2fff484746630b9c707ae499f5469f67edb8b92dc7facf01a2944f5b5023e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "e2d2fff484746630b9c707ae499f5469f67edb8b92dc7facf01a2944f5b5023e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "094a9efbf07b479c1a6914bfe2bcc10b1beddc79d2f35cc3b90a6bbc66ec76f5"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3724,
+      "sha256": "c47ab15a80c025b21484c900b1817e8cb6b4f4b41108423f9a0b34b8363fc068"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/observation_only/stage_1/training_metrics.json",
+      "bytes": 25553,
+      "sha256": "f9229108d7800b95cd50e3b98ac4a56667d9c5f824dd689c62023d652e17041f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_43/fraction_1p00/observation_only/token_evaluation.json",
+      "bytes": 10250,
+      "sha256": "8b7d4c54e84a529f8bbbca23635e386e83719215bebb6ba068f45f11e48b095f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "ca5a77b12693918f6aeec2fe5145d120ec2f95e1f510565dee63974b8cc67b1f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "ca5a77b12693918f6aeec2fe5145d120ec2f95e1f510565dee63974b8cc67b1f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "c4e0406d3ff72f7ff789b266842088fd1751aca84426dd36d105f731815cd970"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4033,
+      "sha256": "c8fc1ef9e74b2f68373df204c8c96c3f906565c0ad78e17d96a27325c5651739"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25171,
+      "sha256": "2abc80b7641a43ba1125d0214c12927dea2ef0dfe28056efdad28ed2f28ddd47"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10341,
+      "sha256": "855a3dc2f5cb873833fc50883a92b30cba0899a1dbae63ebf2e122bcc846c2d6"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "a883a9d9d597c7ab338c4f0f3f3ec0cfd38d73810f0a477ea73780104ab13852"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "a883a9d9d597c7ab338c4f0f3f3ec0cfd38d73810f0a477ea73780104ab13852"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "7c9901143679e75815d291a466fa8f123673a84126473cc181e27e372dcabf79"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3729,
+      "sha256": "d8d05031f0adad37867cca4564ef412be97d59175650cce7c72e56dc2dbf2a32"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/observation_only/stage_1/training_metrics.json",
+      "bytes": 24799,
+      "sha256": "ba51ac0b683898508e2bcd21dc56f07eb323ea467b56c052d705529d1ca90690"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p10/observation_only/token_evaluation.json",
+      "bytes": 10075,
+      "sha256": "183b538d20ca67e95ab2e345944ebd3e77ab2903c71bd4b78962076caa011cfd"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "a2e1c877eb5a8da1e19e3f5bee55c8edd8805fc2ff34e4f11785ce5b4b64e0ff"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "a2e1c877eb5a8da1e19e3f5bee55c8edd8805fc2ff34e4f11785ce5b4b64e0ff"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "053011fcf180b97af0c977096f94e8e4770f6a932dfa030b96dabdeb7d9fa9f2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4040,
+      "sha256": "e92aa333da046cb7e013de5ab6fd747438586991feffb9a8cae9f62c3454888b"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25283,
+      "sha256": "dd3450dd3db2e4949504b1d0289260f307b0c32f68e2cf90fb99064a21758405"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10317,
+      "sha256": "2a58b92d086e6384d54e95ce4a209e05cab50ace230a7fe8e31042254fe0fe01"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "747da87cad0c7b610f40a86058bbc33a7eeb3a821ea525c67c625686499cbb52"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "747da87cad0c7b610f40a86058bbc33a7eeb3a821ea525c67c625686499cbb52"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "7f66795a8614212f6e8be9da3cf0f89379bc72539e185e86eff655f155b08a90"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3726,
+      "sha256": "87bba1063ad621e8d7156cd0b0ea99d70b1ac736230606e30fe6096e34b03df9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/observation_only/stage_1/training_metrics.json",
+      "bytes": 24898,
+      "sha256": "d6dbf503a96259c7978b100ef6f39851fb84a7dfcb2cb1a58f4e9879a00fd1de"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p25/observation_only/token_evaluation.json",
+      "bytes": 10078,
+      "sha256": "d9c6a0c023b1ff7af7f0f09fe222ec764041f006220e607f9f331511922d29c6"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "60837df61d12041cda023e5aa5cf6be025ef20abd6c454981841a20de8576e2f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "60837df61d12041cda023e5aa5cf6be025ef20abd6c454981841a20de8576e2f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "40a0d92795b6041f692a44699800a2747367075af66f5813a0a7971e74d06c07"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4037,
+      "sha256": "b77ef878abfaa7cd631497dfd797f4a3e790a0e11ca672b05f99aeaf75c14326"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25472,
+      "sha256": "40e2bbabfa3e699307af71ae3d06c6986bfd0685f38a61626678c07b301a0d94"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10410,
+      "sha256": "af8c4678b640ba496a9d7509bfa1e5d5f602cbaa1f021991ba4fedeed6cfcda9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "60ff526c6008c740c8f19d6d397b8ce59b44da17653351ab944ab20469fcdbd3"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "60ff526c6008c740c8f19d6d397b8ce59b44da17653351ab944ab20469fcdbd3"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "4b2f5509e45e0fdb20a930b9e34698785852e6a1dd25850ba41b66486455ab8f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3727,
+      "sha256": "da7309c16347392ab113dd496a0e05bf4244665f46f933b40a6295e31f9cd573"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/observation_only/stage_1/training_metrics.json",
+      "bytes": 24888,
+      "sha256": "02f01f00d13c822dc15845426ac2133ba46366c4e757c4e6c0a630667db418e9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_0p50/observation_only/token_evaluation.json",
+      "bytes": 10191,
+      "sha256": "0402f4b5ce61c17cd06819cac9164d032536aee14ca4f8b96133472e338f2265"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "22ca74ed14c6381cc60de0b10180efcd4637801a1d5621c3c611a353a8b8d9ea"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "22ca74ed14c6381cc60de0b10180efcd4637801a1d5621c3c611a353a8b8d9ea"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "5ae918dbb26b8810d569cfd238e75bd7f7c69653ef063cd450bce3729f0f1943"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4039,
+      "sha256": "64cc8b2c7b4355897e401c4e39c25f4c01c4b90b2c9c6233bee9349928e06346"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25850,
+      "sha256": "b3ad4f4910d6fd7cfd34bfecfb391ab6565caf5d26209942f66397b75f8f6691"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10488,
+      "sha256": "5c0ba7471c41ec07542285051b6af85b18ae31dad45927c5efc28c55cf8474f4"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "58d3574d4ed00480c2d1fdc30a06dd3719826d6bcf3238bc10118866e2cf9719"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "58d3574d4ed00480c2d1fdc30a06dd3719826d6bcf3238bc10118866e2cf9719"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "09655d8cfac2c492ce443e5802203f1694ddd8095b0dcd8278726dde14575ca1"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3724,
+      "sha256": "9b1e0fec493f81a5f777f0334a7c83a3cdf429528584f97069f7f481eeb75b5a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/observation_only/stage_1/training_metrics.json",
+      "bytes": 25528,
+      "sha256": "42bc974cb69c7c3ac9ef7d0dd6ce02bc83a3e661f9a006d708b4d2a16d96158e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_44/fraction_1p00/observation_only/token_evaluation.json",
+      "bytes": 10214,
+      "sha256": "9fa80a52d7d7d50d8f24bb6a4e86def7e5707815ca23a68c53a6ec2160484d4e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "4c20948ab64fb4eeaf6c599c57b07b5aea8cf808d3ad39015d400efa3d2f3085"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "4c20948ab64fb4eeaf6c599c57b07b5aea8cf808d3ad39015d400efa3d2f3085"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 461,
+      "sha256": "3f05a2094fee6e4088593bd64193d969d69449062414f698032bceee46f0ec2d"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4038,
+      "sha256": "3b33653d6e45ea6768f712d69db5009e0d87e1e70120a8f5cf99fe3c0e0fa4ef"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25020,
+      "sha256": "11f0d6628d3de454e1f0d6b95e4c7447e57e86f3a55543ab0b3fb57c1435c9e0"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10464,
+      "sha256": "6cf12a8c00c6247f7c5adfa77889e6e0b5dfae94f7669527ba25da869bd7e4bd"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "ec2a835f9d3e547d6df8014a63835de54f51581def7032858acd4a2e508bfacf"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "ec2a835f9d3e547d6df8014a63835de54f51581def7032858acd4a2e508bfacf"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "0de0823f16442809de26d8bd9ce9dc5fe487c23f09162197aba3eb6a1ed384fa"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3732,
+      "sha256": "9c1d630fd137ca8ba47272f81aa3014df6d69bdf7ca02a0992f640a3fad764e2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/observation_only/stage_1/training_metrics.json",
+      "bytes": 24855,
+      "sha256": "8b192ac7791d0f43abba4cfe1d6eafd431770a89b80ef299bb188ef0a7daf1d4"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p10/observation_only/token_evaluation.json",
+      "bytes": 10176,
+      "sha256": "f036803f60b2578a65c60e184efac61aad19a4122e6cb908b04aea399985cfc2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "a95bc6b064542d33b32c7ac635db4bd41959ddf2d493f98b6476ecebfa552466"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "a95bc6b064542d33b32c7ac635db4bd41959ddf2d493f98b6476ecebfa552466"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "78b90e7570c407235a6ac0d9e0206547ee5e40c2a247d484430a44367934b7f4"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4041,
+      "sha256": "26063eb1c51ba4be7dd0d6c58aa40da87c98d527d4e01b89f91ff459f3c320bb"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25118,
+      "sha256": "f1bb44444bc6a5b9d72af80caa9efd187c5b0351e24ade5c6976b4a11ae2a754"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10439,
+      "sha256": "f8cdb29f7090ab35cac6abd8d605b33697c47cb5c31db8523b1d9e0ce1cf7234"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "1d7d68db5099dc2db392655a904e8196dd5f397f7df0fd50013f26ea6e99bb79"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "1d7d68db5099dc2db392655a904e8196dd5f397f7df0fd50013f26ea6e99bb79"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "9098444682af0e0beb9b58f609a823e87a595dae64c43df920c0212e130e9393"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3728,
+      "sha256": "e14fa8906c7ad37e190892464997c29f7dce06a842e4f95f50fa6a6e5120fabb"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/observation_only/stage_1/training_metrics.json",
+      "bytes": 24721,
+      "sha256": "e0b35ab45bdee706a2be9969db6f7b2fdc76daedfd24936ff8bbdf2196b83edd"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p25/observation_only/token_evaluation.json",
+      "bytes": 10175,
+      "sha256": "d62f731609f88c39e2a9a2defc38e6092e0f5c06d7049893fb892bfd97855b28"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "428103a8c0aef6f0ef611ec9d682298d364bd8112707a35924de306b1a5ffad7"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "428103a8c0aef6f0ef611ec9d682298d364bd8112707a35924de306b1a5ffad7"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "a586bf8efda2dc9e4c0ea5cd4131fdff2b8fffe5fbae7ec763d5a41aff920d7e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4038,
+      "sha256": "9706b678d1c2e951e7e6a5d218ef2e5cfedd94dde07bb0384940c724b86dbc4a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25405,
+      "sha256": "8201969d8b03fdc96dd776f7345d959dfa432db8b4d944acad5ee56f1ad2949c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10452,
+      "sha256": "24c5564f9e2c7a191fac823ed09cb98d618feeccf4643c46d4e1c8e9f41cf892"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "aef172121227de6f199850a263b64a39580b65629f01d9f16061efd44e499bba"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "aef172121227de6f199850a263b64a39580b65629f01d9f16061efd44e499bba"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "fe170b8aab861e844143257e2d8daaf8384aa75c1c9d04f98f43f6a057e6be6c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3722,
+      "sha256": "df167385a9f48c9d9e528513a723f39e9b43708a06544d52bffcf45ce5f8558f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/observation_only/stage_1/training_metrics.json",
+      "bytes": 24900,
+      "sha256": "c6c246df4eaf51c2d8391671635d82bc3fbf2aeae2773645dbb3057aea20b40a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_0p50/observation_only/token_evaluation.json",
+      "bytes": 10209,
+      "sha256": "3202ae032d8ceba77499ff7a4ab352a01c563e7b648bd7e232087952583fb078"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "568b266666f948bd6e9204c1533c6e22e8be22f0bc7c871fe4bdf5d16324c9bf"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "568b266666f948bd6e9204c1533c6e22e8be22f0bc7c871fe4bdf5d16324c9bf"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "6b1b152d6e98f6b85cf55e1ee97ddee99f1a05526058cbd31f86c86371235827"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4038,
+      "sha256": "f49b826bae484745eb31f5330328a563e20f15578bbfadc7bc5db78b63b9cb9d"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25771,
+      "sha256": "fa1d7921f48cb179423531773217c54ab3cec0ce12f382de6d24449c6ecf138f"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10461,
+      "sha256": "adbfbc0951dde97bd4ff7beec57a5e6b0393bf9f7ac04700970164bcc588b1ce"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "aa0cbdfee5a3dd9cb973c0d283ff7d341a13beeae5568caecfb51d75f6093338"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "aa0cbdfee5a3dd9cb973c0d283ff7d341a13beeae5568caecfb51d75f6093338"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 478,
+      "sha256": "642399bfb78c10cadd655a2ec7677537948688b16722efb9479e6191135d4470"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3720,
+      "sha256": "2ebacd4728ce977c7dee2bf29859c52af80e5764a0afb9f2da7328646bc0d2a9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/observation_only/stage_1/training_metrics.json",
+      "bytes": 25376,
+      "sha256": "d4bb6a47601abcc9edd369093387e1240428c0a272cae885e731f7767b2e7150"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_45/fraction_1p00/observation_only/token_evaluation.json",
+      "bytes": 10235,
+      "sha256": "c53292e901b45c566d157a2c31a1426b63e04aae514d2b29904c2b13543a2022"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "eb599ddfbf987a66e6226cf323734a95bf0b6552b2fd2649e8fd554d6e5f6008"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "eb599ddfbf987a66e6226cf323734a95bf0b6552b2fd2649e8fd554d6e5f6008"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "279a56fc68b356597c85e8e64c2d05f07428783fbbacc507cc466ccadc2b6ca4"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 3991,
+      "sha256": "376e19f4fb5145bdecf1aefeeab379ac838a4051f86e9b6bccccfa1e3fc14d86"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 24609,
+      "sha256": "82fb2b94310aae4781038380fdb29b31e8e9540e0c492204fa1f1b5c411d605c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10307,
+      "sha256": "a5541b9303cd4e9f62641074d1d1f12cf97224169112ff978f25e9e309798908"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "8d0b494a088854aa23880c7f7367833480a3abf72ca133f7456ec36d1c39427b"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "8d0b494a088854aa23880c7f7367833480a3abf72ca133f7456ec36d1c39427b"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "bcd29e1865a7191df9ef522c15eb32873934ac6791f8ca52c13622ab1c86c942"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3697,
+      "sha256": "9c3301467e89d8cfc50bc6555ad6d78b9d89ccc3d5abb9556ccb18ff9b546536"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/observation_only/stage_1/training_metrics.json",
+      "bytes": 24228,
+      "sha256": "fddf8655c0423f09ac628351110f6c287cc0e06f6904d969ab8232b713b35ea9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p10/observation_only/token_evaluation.json",
+      "bytes": 10020,
+      "sha256": "57e7a3b19551de92c0c41b9fd6e6b14e23ff713f05de31ea06789bdbcee04d31"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "42556a54f2c2066dbe87c6f12108b0b98bc8a26682b8988aa3c25763ea22923b"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "42556a54f2c2066dbe87c6f12108b0b98bc8a26682b8988aa3c25763ea22923b"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 461,
+      "sha256": "1720383430f3706b95d5f8172c976a8e35859129e702f28bd39fea7562c47433"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4003,
+      "sha256": "ab09fbf6d75df324255f12b5d91aabb6e682938a8af8b5be30ad2a84a91f47ab"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 24782,
+      "sha256": "4b94729f4e0f959f753ee442192eef4623ae450d7ebfd0c9aef757b579968c70"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10375,
+      "sha256": "a2ceac5b2b6e48cc72bf626f95833c68c84942205df0ee2788ae45ecea22d236"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "c645e147c72ddccb6d51f8020cea57ded39bb8d20116e72547d5e2b35339ce92"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "c645e147c72ddccb6d51f8020cea57ded39bb8d20116e72547d5e2b35339ce92"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "55c4314b516b7e4e2d53c853699ed79f319f5cd69a7880ea39275d316231b3f6"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3730,
+      "sha256": "b3fb77c56c7ce1f65c21c355ac208f8fc07770ae0eafaf8568cf7f3621177d48"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/observation_only/stage_1/training_metrics.json",
+      "bytes": 24642,
+      "sha256": "e863d8c85939259729d280bff491150a5e15a73ab2a4d0365d4bc43e40d2c183"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p25/observation_only/token_evaluation.json",
+      "bytes": 10103,
+      "sha256": "5f9f4c31c8a4ee99be14e8eea78a6dcd6977a5010d5e00157d7dc1d81874010b"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "049a0015457d8bcaf9503551690bd3c65c4d5ea1e2c913ef4406022c0b702e2a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "049a0015457d8bcaf9503551690bd3c65c4d5ea1e2c913ef4406022c0b702e2a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "d6cbb2bb45c01dd0d322d57cf5810a324944f57bb1bbd05281b87cbde357f9cb"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4038,
+      "sha256": "95b850fdf37bb1722b5d44e5ee67eb72ff5efb10b4eb4d776a7772f42d58b726"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25384,
+      "sha256": "138dda95cdc6e8e098f762bf824da6ad42d9288d9233deff811025b776eb6405"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10365,
+      "sha256": "f7082fc1624a6af97fbbd687b956a5c4b379fc99ef6e3701ef1b526bb3794b27"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "d3c3f2c41de59c9a1c2145a60b02f4192038071a8e381d7544fb16a6f8212967"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "d3c3f2c41de59c9a1c2145a60b02f4192038071a8e381d7544fb16a6f8212967"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "4109b2fc2021fbe3a73949335af7213282913eb9396dbaa9e884929f4002057b"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3724,
+      "sha256": "cc4fd1255f7f0e78b936077f7f0344ac7349adf6c33224c1af8ac1aa16f824c6"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/observation_only/stage_1/training_metrics.json",
+      "bytes": 24744,
+      "sha256": "95faa42a34c5c37961ab15e93b73500ce0300656b94c34c6135f80ff40e8c8d8"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_0p50/observation_only/token_evaluation.json",
+      "bytes": 10111,
+      "sha256": "4d24ade5865b9bdec01f948d03fa59d69e707aea75b32367bbbc9a1b4b93d63e"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "743a1a01168e1ae2e62e95a6819389ea9983c1a24402bd6f729474f47d0bf247"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/birdflow_log_prior_residual/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 434,
+      "sha256": "a4f528d53eb334e00e6cc916b0c6dde5515c9d305a57a84a1ce6f2312f10e2df"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "743a1a01168e1ae2e62e95a6819389ea9983c1a24402bd6f729474f47d0bf247"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/birdflow_log_prior_residual/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 464,
+      "sha256": "a8d24269cbc7b1ac144cbe77264065bf9dfa7df669c37e81c9e6468abb132ab9"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/birdflow_log_prior_residual/stage_2/calibration_metrics.json",
+      "bytes": 4036,
+      "sha256": "75be753ef18af8c20c8406f212a930afaae27d06d25a8c2439264d9b68eea24c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/birdflow_log_prior_residual/stage_2/training_metrics.json",
+      "bytes": 25763,
+      "sha256": "53dd2dd0f509682634b70b4163ae7c651be18a32637c2a87d0c6773fd098d030"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/birdflow_log_prior_residual/token_evaluation.json",
+      "bytes": 10462,
+      "sha256": "10ebd196edb59a01c45c4553f95f25cda3dc1f03eb3569ac4367aea17df35cc2"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "d65ebc9d225de776242fc1061456a92e58691524d58ee3233b330b0134545a9a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "d65ebc9d225de776242fc1061456a92e58691524d58ee3233b330b0134545a9a"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 479,
+      "sha256": "1e6bf615d20daeb3912c257a9d1e5e28cebf08e01015dcc9201496247cffe151"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/observation_only/stage_1/calibration_metrics.json",
+      "bytes": 3721,
+      "sha256": "048858e2b063d79817686e0351b5fcec6cfc997f4149ecb6ac74b3eb56205f98"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/observation_only/stage_1/training_metrics.json",
+      "bytes": 25439,
+      "sha256": "7070ded41fc230529a3bb458d284ab4bca1afe712e26dbf9c7cb62c7c13dc97c"
+    },
+    {
+      "path": "results/paper/m6/formal_calibrated/seed_46/fraction_1p00/observation_only/token_evaluation.json",
+      "bytes": 10242,
+      "sha256": "6ce43d67cce3b0a1579ee30de895067f2cb105f53066185afc61a87c101e8594"
+    }
+  ]
+}
