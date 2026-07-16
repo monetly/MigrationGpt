@@ -141,6 +141,51 @@ def main() -> None:
             sum(np.mean(values) > 0.0 for values in seed_means.values())
         )
 
+    pooled_by_fraction: dict[str, Any] = {}
+    fractions = sorted({row["training_fraction"] for row in paired})
+    for index, fraction in enumerate(fractions):
+        rows = [row for row in paired if row["training_fraction"] == fraction]
+        pooled_by_fraction[fraction] = _bootstrap(
+            rows,
+            replicates=int(inference["bootstrap_replicates"]),
+            seed=int(inference["bootstrap_seed"]) + 100 + index,
+            confidence=float(inference["confidence_level"]),
+        )
+
+    effect_lookup = {
+        (
+            row["training_fraction"],
+            row["gap_steps"],
+            row["bird_id"],
+            row["seed"],
+        ): row["improvement"]
+        for row in paired
+    }
+    sparsity_interaction: dict[str, Any] = {}
+    for index, gap_steps in enumerate(sorted({row["gap_steps"] for row in paired})):
+        interaction_rows: list[dict[str, Any]] = []
+        bird_seed_keys = {
+            (row["bird_id"], row["seed"])
+            for row in paired
+            if row["gap_steps"] == gap_steps
+        }
+        for bird_id, seed in sorted(bird_seed_keys):
+            low = ("0.10", gap_steps, bird_id, seed)
+            full = ("1.00", gap_steps, bird_id, seed)
+            if low in effect_lookup and full in effect_lookup:
+                interaction_rows.append(
+                    {
+                        "bird_id": bird_id,
+                        "improvement": effect_lookup[low] - effect_lookup[full],
+                    }
+                )
+        sparsity_interaction[str(gap_steps)] = _bootstrap(
+            interaction_rows,
+            replicates=int(inference["bootstrap_replicates"]),
+            seed=int(inference["bootstrap_seed"]) + 200 + index,
+            confidence=float(inference["confidence_level"]),
+        )
+
     aggregate_groups: dict[tuple[str, int, str], list[dict[str, Any]]] = defaultdict(
         list
     )
@@ -188,6 +233,8 @@ def main() -> None:
         "effect_direction": "positive means BirdFlow residual has lower S1 NLL",
         "complete_pair_count": len(paired),
         "cells": cells,
+        "pooled_by_fraction": pooled_by_fraction,
+        "sparsity_interaction_10pct_minus_100pct": sparsity_interaction,
         "model_metrics": model_metrics,
         "calibration_comparisons": calibration_comparisons,
         "paired_rows": paired,
