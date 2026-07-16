@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "observations": "../results/processed/test_observations.parquet",
+  "predictions": [
+    {
+      "name": "constant_velocity",
+      "path": "../results/rollouts/constant_velocity.parquet"
+    },
+    {
+      "name": "markov",
+      "path": "../results/rollouts/markov.parquet"
+    },
+    {
+      "name": "birdflow",
+      "path": "../results/rollouts/birdflow.parquet"
+    },
+    {
+      "name": "stage_1",
+      "path": "../results/rollouts/stage_1.parquet"
+    },
+    {
+      "name": "stage_2",
+      "path": "../results/rollouts/stage_2.parquet"
+    },
+    {
+      "name": "stage_3",
+      "path": "../results/rollouts/stage_3.parquet"
+    }
+  ],
+  "output_dir": "../results/paper_evaluation/main",
+  "coverage_levels": [0.5, 0.95],
+  "stopover_speed_km_per_day": 20.0,
+  "min_stopover_steps": 2,
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 42
+}

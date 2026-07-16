@@ -1,10 +1,25 @@
-"""Hybrid Qwen training helpers."""
+"""Trajectory modelling helpers and the Kronos spatial tokenizer."""
 
+from .birdflow import BirdFlowPrior  # noqa: F401
 from .encoding import (  # noqa: F401
     HybridEncodingConfig,
     MigrationSequenceDataset,
     SequenceWindowConfig,
     TelemetryFeatureEngineer,
+)
+from .kronos_spatial import (  # noqa: F401
+    KronosSpatialTokenizer,
+    KronosSpatialTokenizerConfig,
+    binary_to_subtoken_ids,
+    build_spatial_features,
+    latlon_to_unit_sphere,
+    subtoken_ids_to_binary,
+)
+from .kronos_spatial_data import (  # noqa: F401
+    SpatialTokenizerDataset,
+    TrajectoryColumns,
+    encode_spatial_dataframe,
+    fit_standardizer_from_dataset,
 )
 from .tokenizer_utils import (  # noqa: F401
     collect_h3_vocabulary,
@@ -17,32 +32,23 @@ from .tokenizer_utils import (  # noqa: F401
 from .training import (  # noqa: F401
     compute_perplexity_by_bird,
 )
-
-# V2 modules
-from .encoding_v2 import (  # noqa: F401
-    DiscreteEncodingConfig,
-    SequenceWindowConfigV2,
-    TelemetryFeatureEngineerV2,
-    MigrationSequenceDatasetV2,
-    TrajectorySegment,
-    detect_gaps_and_segment,
-    collect_v2_vocabulary,
-    encode_row_to_tokens,
-    get_doy_token,
-    get_hod_token,
-    get_dt_token,
-    get_gap_token,
-    get_displacement_token,
+from .trajectory_prediction_data import (  # noqa: F401
+    PopulationGroupBatchSampler,
+    PredictionColumns,
+    TrajectoryPredictionDataset,
+    grouped_trajectory_split,
 )
-from .tokenizer_v2 import (  # noqa: F401
-    build_v2_vocabulary_list,
-    create_v2_tokenizer,
-    save_v2_vocabulary,
-    load_v2_vocabulary,
-    apply_h3_backoff,
-    check_oov_tokens,
-    compute_oov_rate,
-    get_vocabulary_stats,
+from .trajectory_predictor import (  # noqa: F401
+    HierarchicalTrajectoryPredictor,
+    TrajectoryPredictorConfig,
+    TrajectoryPredictorOutput,
+    grouped_population_kl,
+)
+from .trajectory_rollout import (  # noqa: F401
+    TrajectoryRolloutConfig,
+    TrajectoryRolloutResult,
+    rollout_trajectories,
+    unit_sphere_to_latlon,
 )
 
 __all__ = [
@@ -58,28 +64,29 @@ __all__ = [
     "replace_qwen_vocabulary",
     "create_h3_only_tokenizer",
     "compute_perplexity_by_bird",
-    # V2 encoding
-    "DiscreteEncodingConfig",
-    "SequenceWindowConfigV2",
-    "TelemetryFeatureEngineerV2",
-    "MigrationSequenceDatasetV2",
-    "TrajectorySegment",
-    "detect_gaps_and_segment",
-    "collect_v2_vocabulary",
-    "encode_row_to_tokens",
-    "get_doy_token",
-    "get_hod_token",
-    "get_dt_token",
-    "get_gap_token",
-    "get_displacement_token",
-    # V2 tokenizer
-    "build_v2_vocabulary_list",
-    "create_v2_tokenizer",
-    "save_v2_vocabulary",
-    "load_v2_vocabulary",
-    "apply_h3_backoff",
-    "check_oov_tokens",
-    "compute_oov_rate",
-    "get_vocabulary_stats",
+    # Kronos spatial tokenizer
+    "KronosSpatialTokenizer",
+    "KronosSpatialTokenizerConfig",
+    "SpatialTokenizerDataset",
+    "TrajectoryColumns",
+    "latlon_to_unit_sphere",
+    "build_spatial_features",
+    "binary_to_subtoken_ids",
+    "subtoken_ids_to_binary",
+    "fit_standardizer_from_dataset",
+    "encode_spatial_dataframe",
+    # Hierarchical trajectory predictor and BirdFlow integration
+    "BirdFlowPrior",
+    "PopulationGroupBatchSampler",
+    "PredictionColumns",
+    "TrajectoryPredictionDataset",
+    "grouped_trajectory_split",
+    "HierarchicalTrajectoryPredictor",
+    "TrajectoryPredictorConfig",
+    "TrajectoryPredictorOutput",
+    "grouped_population_kl",
+    "TrajectoryRolloutConfig",
+    "TrajectoryRolloutResult",
+    "rollout_trajectories",
+    "unit_sphere_to_latlon",
 ]
-

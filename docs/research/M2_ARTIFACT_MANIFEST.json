@@ -1,0 +1,176 @@
+{
+  "milestone": "M2",
+  "status": "DONE",
+  "completed_on": "2026-07-16",
+  "scope": {
+    "species_common_name": "American Woodcock",
+    "species_scientific_name": "Scolopax minor",
+    "birdflow_species_code": "amewoo",
+    "week_count": 52,
+    "s1_vocabulary_size": 256,
+    "note": "This completion covers the first paper species only; each additional species requires its own registered BirdFlow model and QA run."
+  },
+  "source_revision": {
+    "branch": "kronos-birdflow",
+    "base_commit": "594351853d33d8e6cd318dff4ed4d291b5e6675e",
+    "worktree_was_dirty": true,
+    "reproducibility_note": "No commit was created without user authorization. Exact changed-script, input, checkpoint, output, parameter, and QA hashes are frozen below."
+  },
+  "sources": [
+    {
+      "dataset_id": "BF-AMEWOO-LEGACY-MODEL",
+      "path": "data/external/birdflow/models/amewoo_prebreeding.Rds",
+      "bytes": 31313949,
+      "sha256": "cfcbf7fa6887dcfe6cad59605fe341113f5d566414b52381998e247019b8b89f",
+      "official_md5": "6ef910de58458d5635e9206150e9dd0e",
+      "official_url": "https://birdflow-science.s3.amazonaws.com/collection/amewoo_prebreeding.Rds",
+      "report_url": "https://birdflow-science.s3.amazonaws.com/collection/amewoo_prebreeding.html",
+      "metadata": {
+        "grid_shape": [33, 45],
+        "active_cells": 722,
+        "ebird_version_year": 2021,
+        "birdflow_version": 3.0,
+        "birdflowr_version": "0.1.0.9023",
+        "abundance_semantics": "normalized eBird-derived stored distribution",
+        "transition_semantics": "BirdFlow forward joint marginal"
+      }
+    },
+    {
+      "dataset_id": "MB-AMEWOO-2021",
+      "path": "data/external/birdflow/tracking/american_woodcock/USGS_Woodcock_Migration-argos.csv",
+      "bytes": 6124844,
+      "sha256": "1da9c9295a2cc4a1edbdcd70cbd134eef40029843a747725785844585ebab088",
+      "doi": "10.5441/001/1.8764q39q",
+      "license": "CC0 1.0",
+      "records": 23799,
+      "birds": 71
+    }
+  ],
+  "portable_archive": {
+    "path": "data/external/birdflow/models/amewoo_prebreeding_portable.npz",
+    "bytes": 30144458,
+    "sha256": "de62b76e7e5b2d8a49fd553ffbb8c6a440ed94359a9f268ac299c5d030b4f7a9",
+    "format": "birdflow-rds-portable-v1",
+    "allow_pickle": false,
+    "abundance_week_mass_range": [0.9999999999999998, 1.0000000000000002],
+    "joint_week_mass_range": [0.9999996611772671, 1.0000000747276676]
+  },
+  "tokenizer": {
+    "directory": "results/paper/m2/amewoo_kronos_tokenizer/best",
+    "split_strategy": "bird-held-out",
+    "training_windows": 373,
+    "validation_windows": 36,
+    "validation_birds": [
+      "15MI02",
+      "15NJ02",
+      "15TX05",
+      "15UP02",
+      "16LA07",
+      "Woodcock 4",
+      "Woodcock 5",
+      "Woodcock 8"
+    ],
+    "parameters": {
+      "sequence_length": 128,
+      "stride": 64,
+      "min_sequence_length": 16,
+      "model_dim": 64,
+      "latent_bits": 16,
+      "layers": 2,
+      "heads": 4,
+      "feedforward_dim": 128,
+      "dropout": 0.1,
+      "fourier_bands": 4,
+      "commitment_weight": 0.25,
+      "epochs": 20,
+      "batch_size": 32,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "validation_fraction": 0.15,
+      "seed": 42
+    },
+    "metrics": {
+      "best_validation_loss": 1.300289809703827,
+      "s1_codes_used": 168,
+      "s2_codes_used": 243
+    },
+    "files": [
+      {
+        "path": "results/paper/m2/amewoo_kronos_tokenizer/best/spatial_tokenizer_config.json",
+        "bytes": 284,
+        "sha256": "660c70af73c3f762350b755e1c200df6294ac795eaf50b66176ef4427082ac46"
+      },
+      {
+        "path": "results/paper/m2/amewoo_kronos_tokenizer/best/spatial_tokenizer.pt",
+        "bytes": 644528,
+        "sha256": "b9ecd18bb30876fed09d2f54aa5aafaa83aaae3f8b41533facc844308884eeba"
+      },
+      {
+        "path": "results/paper/m2/amewoo_kronos_tokenizer/training_metrics.json",
+        "bytes": 9568,
+        "sha256": "8be0792acd4bb91b09b2f5dffd808853eddb92e802aed072467f1a36c2d3da70"
+      }
+    ]
+  },
+  "derived_artifacts": [
+    {
+      "dataset_id": "DERIVED-BF-S1-ABUNDANCE",
+      "path": "data/derived/birdflow_s1_abundance.parquet",
+      "bytes": 4686,
+      "sha256": "85c971893bc4bc19c00ed6aa878867ae903b4d8d4ef322c6ca41e93980905902",
+      "rows": 338,
+      "weekly_mass_range": [0.9999999999999992, 1.0000000000000009]
+    },
+    {
+      "dataset_id": "DERIVED-BF-S1-TRANSITIONS",
+      "path": "data/derived/birdflow_s1_transitions.parquet",
+      "bytes": 19337,
+      "sha256": "075f17f269f9ca1e58d592c344dcf7fbe663ee38e4cdd5c2ce84c056a07e2f57",
+      "rows": 2353,
+      "weekly_mass_range": [0.9999996611772676, 1.0000000747276663]
+    },
+    {
+      "dataset_id": "DERIVED-BF-S1-PRIOR",
+      "path": "data/derived/birdflow_s1_prior.npz",
+      "bytes": 100967,
+      "sha256": "a92adda5795d3d19bc1e1e63fb7d1d14430bf16dca2db21ec7ad075bdae881af",
+      "abundance_shape": [1, 52, 256],
+      "transition_shape": [1, 52, 256, 256]
+    },
+    {
+      "path": "data/derived/birdflow_s1_projection.provenance.json",
+      "bytes": 3778,
+      "sha256": "ccc59398060d760f047076b476db59f460228395723c083967bdaf52fd8ac596"
+    }
+  ],
+  "qa": {
+    "status": "PASS",
+    "source_grid_cells": 722,
+    "source_s1_codes": 13,
+    "occupied_s1_codes_per_week": {"min": 3, "max": 10},
+    "visual_weeks": [1, 14, 27, 40],
+    "tests": "27 passed in 2.55s",
+    "lint": "All changed M2 Python files passed ruff check",
+    "files": [
+      {
+        "path": "results/paper/m2/qa/birdflow_s1_spatial_qa.png",
+        "bytes": 379346,
+        "sha256": "7d6afa18fbb31e88877f895f0e15444292358f0b342456eae90538db73e54fb1"
+      },
+      {
+        "path": "results/paper/m2/qa/birdflow_s1_spatial_qa.json",
+        "bytes": 2514,
+        "sha256": "6865e46b6f82592cc9b9476972853d8fe798b5bb3c41648365fe030721d34b89"
+      }
+    ]
+  },
+  "changed_script_sha256": {
+    "scripts/export_birdflow_rds.py": "7fd3d9533b7b09827d60c53bd7e76f93bcd2fcc4c7c6cdae47b0321e60dfbaa9",
+    "scripts/project_birdflow_to_s1.py": "db63e638811dd35d6506f15d1dc1410bbdf04660a98c45fe6f217df5293b9e81",
+    "scripts/train_kronos_spatial.py": "44784573f96e7cf117cee5447a924a19eba54352f65f000bc1f2f2222d035a02",
+    "scripts/visualize_birdflow_s1_projection.py": "51efea10af67539af3db97323cc68b60081c7e497cb34f32be91dde0a588807c",
+    "src/models/kronos_spatial_data.py": "09a9e4681ab2a8ae41dbfcc4d483e43701d077677a0d55828ecf698f8b45af1b",
+    "tests/test_birdflow_projection.py": "df28c9ce815fc7e61740e7d298e70e7cc857ff5a5c305349b994fa96fb892d39",
+    "tests/test_kronos_spatial.py": "a13071d9f924937e9a7764d24575f9df76ae112637abf7f91f93b9f723334b77"
+  }
+}

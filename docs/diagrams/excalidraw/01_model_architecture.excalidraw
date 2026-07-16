@@ -1,0 +1,78 @@
+{
+  "type": "excalidraw",
+  "version": 2,
+  "source": "MigrationGpt architecture visualization",
+  "elements": [
+    {"type":"text","id":"m-title","x":345,"y":20,"width":510,"height":34,"text":"Kronos Spatial Tokenizer｜模型架构","fontSize":28,"strokeColor":"#1e1e1e"},
+    {"type":"text","id":"m-subtitle","x":375,"y":60,"width":450,"height":22,"text":"连续鸟类轨迹 → 分层离散空间码 S1 / S2","fontSize":18,"strokeColor":"#757575"},
+
+    {"type":"rectangle","id":"m-enc-zone","x":30,"y":105,"width":1140,"height":230,"backgroundColor":"#dbe4ff","fillStyle":"solid","strokeColor":"#4a9eed","strokeWidth":1,"opacity":30,"roundness":{"type":3}},
+    {"type":"text","id":"m-enc-zone-label","x":50,"y":118,"width":180,"height":22,"text":"Encoder / 编码器","fontSize":18,"strokeColor":"#2563eb"},
+
+    {"type":"rectangle","id":"m-input","x":55,"y":175,"width":170,"height":92,"backgroundColor":"#a5d8ff","fillStyle":"solid","strokeColor":"#4a9eed","roundness":{"type":3}},
+    {"type":"text","id":"m-input-text","x":78,"y":194,"width":124,"height":52,"text":"Trajectory Window\n[B, T, 11]","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a1","x":225,"y":221,"width":35,"height":0,"points":[[0,0],[35,0]],"endArrowhead":"arrow","strokeColor":"#4a9eed"},
+
+    {"type":"rectangle","id":"m-standard","x":260,"y":175,"width":175,"height":92,"backgroundColor":"#c3fae8","fillStyle":"solid","strokeColor":"#22c55e","roundness":{"type":3}},
+    {"type":"text","id":"m-standard-text","x":281,"y":194,"width":133,"height":52,"text":"Standardizer\n+ Sphere Fourier","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a2","x":435,"y":221,"width":35,"height":0,"points":[[0,0],[35,0]],"endArrowhead":"arrow","strokeColor":"#22c55e"},
+
+    {"type":"rectangle","id":"m-project","x":470,"y":175,"width":175,"height":92,"backgroundColor":"#fff3bf","fillStyle":"solid","strokeColor":"#f59e0b","roundness":{"type":3}},
+    {"type":"text","id":"m-project-text","x":494,"y":194,"width":127,"height":52,"text":"Input Projection\n+ Position Emb.","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a3","x":645,"y":221,"width":35,"height":0,"points":[[0,0],[35,0]],"endArrowhead":"arrow","strokeColor":"#f59e0b"},
+
+    {"type":"rectangle","id":"m-transformer","x":680,"y":175,"width":185,"height":92,"backgroundColor":"#d0bfff","fillStyle":"solid","strokeColor":"#8b5cf6","roundness":{"type":3}},
+    {"type":"text","id":"m-transformer-text","x":703,"y":194,"width":139,"height":52,"text":"Transformer Encoder\n2 layers · 4 heads","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a4","x":865,"y":221,"width":35,"height":0,"points":[[0,0],[35,0]],"endArrowhead":"arrow","strokeColor":"#8b5cf6"},
+
+    {"type":"rectangle","id":"m-bsq","x":900,"y":160,"width":220,"height":122,"backgroundColor":"#ffd8a8","fillStyle":"solid","strokeColor":"#f59e0b","strokeWidth":3,"roundness":{"type":3}},
+    {"type":"text","id":"m-bsq-text","x":930,"y":180,"width":160,"height":80,"text":"Binary Spherical\nQuantizer\n16 sign bits + STE","fontSize":20,"strokeColor":"#1e1e1e"},
+
+    {"type":"ellipse","id":"m-code","x":925,"y":355,"width":170,"height":64,"backgroundColor":"#eebefa","fillStyle":"solid","strokeColor":"#ec4899","strokeWidth":2},
+    {"type":"text","id":"m-code-text","x":956,"y":373,"width":108,"height":24,"text":"16-bit code","fontSize":20,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a5","x":1010,"y":282,"width":0,"height":73,"points":[[0,0],[0,73]],"endArrowhead":"arrow","strokeColor":"#ec4899"},
+
+    {"type":"rectangle","id":"m-s1","x":790,"y":445,"width":175,"height":76,"backgroundColor":"#a5d8ff","fillStyle":"solid","strokeColor":"#4a9eed","roundness":{"type":3}},
+    {"type":"text","id":"m-s1-text","x":818,"y":460,"width":119,"height":46,"text":"S1 coarse\n8 bits · 0…255","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"rectangle","id":"m-s2","x":1035,"y":445,"width":135,"height":76,"backgroundColor":"#eebefa","fillStyle":"solid","strokeColor":"#ec4899","roundness":{"type":3}},
+    {"type":"text","id":"m-s2-text","x":1053,"y":460,"width":99,"height":46,"text":"S2 fine\n8 bits · 0…255","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a6","x":970,"y":419,"width":-93,"height":26,"points":[[0,0],[-93,26]],"endArrowhead":"arrow","strokeColor":"#4a9eed"},
+    {"type":"arrow","id":"m-a7","x":1050,"y":419,"width":52,"height":26,"points":[[0,0],[52,26]],"endArrowhead":"arrow","strokeColor":"#ec4899"},
+
+    {"type":"rectangle","id":"m-dec-zone","x":30,"y":555,"width":1140,"height":290,"backgroundColor":"#d3f9d8","fillStyle":"solid","strokeColor":"#22c55e","strokeWidth":1,"opacity":30,"roundness":{"type":3}},
+    {"type":"text","id":"m-dec-zone-label","x":50,"y":570,"width":240,"height":22,"text":"Shared Decoder / 共享解码器","fontSize":18,"strokeColor":"#15803d"},
+
+    {"type":"rectangle","id":"m-coarse-code","x":85,"y":625,"width":185,"height":70,"backgroundColor":"#fff3bf","fillStyle":"solid","strokeColor":"#f59e0b","roundness":{"type":3}},
+    {"type":"text","id":"m-coarse-code-text","x":107,"y":639,"width":141,"height":42,"text":"[S1, zero S2]\ncoarse branch","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a8","x":790,"y":483,"width":-613,"height":142,"points":[[0,0],[-90,70],[-450,70],[-613,142]],"endArrowhead":"arrow","strokeColor":"#4a9eed"},
+
+    {"type":"rectangle","id":"m-coarse-dec","x":330,"y":625,"width":210,"height":70,"backgroundColor":"#d0bfff","fillStyle":"solid","strokeColor":"#8b5cf6","roundness":{"type":3}},
+    {"type":"text","id":"m-coarse-dec-text","x":360,"y":639,"width":150,"height":42,"text":"Code Projection\n+ Transformer","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a9","x":270,"y":660,"width":60,"height":0,"points":[[0,0],[60,0]],"endArrowhead":"arrow","strokeColor":"#8b5cf6"},
+
+    {"type":"rectangle","id":"m-coarse-recon","x":600,"y":625,"width":185,"height":70,"backgroundColor":"#b2f2bb","fillStyle":"solid","strokeColor":"#22c55e","roundness":{"type":3}},
+    {"type":"text","id":"m-coarse-recon-text","x":620,"y":639,"width":145,"height":42,"text":"Coarse Recon\n[lat, lon, motion]","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a10","x":540,"y":660,"width":60,"height":0,"points":[[0,0],[60,0]],"endArrowhead":"arrow","strokeColor":"#22c55e"},
+
+    {"type":"rectangle","id":"m-fine-code","x":85,"y":745,"width":185,"height":70,"backgroundColor":"#fff3bf","fillStyle":"solid","strokeColor":"#f59e0b","roundness":{"type":3}},
+    {"type":"text","id":"m-fine-code-text","x":111,"y":759,"width":133,"height":42,"text":"[S1, S2]\nfull branch","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a11","x":1035,"y":483,"width":-858,"height":262,"points":[[0,0],[-150,100],[-600,100],[-858,262]],"endArrowhead":"arrow","strokeColor":"#ec4899"},
+
+    {"type":"rectangle","id":"m-fine-dec","x":330,"y":745,"width":210,"height":70,"backgroundColor":"#d0bfff","fillStyle":"solid","strokeColor":"#8b5cf6","roundness":{"type":3}},
+    {"type":"text","id":"m-fine-dec-text","x":360,"y":759,"width":150,"height":42,"text":"Code Projection\n+ Transformer","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a12","x":270,"y":780,"width":60,"height":0,"points":[[0,0],[60,0]],"endArrowhead":"arrow","strokeColor":"#8b5cf6"},
+
+    {"type":"rectangle","id":"m-fine-recon","x":600,"y":745,"width":185,"height":70,"backgroundColor":"#b2f2bb","fillStyle":"solid","strokeColor":"#22c55e","roundness":{"type":3}},
+    {"type":"text","id":"m-fine-recon-text","x":629,"y":759,"width":127,"height":42,"text":"Fine Recon\n11 features","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a13","x":540,"y":780,"width":60,"height":0,"points":[[0,0],[60,0]],"endArrowhead":"arrow","strokeColor":"#22c55e"},
+
+    {"type":"rectangle","id":"m-loss","x":855,"y":640,"width":260,"height":145,"backgroundColor":"#ffc9c9","fillStyle":"solid","strokeColor":"#ef4444","strokeWidth":2,"roundness":{"type":3}},
+    {"type":"text","id":"m-loss-text","x":884,"y":663,"width":202,"height":96,"text":"Training Objective\nL = MSE coarse\n  + MSE fine\n  + 0.25 commitment","fontSize":18,"strokeColor":"#1e1e1e"},
+    {"type":"arrow","id":"m-a14","x":785,"y":660,"width":70,"height":20,"points":[[0,0],[70,20]],"endArrowhead":"arrow","strokeColor":"#ef4444"},
+    {"type":"arrow","id":"m-a15","x":785,"y":780,"width":70,"height":-20,"points":[[0,0],[70,-20]],"endArrowhead":"arrow","strokeColor":"#ef4444"},
+    {"type":"arrow","id":"m-shared","x":435,"y":695,"width":0,"height":50,"points":[[0,0],[0,50]],"endArrowhead":"arrow","strokeColor":"#8b5cf6","strokeStyle":"dashed","label":{"text":"shared weights","fontSize":14}},
+    {"type":"arrow","id":"m-commit","x":1120,"y":221,"width":35,"height":490,"points":[[0,0],[35,0],[35,490],[-5,490]],"endArrowhead":"arrow","strokeColor":"#ef4444","strokeStyle":"dashed","label":{"text":"commitment","fontSize":14}}
+  ],
+  "appState": {"viewBackgroundColor":"#ffffff","gridSize":20},
+  "files": {}
+}

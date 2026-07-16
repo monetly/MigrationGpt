@@ -1,0 +1,136 @@
+{
+  "milestone": "M4",
+  "status": "DONE_SINGLE_SPECIES_SINGLE_SEED_TOKENIZER_REDESIGN",
+  "created_at": "2026-07-16T19:55:00+08:00",
+  "repository_root": "/home/liuxh/opensource/MigrationGpt",
+  "branch": "kronos-birdflow",
+  "git_dirty_at_generation": true,
+  "paper_eligibility_note": "The tokenizer redesign and formal single-seed protocol are complete, but results were generated on a dirty working tree and do not support superiority over BirdFlow.",
+  "species": {
+    "scientific_name": "Scolopax minor",
+    "birdflow_label": "American Woodcock"
+  },
+  "evaluation_protocol": {
+    "split_unit": "bird",
+    "frozen_validation_birds": 10,
+    "scored_birds": 8,
+    "history_observations": 2,
+    "exact_weekly_targets": 188,
+    "samples_per_bird_per_model": 100,
+    "seed": 42,
+    "models": [
+      "constant_velocity",
+      "markov",
+      "birdflow",
+      "stage_1",
+      "stage_2",
+      "stage_3"
+    ]
+  },
+  "tokenizer": {
+    "selected_checkpoint": "results/paper/m2/amewoo_hierarchical_grid/best",
+    "method": "training-bird-fitted equal-area hierarchical grid",
+    "latitude_parameterization": "sin(latitude)",
+    "coarse_grid": "16 x 16 mapped to S1 IDs 0..255",
+    "residual_grid": "16 x 16 within S1 mapped to S2 IDs 0..255",
+    "joint_grid": "256 x 256 = 65,536 uniquely decoded cells",
+    "training_birds": 61,
+    "validation_birds": 10,
+    "training_records": 20574,
+    "validation_records": 2250,
+    "validation_clipped_records": 0,
+    "validation_dense_error_km": {
+      "mean": 6.570763111114502,
+      "median": 6.59909725189209,
+      "p95": 9.33253288269043,
+      "maximum": 11.216309547424316
+    },
+    "m4_oracle_error_km": {
+      "targets": 188,
+      "mean": 6.299417353437876,
+      "median": 6.352928049632155,
+      "p90": 8.960466374623243,
+      "p95": 9.519026666154424,
+      "maximum": 10.775952172062304
+    },
+    "weekly_code_use": {
+      "s1": 69,
+      "s2": 236,
+      "vocabulary_per_level": 256
+    },
+    "dense_training_code_use": {
+      "joint_cells": 1122,
+      "joint_entropy_bits": 7.638786315917969,
+      "effective_joint_states": 199.29839973896938
+    },
+    "rejected_candidates": [
+      {
+        "checkpoint": "results/paper/m2/amewoo_token_local_hierarchical/best",
+        "heldout_mean_km": 85.76240539550781,
+        "m4_oracle_mean_km": 101.464,
+        "joint_codes": 48,
+        "joint_entropy_bits": 3.561293363571167,
+        "reason": "Severe BSQ code collapse."
+      },
+      {
+        "checkpoint": "results/paper/m2/amewoo_token_local_hierarchical_balanced/best",
+        "heldout_mean_km": 133.1,
+        "reason": "Stronger balance constraints improved code use but degraded geographic precision."
+      }
+    ]
+  },
+  "birdflow_bridge": {
+    "method": "direct coordinate projection to the deterministic S1 grid",
+    "abundance_rows": 3673,
+    "transition_rows": 266796,
+    "weeks": 52,
+    "vocabulary_size": 256,
+    "contextual_kernel_calibration_used": false
+  },
+  "predictor_validation": {
+    "stage_1_best_epoch": 20,
+    "stage_1_best_loss": 8.278695106506348,
+    "stage_2_best_epoch": 19,
+    "stage_2_best_loss": 8.284016609191895,
+    "stage_3_best_epoch": 12,
+    "stage_3_best_loss": 8.09518293539683
+  },
+  "energy_score_km": {
+    "birdflow": 292.333384,
+    "stage_1": 575.299618,
+    "stage_2": 364.862599,
+    "stage_3": 518.560086,
+    "markov": 443.936444,
+    "constant_velocity": 1834.075911
+  },
+  "comparison": {
+    "previous_stage_2_km": 378.430417,
+    "current_stage_2_km": 364.862599,
+    "stage_2_improvement_km": 13.567818,
+    "birdflow_gap_km": 72.529215,
+    "conclusion": "The tokenizer bottleneck is resolved and Stage 2 improved, but no proposed stage beats BirdFlow. Predictor calibration and ecological context remain the scientific bottleneck."
+  },
+  "artifacts": [
+    {"path": "results/paper/m2/amewoo_hierarchical_grid/best/spatial_tokenizer_config.json", "bytes": 982, "sha256": "f47f6a58e361de231e09580080c7d728ee434036ac5af069d017fa30a00a7df3"},
+    {"path": "results/paper/m2/amewoo_hierarchical_grid/best/spatial_tokenizer.pt", "bytes": 2208, "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"},
+    {"path": "results/paper/m2/amewoo_hierarchical_grid/fitting_metrics.json", "bytes": 4295, "sha256": "42cdbf1d99f878ede7a9cd5b0d352575651d1226f957a4fc956ad2bfcb691143"},
+    {"path": "data/derived/amewoo_weekly_hierarchical_grid.parquet", "bytes": 110116, "sha256": "29b14ace3de6fe3a267909da73f0e724e18bca163790a54496aab39d4b43df57"},
+    {"path": "data/derived/amewoo_weekly_hierarchical_grid.parquet.stats.json", "bytes": 2226, "sha256": "867a4cde04c89d368d5c188a0d5b097ca4e527e0d3e3821f1d83b7ac7c8d41b3"},
+    {"path": "data/derived/birdflow_hierarchical_grid_s1_prior.npz", "bytes": 1223495, "sha256": "5010521c5d21c5cc4cc99321dc2542f03c996044d98655c6daea65b4ee850d02"},
+    {"path": "data/derived/birdflow_hierarchical_grid_s1_projection.provenance.json", "bytes": 3820, "sha256": "72a4240c76efa34dd287cc00cfb8e5ee37e067ad0b4e9e10e5ebf84d83b21e4f"},
+    {"path": "results/paper/m3/amewoo_predictor_weekly_hierarchical_grid/stage_1/training_metrics.json", "bytes": 19474, "sha256": "90805e83fd8500334612ce5039ee0db54ec90b5941e9b7f5cf22c698dcdbb437"},
+    {"path": "results/paper/m3/amewoo_predictor_weekly_hierarchical_grid/stage_2/training_metrics.json", "bytes": 19668, "sha256": "83e21e42bf742e2f80648c5ebe35dd61b0092eb2e64252aed623cf8d4fe46b19"},
+    {"path": "results/paper/m3/amewoo_predictor_weekly_hierarchical_grid/stage_3/training_metrics.json", "bytes": 20988, "sha256": "9d3b7b4d2da8e7389b4bf8a4b5d062e33ee30bd75bcbd69ee304c80d7c892815"},
+    {"path": "results/paper/m3/amewoo_predictor_weekly_hierarchical_grid/stage_1/best/trajectory_predictor.pt", "bytes": 14044480, "sha256": "48920d3a8299b2a90ba4f691d06bde33a22db607c71f6d3373ab1e567ac53a26"},
+    {"path": "results/paper/m3/amewoo_predictor_weekly_hierarchical_grid/stage_2/best/trajectory_predictor.pt", "bytes": 14050324, "sha256": "e9c5d7cf2f88d5b85357b9b7d8755ff38286bcdb47006218c1f3b558885257cd"},
+    {"path": "results/paper/m3/amewoo_predictor_weekly_hierarchical_grid/stage_3/best/trajectory_predictor.pt", "bytes": 14050324, "sha256": "c1a62f0bf5e4cc316e35560408f2c32e56712d624ebc06746970246c7be39a9e"},
+    {"path": "results/paper/m4/weekly_heldout_hierarchical_grid_h2/generation_manifest.json", "bytes": 8370, "sha256": "9ccbf3a196c9097e33069183d8906b9ef512c3ab2daf43f205e8d7112035dc97"},
+    {"path": "results/paper/m4/weekly_heldout_hierarchical_grid_h2/evaluation/summary.csv", "bytes": 8440, "sha256": "ccd7f773e428ae125f76abe574cebd2b49adc4e3fa4a2c63f4d1eb5723c46be9"},
+    {"path": "results/paper/m4/weekly_heldout_hierarchical_grid_h2/evaluation/evaluation_provenance.json", "bytes": 5318, "sha256": "e6fb6d6d5963026f0703efb7aeaac3551f8efca44bada999c7c4e9c552a78e59"},
+    {"path": "results/paper/m4/weekly_heldout_hierarchical_grid_h2/oracle_decode_summary.json", "bytes": 185, "sha256": "f454160ec96410c19d7595f71977236f070ad6175e7f4b918bec2488bbe0bdae"},
+    {"path": "docs/diagrams/drawio/04_current_tokenizer_architecture.drawio", "bytes": 10991, "sha256": "5e15c08c4798dd8c0257573b1bab4ae382b937cd54b939684afe4f2da508b85c"},
+    {"path": "docs/diagrams/excalidraw/04_current_tokenizer_architecture.excalidraw", "bytes": 10315, "sha256": "4a304f542802964ab9855f9e2096a0528642dc4d2d99c72e1f6d9990e43c3129"},
+    {"path": "docs/diagrams/previews/04_current_tokenizer_architecture.png", "bytes": 255156, "sha256": "88015ca48ff4cbaf6d2f07c6a4e961b91016d0c9270be10add7e6be7ac6ea2a1"},
+    {"path": "docs/diagrams/previews/04_current_tokenizer_architecture.svg", "bytes": 1393942, "sha256": "6d93f3d0d6d680a630494366dc9d915eb5ceaa3cb307acc9350945a09d9ce398"}
+  ]
+}
