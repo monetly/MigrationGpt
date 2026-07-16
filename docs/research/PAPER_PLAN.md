@@ -204,8 +204,14 @@ prior，改善由有限个体历史驱动的空间 token 条件预测。
   重复。
 - 冻结缺口的可用样本量受真实轨迹长度限制：1/2/4/8 步分别覆盖 9/8/7/6 只外部测试鸟，
   不补造不满足长度的样本。
-- 正式论文主张前，还需核验官方 American Woodcock BirdFlow 模型的调参数据是否独立于
-  本项目外部测试个体，并在方法与限制中记录结论。
+- 官方 American Woodcock BirdFlow 模型与本项目 tracking data 的独立性属于论文资格
+  门槛；核验结果必须记录在方法与限制中。
+
+第一遍 40/40 组实验完成后，独立性核验确认不通过：官方 `amewoo_prebreeding` 使用
+`real_tracking` 选择超参数，BirdFlow 论文列出的 American Woodcock tracking 来源正是
+本项目数据的 DOI `10.5441/001/1.8764q39q`。因此第一遍显著结果只作为诊断上界；论文
+主实验必须换用独立 tracking cohort，或使用完全不读取 woodcock tracking 的跨物种 LOO
+超参数重建 prior。详见 `M6_FIRST_PASS_RESULTS.md`。
 
 ## M6 结果的通过标准
 

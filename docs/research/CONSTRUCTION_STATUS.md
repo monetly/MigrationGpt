@@ -108,7 +108,8 @@ Stage3 微调对照为 443.33 km，群体约束带来 5.97 km 正信号；BirdFl
 | `DONE` | `scripts/evaluate_m6_token_prediction.py` | 排除右 anchor，在固定缺口上计算因果 teacher-forced 序列 token likelihood | 25%/seed42 双臂外部 smoke |
 | `DONE` | `tests/test_sparse_benchmark.py` | 子集、缺口、泄漏边界、指标与 prior 残差测试 | 与 predictor focused tests 合计 12/12 |
 | `DONE_SMOKE_ONLY` | `results/paper/m6/smoke_25pct_*` | 小模型单轮打通 Observation-only 与 BirdFlow residual 全链路 | 训练 loss 11.446/7.939，验证 loss 11.513/7.782；不是科学结果 |
-| `PLANNED` | M6 完整实验矩阵 | 5 seeds × 4 fractions × 2 models，逐鸟配对 bootstrap 与稀缺度/缺口交互 | clean commit、固定配置、完整 hash |
+| `DONE_DIAGNOSTIC` | M6 完整实验矩阵 | 5 seeds × 4 fractions × 2 models；40/40 训练、校准和外部缺口评估完成 | 600 个完整 pair；16/16 单元 S1 NLL 改善且 5/5 seeds 同向 |
+| `DONE_BLOCKED_FOR_PAPER` | `docs/research/M6_FIRST_PASS_RESULTS.md` | 数值、bootstrap、校准与 BirdFlow 数据独立性审计 | 官方模型使用同一 DOI tracking data 调参，结果仅为诊断上界 |
 
 M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow-only 只作为群体
 参考线。预注册主要终点是外部测试 S1 token NLL，不能用 smoke loss 或单种子最佳值替代。
@@ -155,7 +156,9 @@ M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow
   存在 checkpoint 选择偏差的历史诊断，不能作为论文主结果。
 - M5 第一遍校准、历史气候态和群体约束已完成。M6 已转向 BirdFlow 是否在训练个体稀缺、
   观测缺口增长时改善 token 预测；当前下一步是运行冻结的五种子完整矩阵及逐鸟配对推断。
-- 正式解释 BirdFlow 增益前，仍需核验官方模型训练/调参与本项目外部测试鸟的数据独立性。
+- BirdFlow 数据独立性核验已完成且不通过：官方 American Woodcock 模型用同一
+  `10.5441/001/1.8764q39q` tracking dataset 做物种特异超参数选择。下一科学阻塞是获得
+  独立 tracking cohort，或用跨物种 LOO 超参数重建不看 woodcock tracking 的 prior。
 - 历史 `data/*.csv` 尚未补齐 DOI、许可和推荐引用，暂不能进入正式论文实验。
 
 最后更新：2026-07-17。
