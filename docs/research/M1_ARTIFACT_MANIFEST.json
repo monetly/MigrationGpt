@@ -1,0 +1,40 @@
+{
+  "milestone": "M1",
+  "status": "DONE_INFRASTRUCTURE_WITH_PENDING_CITATIONS",
+  "created_at": "2026-07-16T16:42:29.073820+00:00",
+  "source_commit": "3cd67a87baa4b83139f887f440dec13ccf36fc43",
+  "git_dirty_at_generation": false,
+  "scope_note": "M1 freezes the research-record infrastructure. Dataset rows still marked pending citation or license remain ineligible for paper experiments.",
+  "files": [
+    {
+      "path": "docs/research/PAPER_PLAN.md",
+      "bytes": 15284,
+      "sha256": "a3b88530dab3a4b498cc0d00d70135b11678611175a4ceeb61b9ee4ef3ff08ca"
+    },
+    {
+      "path": "docs/research/DATASET_REGISTRY.md",
+      "bytes": 16535,
+      "sha256": "0bd176e56477118fc71ac258d1e076bd73e8152277e652144d080fa84f0e8e17"
+    },
+    {
+      "path": "docs/research/PAPER_REGISTRY.md",
+      "bytes": 3039,
+      "sha256": "81d99ab8b529ab6cc28192560d3cc64c83ce16abe820a6d702983f7d0455d391"
+    },
+    {
+      "path": "docs/research/REFERENCES.bib",
+      "bytes": 4018,
+      "sha256": "1bcaae5075967d6c68ec65f39b1876aa4908730fe20a9ba06cd62c37bc35e793"
+    },
+    {
+      "path": "docs/research/CONSTRUCTION_STATUS.md",
+      "bytes": 17814,
+      "sha256": "4fa047bf8290e645171a5251cf8f2da9ac862f84d36ad087f42b9fc772519e7c"
+    },
+    {
+      "path": "docs/research/MILESTONE_PROVENANCE_POLICY.md",
+      "bytes": 2165,
+      "sha256": "5a39a02d7a888e9a24f8a75d36bf8709e27758b97276632491b5c6424d25af24"
+    }
+  ]
+}
