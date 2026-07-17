@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-17T17:19:25.308691+00:00",
+  "status": "PASS_TRACKING_FREE_LOO_MODEL_REBUILT",
+  "config": {
+    "path": "/home/liuxh/opensource/MigrationGpt/configs/m7_birdflow_loo_rebuild.json",
+    "bytes": 4431,
+    "sha256": "71d0c9883273264d4e05ce7cfefbb1b1c31b7b452f5883dd73f58053dd6fbc8e"
+  },
+  "artifact": {
+    "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_loo_2023_150km/amewoo_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "bytes": 4997781,
+    "sha256": "78034627419e64782690454e380728289865dfebf61fb2b4e9537a3072530e94"
+  },
+  "qa": {
+    "active_cells": 285,
+    "unique_weeks": 52,
+    "circular_distribution_columns": 53,
+    "marginal_count": 52,
+    "marginal_sum_range": [
+      0.9999999686627896,
+      1.000000207167953
+    ],
+    "marginal_minimum": 3.1708208975134156e-11,
+    "noncircular_flow_continuity_l1_max": 1.1360072312005531e-07,
+    "circular_endpoint_l1": 0.11705395137171808,
+    "observation_row_l1_range": [
+      0.038614040661218714,
+      0.1263386155304314
+    ],
+    "observation_column_l1_range": [
+      0.03861404047944659,
+      0.12633862108965876
+    ],
+    "hyperparameters": {
+      "dist_pow": 0.2,
+      "dist_weight": 0.008658,
+      "ent_weight": 0.001443,
+      "learning_rate": 0.1,
+      "normalized": true,
+      "obs_weight": 1.0,
+      "rng_seed": 17,
+      "training_steps": 600
+    },
+    "loss_steps": 600,
+    "loss_initial": {
+      "dist": 80.59246063232422,
+      "ent": 227.09539794921875,
+      "obs": 0.6928926706314087,
+      "total": 1.0629634857177734
+    },
+    "loss_final": {
+      "dist": 11.19966983795166,
+      "ent": 39.81818389892578,
+      "obs": 0.004008449614048004,
+      "total": 0.04351755231618881
+    },
+    "loss_total_decreased": true
+  },
+  "official_100km_calibration": {
+    "official_model_sha256": "d6724eb98c6b89850a612cf69157bbf11590fa450e35394378895191b958892b",
+    "preprocessed_distribution_correlation": 0.9999998740745426,
+    "preprocessed_distribution_rmse": 1.8833698247799639e-06,
+    "dynamic_mask_differences": 3,
+    "loss_curve_correlation_min": 0.9999964372577105,
+    "final_total_loss_official": 0.22213336825370789,
+    "final_total_loss_rebuilt": 0.22213244438171387,
+    "weekly_density_correlation_mean": 0.9995742102351203,
+    "weekly_joint_correlation_mean": 0.9988809764763118
+  }
+}

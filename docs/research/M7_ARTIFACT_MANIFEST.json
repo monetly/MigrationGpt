@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "milestone": "M7",
+  "status": "READY_FOR_PREREGISTERED_M7_EXPERIMENTS",
+  "created_at": "2026-07-17T17:19:25.371379+00:00",
+  "gates": {
+    "tracking_free_prior": "PASS_TRACKING_FREE_LOO_MODEL_REBUILT",
+    "independent_tracking": "ELIGIBLE_POST_RELEASE_CANDIDATE",
+    "performance_result_available": false
+  },
+  "tracked_inputs_and_reports": [
+    {
+      "path": "configs/m7_birdflow_loo_rebuild.json",
+      "bytes": 4431,
+      "sha256": "71d0c9883273264d4e05ce7cfefbb1b1c31b7b452f5883dd73f58053dd6fbc8e"
+    },
+    {
+      "path": "docs/research/M7_BIRDFLOW_LOO_PARAMETER_AUDIT.json",
+      "bytes": 3050,
+      "sha256": "941d0dc9d0474b7c4349b9f45566de8f09fa3a39a342ffeb83eff79f730ebf83"
+    },
+    {
+      "path": "docs/research/M7_BIRDFLOW_LOO_REBUILD.json",
+      "bytes": 2389,
+      "sha256": "bb0461798d74b1ed8e00cd32aaf30376c66c7ef59d611ef1296b3b6640b6b173"
+    },
+    {
+      "path": "docs/research/M7_DRYAD_TRACKING_AUDIT.json",
+      "bytes": 14337,
+      "sha256": "d4f538f2de4ee9137ff97929d03c8fed42d24225414a9392b9bcb315c5acf702"
+    },
+    {
+      "path": "docs/research/M7_INDEPENDENT_TRACKING_PROTOCOL.md",
+      "bytes": 10879,
+      "sha256": "c913a37bc386c6c1bc7687bbe98256b0ee2baa2c4e1b6b3ebe46611fa69f3beb"
+    },
+    {
+      "path": "scripts/build_m7_artifact_manifest.py",
+      "bytes": 4210,
+      "sha256": "e80f5910d14ee9ec2a01abaef8d4389f77f429766300c1839e6bc4e40197c844"
+    },
+    {
+      "path": "scripts/export_birdflow_rds.py",
+      "bytes": 11825,
+      "sha256": "a94b8b4ffd2c7a3da62cd869dac3115f5de12ec643bf8dcf7e49c805a4de2393"
+    },
+    {
+      "path": "scripts/prepare_birdflow_prior.py",
+      "bytes": 6569,
+      "sha256": "6943bb6443977dd7185866d0d862ab5c9f2672ea80bb24fbd47151a5efcf3241"
+    },
+    {
+      "path": "scripts/preprocess_m7_birdflow_loo.R",
+      "bytes": 1749,
+      "sha256": "a98f4985026f1489f0b8ab94f22ca718238ce540ca1a8271442aadeb5c0228bb"
+    },
+    {
+      "path": "scripts/project_birdflow_to_s1.py",
+      "bytes": 38243,
+      "sha256": "f9bb90579475004ef402b760a840a4e083496ccce074e2ff1b99957c8c7feaeb"
+    },
+    {
+      "path": "scripts/validate_birdflow_hdf.py",
+      "bytes": 9525,
+      "sha256": "793838190b6f73058325af579155e6a2d40e0d63e87e14a9b1e006558a21a845"
+    }
+  ],
+  "frozen_workspace_artifacts": [
+    {
+      "path": "data/external/birdflow/pipeline_assets/americas_clip.rda",
+      "bytes": 78550,
+      "sha256": "1869a47846dd77bdc06fe0ffc1cd8917e2de4f63db94b151a7f4cf77da20e038"
+    },
+    {
+      "path": "data/external/birdflow/pipeline_assets/americas_crs.rda",
+      "bytes": 594,
+      "sha256": "d182dbfc82ab724eb901d7c953e7e5b30d36ec808d8d45950b7809b74f838e99"
+    },
+    {
+      "path": "data/external/ebirdst/2023/amewoo/config.json",
+      "bytes": 17493,
+      "sha256": "ebdbec484b17a6d8e69e1bbf98f249f956d4cb32422d0b6cbb02d1664308f091"
+    },
+    {
+      "path": "data/external/ebirdst/2023/amewoo/weekly/amewoo_abundance_lower_27km_2023.tif",
+      "bytes": 771305,
+      "sha256": "c21ef415d049dfee5a19bf6772dcc370130e586241629653a2df0bf8afafa7ee"
+    },
+    {
+      "path": "data/external/ebirdst/2023/amewoo/weekly/amewoo_abundance_median_27km_2023.tif",
+      "bytes": 880594,
+      "sha256": "fab01baf6aab12f24b269e182fcace9cde74d6d5f0aac4ad12ae9f9883ae2a41"
+    },
+    {
+      "path": "data/external/ebirdst/2023/amewoo/weekly/amewoo_abundance_upper_27km_2023.tif",
+      "bytes": 878737,
+      "sha256": "109e7772be45107fcf72cab111c379fd6ba33417c853b97b61ea6913f82ebf47"
+    },
+    {
+      "path": "data/external/birdflow/rebuild_loo_2023_150km/amewoo_2023_150km.hdf5",
+      "bytes": 553625,
+      "sha256": "b07ce0578b57aadeaf3eaae0b7d939a39fa2c8ba633073fb226850ee02e336b1"
+    },
+    {
+      "path": "data/external/birdflow/rebuild_loo_2023_150km/amewoo_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+      "bytes": 4997781,
+      "sha256": "78034627419e64782690454e380728289865dfebf61fb2b4e9537a3072530e94"
+    },
+    {
+      "path": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll.Rds",
+      "bytes": 4963199,
+      "sha256": "b239e8a0b5a079a2cfd709820809c534163fde4221ee48419839f0c18d9317b1"
+    },
+    {
+      "path": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll_portable.npz",
+      "bytes": 4920623,
+      "sha256": "bf598b435ef37d0e53b09f35f86b3f8a2b08eacaf4039e43c490f7902ba44dea"
+    },
+    {
+      "path": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll_portable.provenance.json",
+      "bytes": 2657,
+      "sha256": "44a630d0b06815ad06d8dcd4a51693ef751cf91e8ec39702b9d5000e9b1eae4c"
+    },
+    {
+      "path": "data/derived/birdflow_loo_s1_abundance.parquet",
+      "bytes": 3943,
+      "sha256": "056eb80a41b07d4daa27e2faa4d59fb7c8694d425260139ae37e7728a8ea436d"
+    },
+    {
+      "path": "data/derived/birdflow_loo_s1_transitions.parquet",
+      "bytes": 13222,
+      "sha256": "4a9422f83ef8b1f1db873a46e2fdf008b3e952fe9bfd73d1caa89892fd26f208"
+    },
+    {
+      "path": "data/derived/birdflow_loo_s1_projection.provenance.json",
+      "bytes": 3784,
+      "sha256": "abded2f5ef0447e3465f9ed320dd4ef2483efd5356f68639fc201301a5050165"
+    },
+    {
+      "path": "data/derived/birdflow_loo_s1_prior.npz",
+      "bytes": 90860,
+      "sha256": "408de7da5299a78b618fde5eef7acb98a1480a322272d75c0c4614e0954c6a27"
+    },
+    {
+      "path": "data/derived/m7_independent_amewoo_weekly.parquet",
+      "bytes": 25902,
+      "sha256": "ea142d08c30d82978b9a9e2926eb4751d985a71203d2e113b2dde94b1a6a63d3"
+    },
+    {
+      "path": "results/paper/m2/amewoo_kronos_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 284,
+      "sha256": "660c70af73c3f762350b755e1c200df6294ac795eaf50b66176ef4427082ac46"
+    },
+    {
+      "path": "results/paper/m2/amewoo_kronos_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 644528,
+      "sha256": "b9ecd18bb30876fed09d2f54aa5aafaa83aaae3f8b41533facc844308884eeba"
+    }
+  ],
+  "next_step": "Freeze bird-level train/calibration/test assignments, gaps, and seeds before running the paired M7 token-prediction experiment."
+}

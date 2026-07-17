@@ -47,6 +47,18 @@ def _require_keys(value: dict[str, Any], keys: set[str], *, name: str) -> None:
         raise ValueError(f"{name} is missing fields: {sorted(missing)}")
 
 
+def _require_alias(
+    value: dict[str, Any],
+    aliases: tuple[str, ...],
+    *,
+    name: str,
+) -> Any:
+    for alias in aliases:
+        if alias in value:
+            return value[alias]
+    raise ValueError(f"{name} is missing aliases: {list(aliases)}")
+
+
 def _validate_probability_array(
     value: Any,
     *,
@@ -223,7 +235,14 @@ def export_birdflow_rds(
             metadata["birdflow_version"], name="metadata$birdflow_version"
         ),
         "birdflowr_version": str(
-            _scalar(metadata["birdFlowr_version"], name="metadata$birdFlowr_version")
+            _scalar(
+                _require_alias(
+                    metadata,
+                    ("birdflowr_version", "birdFlowr_version"),
+                    name="BirdFlow metadata",
+                ),
+                name="metadata$birdflowr_version",
+            )
         ),
         "abundance_semantics": "normalized eBird-derived stored distribution",
         "transition_semantics": "BirdFlow forward joint marginal",

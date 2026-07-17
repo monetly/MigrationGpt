@@ -37,18 +37,56 @@ M6 使用的 `amewoo_prebreeding.Rds` 是物种特异调参模型。其报告明
 | `dist_weight` | 0.008658 |
 | `dist_pow` | 0.2 |
 
-这些**参数**通过了目标物种 tracking-free 证据门槛，但当前仓库尚无用该组合训练的
-American Woodcock HDF5/RDS 模型。Zenodo 的 `models.tar.gz` 说明为论文方法选择的
-物种特异 tuned models；不能把其中 tuned 模型改名为 LOO 模型。Gate A 的当前状态是：
+这些**参数**通过了目标物种 tracking-free 证据门槛。Zenodo 的 `models.tar.gz` 说明为
+论文方法选择的物种特异 tuned models；本项目没有把其中 tuned 模型改名为 LOO 模型，
+而是从固定的 2023 eBird Status & Trends 输入重新训练目标组合。Gate A 的当前状态是：
 
 ```text
 LOO_PARAMETER_PROVENANCE = VERIFIED
-LOO_MODEL_ARTIFACT = BLOCKED_REBUILD_OR_AUTHOR_RELEASE
+LOO_MODEL_ARTIFACT = PASS_REBUILT_AND_VALIDATED
 ```
 
-下一步必须用官方 BirdFlowPipeline 和固定的 2023 eBird S&T 输入，以以上参数重建模型，
-或取得作者发布且哈希可核验的对应 LOO 模型。重建后先完成质量守恒、52 周完整性和
-S1 投影 QA，再冻结模型及所有父输入哈希。不得对 M7 测试数据比较多个 LOO 组合后择优。
+重建使用 BirdFlowR `0.1.0.9076`、eBird S&T `3.2023.0`、150 km、
+`trim_quantile=0.99` 和官方 Americas LAEA 裁剪/投影；BirdFlowPy 固定 seed 17、Adam
+学习率 0.1、600 步和归一化距离。模型 HDF5 SHA-256 为
+`78034627419e64782690454e380728289865dfebf61fb2b4e9537a3072530e94`。
+完整父输入、软件版本和 100 km 官方模型校准见
+`configs/m7_birdflow_loo_rebuild.json` 与 `M7_BIRDFLOW_LOO_REBUILD.json`。
+
+质量验收确认 285 个有效栅格、52 个唯一周、52 个联合边际；各周联合质量位于
+`[0.9999999687, 1.0000002072]`，非闭环相邻流最大 L1 误差为 `1.14e-7`，BirdFlowR
+导入验证为 0 个问题。首周复制为第 53 周的官方训练方式仅以观测损失近似闭环，因此
+`M_52-01` 到 `M_01-02` 的端点 L1 为 `0.1171`；相同检查在官方 2026 100 km 模型中为
+`0.5531`，不把它误报为精确周期约束。
+
+冻结 M2 tokenizer 后，S1 投影保留全部 52 周和每周质量，最终先验为
+`data/derived/birdflow_loo_s1_prior.npz`，SHA-256
+`408de7da5299a78b618fde5eef7acb98a1480a322272d75c0c4614e0954c6a27`。不得对 M7
+测试数据比较多个 LOO 组合后择优。
+
+预处理的仓库内复现入口为：
+
+```bash
+export EBIRDST_DATA_DIR="$PWD/data/external/ebirdst"
+Rscript scripts/preprocess_m7_birdflow_loo.R \
+  data/external/birdflow/rebuild_loo_2023_150km \
+  data/external/birdflow/pipeline_assets/americas_clip.rda \
+  data/external/birdflow/pipeline_assets/americas_crs.rda
+python "$BIRDFLOWPY_DIR/update_hdf.py" \
+  data/external/birdflow/rebuild_loo_2023_150km amewoo 150 \
+  --ebirdst_year 2023 --obs_weight 1.0 \
+  --ent_weight 0.001443 --dist_weight 0.008658 --dist_pow 0.2 \
+  --learning_rate 0.1 --training_steps 600 --rng_seed 17
+python scripts/validate_birdflow_hdf.py \
+  --input-path data/external/birdflow/rebuild_loo_2023_150km/\
+amewoo_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5 \
+  --config-path configs/m7_birdflow_loo_rebuild.json \
+  --output-path docs/research/M7_BIRDFLOW_LOO_REBUILD.json
+```
+
+`EBIRDST_KEY` 只从环境读取，不写入配置或 provenance。复现检查逐项比较 46 个 HDF5
+dataset 和 50 个对象的全部属性，差异均为 0；HDF5 容器的物理字节布局不保证确定性，
+因此冻结原始工件 SHA-256，同时以逐 dataset/attribute 比较判断语义重现。
 
 ## Gate B：独立跟踪队列
 
@@ -155,6 +193,10 @@ PRE_RELEASE_NOT_PROVEN_INDEPENDENT
   鸟子集、相同缺口、相同初始化规则和逐鸟配对 bootstrap；
 - 只有主要 NLL 改善且校准/准确率护栏无实质恶化时，才支持强结论。
 
+Gate A 与 Gate B 现在都已通过数据与工件检查。下一阶段仍需先冻结 56 只候选鸟中的
+train/calibration/test ID、缺口与随机种子，再运行 Observation-only 对
+Observation + tracking-free BirdFlow 的 M7 配对实验；当前状态不等于已经得到性能结论。
+
 ## 可核验来源
 
 - BirdFlow 2023 方法与原始 LOO 定义：`10.1111/2041-210X.14052`；
@@ -169,4 +211,4 @@ PRE_RELEASE_NOT_PROVEN_INDEPENDENT
 - Clements et al. (2024)：`10.1093/ornithology/ukae008`；
 - Clements Dryad 数据：`10.5061/dryad.2bvq83bxq`。
 
-最后更新：2026-07-17。
+最后更新：2026-07-18。

@@ -1,6 +1,7 @@
 {
   "schema_version": 1,
   "created_at": "2026-07-17T02:13:55+08:00",
+  "rebuilt_at": "2026-07-18T01:04:21+08:00",
   "purpose": "Verify a focal-species tracking-free BirdFlow parameter combination for American Woodcock",
   "focal_species": {
     "ebird_code": "amewoo",
@@ -45,9 +46,17 @@
     "loo_parameter_provenance": "VERIFIED",
     "american_woodcock_tracking_used_to_select_parameters": false,
     "american_woodcock_tracking_used_to_evaluate_reported_row": true,
-    "ready_loo_model_artifact_in_repository": false,
-    "status": "BLOCKED_REBUILD_OR_AUTHOR_RELEASE",
-    "paper_use": false,
-    "reason": "The parameter tuple is tracking-free for the focal species, but the corresponding trained American Woodcock model artifact has not yet been acquired or rebuilt and frozen."
+    "ready_loo_model_artifact_in_repository": true,
+    "status": "PASS_REBUILT_AND_VALIDATED",
+    "paper_use": true,
+    "reason": "The focal-species tracking-free LOO tuple was rebuilt from fixed 2023 eBird Status & Trends inputs, validated as a 52-week circular BirdFlow model, and projected to the frozen M2 S1 vocabulary without using the independent M7 tracking cohort."
+  },
+  "rebuilt_artifact": {
+    "path": "data/external/birdflow/rebuild_loo_2023_150km/amewoo_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "bytes": 4997781,
+    "sha256": "78034627419e64782690454e380728289865dfebf61fb2b4e9537a3072530e94",
+    "qa_report": "docs/research/M7_BIRDFLOW_LOO_REBUILD.json",
+    "s1_prior_path": "data/derived/birdflow_loo_s1_prior.npz",
+    "s1_prior_sha256": "408de7da5299a78b618fde5eef7acb98a1480a322272d75c0c4614e0954c6a27"
   }
 }

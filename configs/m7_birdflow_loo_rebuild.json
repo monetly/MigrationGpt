@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "species": {
+    "ebird_code": "amewoo",
+    "scientific_name": "Scolopax minor",
+    "common_name": "American Woodcock"
+  },
+  "model": {
+    "filename": "amewoo_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "ebirdst_year": 2023,
+    "resolution_km": 150,
+    "week_count": 52,
+    "active_cells": 285,
+    "circular": true
+  },
+  "preprocessing": {
+    "trim_quantile": 0.99,
+    "credential_environment_variable": "EBIRDST_KEY",
+    "birdflowr": {
+      "repository": "https://github.com/birdflow-science/BirdFlowR",
+      "commit": "43145b321a3511f2b7d6984e83ae801380e7736f",
+      "version": "0.1.0.9076",
+      "preprocess_species_sha256": "e98a481cf28ebb9b3ca734a9cfe8e61788dcf35163e4dcfa5a3fe9e4a2e6fce5"
+    },
+    "pipeline_assets": {
+      "repository": "https://github.com/birdflow-science/BirdFlowPipeline",
+      "commit": "99873c79b039a11299bf9c63d049e82ecada833f",
+      "declared_training_commit_unavailable": "ba63b3ffc8f3fa0e5757a36219d7a20ab8908ad86",
+      "americas_clip": {
+        "path": "data/external/birdflow/pipeline_assets/americas_clip.rda",
+        "bytes": 78550,
+        "sha256": "1869a47846dd77bdc06fe0ffc1cd8917e2de4f63db94b151a7f4cf77da20e038"
+      },
+      "americas_crs": {
+        "path": "data/external/birdflow/pipeline_assets/americas_crs.rda",
+        "bytes": 594,
+        "sha256": "d182dbfc82ab724eb901d7c953e7e5b30d36ec808d8d45950b7809b74f838e99"
+      }
+    },
+    "projection": {
+      "method": "Lambert Azimuthal Equal Area",
+      "latitude_of_origin": 30.0,
+      "longitude_of_origin": -95.0,
+      "false_easting_m": 5500000.0,
+      "false_northing_m": 9500000.0
+    }
+  },
+  "source_inputs": [
+    {
+      "path": "data/external/ebirdst/2023/amewoo/config.json",
+      "bytes": 17493,
+      "sha256": "ebdbec484b17a6d8e69e1bbf98f249f956d4cb32422d0b6cbb02d1664308f091"
+    },
+    {
+      "path": "data/external/ebirdst/2023/amewoo/weekly/amewoo_abundance_lower_27km_2023.tif",
+      "bytes": 771305,
+      "sha256": "c21ef415d049dfee5a19bf6772dcc370130e586241629653a2df0bf8afafa7ee"
+    },
+    {
+      "path": "data/external/ebirdst/2023/amewoo/weekly/amewoo_abundance_median_27km_2023.tif",
+      "bytes": 880594,
+      "sha256": "fab01baf6aab12f24b269e182fcace9cde74d6d5f0aac4ad12ae9f9883ae2a41"
+    },
+    {
+      "path": "data/external/ebirdst/2023/amewoo/weekly/amewoo_abundance_upper_27km_2023.tif",
+      "bytes": 878737,
+      "sha256": "109e7772be45107fcf72cab111c379fd6ba33417c853b97b61ea6913f82ebf47"
+    }
+  ],
+  "preprocessed_artifact": {
+    "path": "data/external/birdflow/rebuild_loo_2023_150km/amewoo_2023_150km.hdf5",
+    "bytes": 553625,
+    "sha256": "b07ce0578b57aadeaf3eaae0b7d939a39fa2c8ba633073fb226850ee02e336b1",
+    "semantic_rerun_check": {
+      "datasets_compared": 46,
+      "object_attributes_compared": 50,
+      "dataset_differences": 0,
+      "attribute_differences": 0,
+      "note": "HDF5 container bytes are not deterministic, so validation compares every dataset and object attribute."
+    }
+  },
+  "training": {
+    "birdflowpy": {
+      "repository": "https://github.com/birdflow-science/BirdFlowPy",
+      "commit": "973a2cb082f411bb7d0d03fba1571b0438eb1cf6"
+    },
+    "hyperparameters": {
+      "obs_weight": 1.0,
+      "ent_weight": 0.001443,
+      "dist_weight": 0.008658,
+      "dist_pow": 0.2,
+      "learning_rate": 0.1,
+      "training_steps": 600,
+      "rng_seed": 17,
+      "normalized": true
+    }
+  },
+  "environment": {
+    "r": "4.4.3",
+    "birdflowr": "0.1.0.9076",
+    "ebirdst": "3.2023.0",
+    "terra": "1.8.70",
+    "sf": "1.0.21",
+    "rhdf5": "2.50.0",
+    "arrow": "25.0.0",
+    "python": "3.11.15",
+    "jax": "0.10.2",
+    "dm_haiku": "0.0.16",
+    "optax": "0.2.8",
+    "h5py": "3.16.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "accelerator": "NVIDIA RTX 4070 Ti SUPER"
+  },
+  "official_100km_calibration": {
+    "official_model_sha256": "d6724eb98c6b89850a612cf69157bbf11590fa450e35394378895191b958892b",
+    "preprocessed_distribution_correlation": 0.9999998740745426,
+    "preprocessed_distribution_rmse": 0.0000018833698247799639,
+    "dynamic_mask_differences": 3,
+    "loss_curve_correlation_min": 0.9999964372577105,
+    "final_total_loss_official": 0.22213336825370789,
+    "final_total_loss_rebuilt": 0.22213244438171387,
+    "weekly_density_correlation_mean": 0.9995742102351203,
+    "weekly_joint_correlation_mean": 0.9988809764763118
+  }
+}
