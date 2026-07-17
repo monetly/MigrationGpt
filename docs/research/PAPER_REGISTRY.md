@@ -15,6 +15,8 @@ BibTeX 正文保存在 `REFERENCES.bib`。本表负责记录论文是否实际�
 | `moore2019woodcocksurvey` | Assessment of the American woodcock singing-ground survey zone timing and coverage | `10.24926/AWS.0124` | 未下载 PDF；数据包 README 提供正式引用 | `VERIFIED` |
 | `clements2024woodcockstrategies` | Satellite tracking of American Woodcock reveals a gradient of migration strategies | `10.1093/ornithology/ukae008` | PDF 已临时核验；鸟捕获年份为 2017–2022 | `VERIFIED` |
 | `clements2024woodcockdataset` | Clements American Woodcock seasonal migration data | `10.5061/dryad.2bvq83bxq` | 元数据与文件清单已核验；文件下载需 token | `VERIFIED_METADATA` |
+| `berigan2025woodcockflightaltitudes` | Low migratory flight altitudes may explain increased collision risk for American Woodcock | `10.1093/ornithapp/duaf017` | 尚未保存 PDF；Dryad 关联作品与 DOI 已核验 | `VERIFIED` |
+| `berigan2025woodcockflightdataset` | American Woodcock GPS 与飞行高度分析数据 | `10.5061/dryad.2fqz6130t` | CC0 CSV 与 README 已保存于 WSL 并冻结 SHA-256 | `VERIFIED` |
 | `fuentes2022birdflowcode` | BirdFlow source code archive | `10.5281/zenodo.7324572` | 未下载归档；Wiley 数据可用性声明核验 | `VERIFIED` |
 | `nasapower2026daily` | NASA POWER Source Native Resolution Daily Data API | `https://power.larc.nasa.gov/docs/services/api/temporal/daily/` | 数据服务，无 PDF；API 文档、版本和访问日期已登记 | `VERIFIED` |
 

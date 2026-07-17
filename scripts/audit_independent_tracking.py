@@ -27,6 +27,14 @@ from src.evaluation.tracking_data_quality import (
     read_tracking_table,
 )
 
+DEFAULT_DRYAD_EVENTS = (
+    "data/external/dryad/amwo_flight_altitudes/amwo_flight_altitudes.csv"
+)
+DEFAULT_DRYAD_README = (
+    "data/external/dryad/amwo_flight_altitudes/README_source.md"
+)
+DEFAULT_DRYAD_DOI = "10.5061/dryad.2fqz6130t"
+
 
 def _sha256(path: Path) -> str:
     digest = hashlib.sha256()
@@ -57,9 +65,19 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--events-path",
-        default=(
-            "data/external/movebank/ewmrc_american_woodcock/events.csv"
-        ),
+        default=DEFAULT_DRYAD_EVENTS,
+    )
+    parser.add_argument(
+        "--source-readme-path",
+        default=DEFAULT_DRYAD_README,
+    )
+    parser.add_argument(
+        "--source-doi",
+        default=DEFAULT_DRYAD_DOI,
+    )
+    parser.add_argument(
+        "--source-license",
+        default="CC0-1.0",
     )
     parser.add_argument(
         "--reference-path",
@@ -90,11 +108,17 @@ def main() -> None:
     args = parser.parse_args()
 
     events_path = Path(args.events_path)
+    source_readme_path = Path(args.source_readme_path)
     reference_path = Path(args.reference_path)
     if not events_path.exists():
         raise FileNotFoundError(
-            f"Candidate events are missing: {events_path}. Run "
-            "scripts/download_movebank_study.py first."
+            f"Candidate events are missing: {events_path}. Download the CSV "
+            f"and README from https://doi.org/{args.source_doi} first."
+        )
+    if not source_readme_path.exists():
+        raise FileNotFoundError(
+            f"Source README is missing: {source_readme_path}. Preserve it "
+            "beside the candidate CSV before auditing."
         )
     if not reference_path.exists():
         raise FileNotFoundError(f"Reference events are missing: {reference_path}")
@@ -109,9 +133,31 @@ def main() -> None:
         minimum_weeks_per_bird=args.minimum_weeks_per_bird,
     )
     report = audit.report
+    report["source"] = {
+        "dataset_id": "DRYAD-AMEWOO-FLIGHT-2025",
+        "doi": args.source_doi,
+        "license": args.source_license,
+        "timestamp_timezone": "UTC",
+        "coordinate_fields_used": ["ID", "time", "lon", "lat"],
+        "selection_scope": (
+            "GPS locations published for a flight-altitude analysis; this is "
+            "not asserted to be a complete, unbiased telemetry event stream"
+        ),
+        "derived_state_fields_used_as_prediction_labels": False,
+    }
     report["inputs"] = {
         "candidate_events": _path_record(events_path),
+        "source_readme": _path_record(source_readme_path),
         "birdflow_tuning_reference": _path_record(reference_path),
+    }
+    report["implementation"] = {
+        "audit_script": _path_record(Path(__file__)),
+        "tracking_quality_module": _path_record(
+            PROJECT_ROOT / "src/evaluation/tracking_data_quality.py"
+        ),
+        "weekly_selection_script": _path_record(
+            PROJECT_ROOT / "scripts/prepare_weekly_tracking.py"
+        ),
     }
 
     candidate_path = Path(args.candidate_weekly_path)

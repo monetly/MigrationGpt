@@ -32,9 +32,13 @@ REQUIRED_OBSERVATION_COLUMNS = (
 )
 
 _COLUMN_ALIASES = {
+    "ID": "individual-local-identifier",
     "event_id": "event-id",
     "individual_local_identifier": "individual-local-identifier",
     "tag_local_identifier": "tag-local-identifier",
+    "time": "timestamp",
+    "lon": "location-long",
+    "lat": "location-lat",
     "location_long": "location-long",
     "location_lat": "location-lat",
     "individual_taxon_canonical_name": "individual-taxon-canonical-name",
@@ -66,7 +70,7 @@ def _empty_string_to_null(column: str) -> pl.Expr:
 
 
 def normalize_tracking_events(frame: pl.DataFrame) -> tuple[pl.DataFrame, list[str]]:
-    """Normalize Movebank underscore columns to the project's hyphenated schema."""
+    """Normalize Movebank and Dryad columns to the project tracking schema."""
     rename: dict[str, str] = {}
     for source, target in _COLUMN_ALIASES.items():
         if source in frame.columns and target not in frame.columns:
@@ -145,6 +149,17 @@ def _identifier_set(frame: pl.DataFrame, column: str) -> set[str]:
     return {
         str(value)
         for value in frame.get_column(column).drop_nulls().unique().to_list()
+    }
+
+
+def _identifier_availability(frame: pl.DataFrame) -> dict[str, int]:
+    return {
+        column: frame.get_column(column).drop_nulls().n_unique()
+        for column in (
+            "individual-local-identifier",
+            "tag-local-identifier",
+            "event-id",
+        )
     }
 
 
@@ -370,6 +385,10 @@ def audit_tracking_events(
             "candidate_rows": candidate.height,
         },
         "reference_overlap": overlaps,
+        "overlap_identifier_availability": {
+            "candidate_unique_non_null": _identifier_availability(normalized),
+            "reference_unique_non_null": _identifier_availability(reference),
+        },
         "weekly_coverage": weekly_coverage.to_dicts(),
     }
     return TrackingAuditResult(

@@ -18,6 +18,8 @@
   prior 的双门槛、停止规则和授权流程。
 - `M7_BIRDFLOW_LOO_PARAMETER_AUDIT.json`：官方跨物种 LOO 选择实现、归档哈希和
   American Woodcock 参数证据。
+- `M7_DRYAD_TRACKING_AUDIT.json`：公开 Dryad 候选的源文件哈希、字段可用性、质量、
+  发布后覆盖和历史参考重叠证据。
 
 ## 强制规则
 

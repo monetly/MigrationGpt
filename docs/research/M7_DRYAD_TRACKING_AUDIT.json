@@ -1,0 +1,623 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-17T17:22:38.198080+08:00",
+  "eligibility": "ELIGIBLE_POST_RELEASE_CANDIDATE",
+  "independent_test_gate_passed": true,
+  "paper_eligible": false,
+  "paper_eligibility_note": "Passing this audit establishes only the independent-test gate; the predictor must also use a BirdFlow prior selected without American Woodcock tracking data.",
+  "release_cutoff": "2023-07-20",
+  "thresholds": {
+    "minimum_post_release_birds": 6,
+    "minimum_unique_iso_weeks_per_bird": 10
+  },
+  "missing_required_columns": [],
+  "reference_missing_required_columns": [],
+  "quality": {
+    "input_rows": 16020,
+    "valid_rows_before_deduplication": 16020,
+    "valid_unique_rows": 16020,
+    "missing_bird_identifier_rows": 0,
+    "invalid_timestamp_rows": 0,
+    "invalid_longitude_rows": 0,
+    "invalid_latitude_rows": 0,
+    "not_visible_rows": 0,
+    "duplicate_event_id_extra_rows": 0,
+    "duplicate_bird_timestamp_coordinate_extra_rows": 0
+  },
+  "time": {
+    "minimum": "2020-02-04T14:00:32",
+    "maximum": "2024-07-29T16:02:08",
+    "rows_by_year": {
+      "2020": 2221,
+      "2021": 4900,
+      "2022": 4184,
+      "2023": 1306,
+      "2024": 3409
+    }
+  },
+  "birds": {
+    "valid_unique": 339,
+    "post_release_unique": 106,
+    "meeting_week_threshold": 56,
+    "eligible_identifiers": [
+      "LA-2024-34",
+      "LA-2024-35",
+      "LA-2024-37",
+      "LA-2024-38",
+      "LA-2024-39",
+      "LA-2024-43",
+      "LA-2024-44",
+      "LA-2024-45",
+      "LA-2024-46",
+      "LA-2024-47",
+      "LA-2024-49",
+      "LA-2024-50",
+      "LA-2024-51",
+      "LA-2024-52",
+      "LA-2024-53",
+      "LA-2024-54",
+      "LA-2024-55",
+      "LA-2024-56",
+      "LA-2024-58",
+      "LA-2024-59",
+      "LA-2024-60",
+      "LA-2024-61",
+      "LA-2024-62",
+      "LA-2024-64",
+      "LA-2024-65",
+      "LA-2024-66",
+      "WI-2023-01",
+      "WV-2023-11",
+      "WV-2024-27",
+      "WV-2024-28",
+      "WV-2024-29",
+      "WV-2024-30",
+      "WV-2024-31",
+      "WV-2024-32",
+      "WV-2024-33",
+      "WV-2024-34",
+      "WV-2024-35",
+      "WV-2024-36",
+      "WV-2024-37",
+      "WV-2024-38",
+      "WV-2024-39",
+      "WV-2024-40",
+      "WV-2024-41",
+      "WV-2024-42",
+      "WV-2024-44",
+      "WV-2024-46",
+      "WV-2024-47",
+      "WV-2024-48",
+      "WV-2024-49",
+      "WV-2024-50",
+      "WV-2024-51",
+      "WV-2024-52",
+      "WV-2024-53",
+      "WV-2024-54",
+      "WV-2024-55",
+      "WV-2024-58"
+    ]
+  },
+  "post_release": {
+    "valid_unique_rows": 3752,
+    "candidate_rows": 1894
+  },
+  "reference_overlap": {
+    "individual_identifiers": {
+      "count": 0,
+      "sample": []
+    },
+    "tag_identifiers": {
+      "count": 0,
+      "sample": []
+    },
+    "event_identifiers": {
+      "count": 0,
+      "sample": []
+    },
+    "exact_timestamp_coordinates": {
+      "count": 0,
+      "sample": []
+    }
+  },
+  "overlap_identifier_availability": {
+    "candidate_unique_non_null": {
+      "individual-local-identifier": 339,
+      "tag-local-identifier": 0,
+      "event-id": 0
+    },
+    "reference_unique_non_null": {
+      "individual-local-identifier": 71,
+      "tag-local-identifier": 71,
+      "event-id": 23799
+    }
+  },
+  "weekly_coverage": [
+    {
+      "individual-local-identifier": "LA-2024-46",
+      "weeks": 23
+    },
+    {
+      "individual-local-identifier": "LA-2024-34",
+      "weeks": 22
+    },
+    {
+      "individual-local-identifier": "LA-2024-61",
+      "weeks": 22
+    },
+    {
+      "individual-local-identifier": "LA-2024-39",
+      "weeks": 21
+    },
+    {
+      "individual-local-identifier": "LA-2024-54",
+      "weeks": 21
+    },
+    {
+      "individual-local-identifier": "LA-2024-44",
+      "weeks": 20
+    },
+    {
+      "individual-local-identifier": "LA-2024-45",
+      "weeks": 20
+    },
+    {
+      "individual-local-identifier": "LA-2024-49",
+      "weeks": 20
+    },
+    {
+      "individual-local-identifier": "LA-2024-53",
+      "weeks": 20
+    },
+    {
+      "individual-local-identifier": "LA-2024-55",
+      "weeks": 20
+    },
+    {
+      "individual-local-identifier": "LA-2024-56",
+      "weeks": 20
+    },
+    {
+      "individual-local-identifier": "LA-2024-35",
+      "weeks": 19
+    },
+    {
+      "individual-local-identifier": "LA-2024-37",
+      "weeks": 19
+    },
+    {
+      "individual-local-identifier": "LA-2024-43",
+      "weeks": 18
+    },
+    {
+      "individual-local-identifier": "LA-2024-51",
+      "weeks": 18
+    },
+    {
+      "individual-local-identifier": "LA-2024-62",
+      "weeks": 18
+    },
+    {
+      "individual-local-identifier": "LA-2024-66",
+      "weeks": 18
+    },
+    {
+      "individual-local-identifier": "WI-2023-01",
+      "weeks": 18
+    },
+    {
+      "individual-local-identifier": "LA-2024-38",
+      "weeks": 17
+    },
+    {
+      "individual-local-identifier": "LA-2024-64",
+      "weeks": 15
+    },
+    {
+      "individual-local-identifier": "LA-2024-65",
+      "weeks": 15
+    },
+    {
+      "individual-local-identifier": "LA-2024-59",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "LA-2024-60",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2023-11",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-27",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-28",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-29",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-30",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-31",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-33",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-34",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-35",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-36",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-38",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-42",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-44",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-46",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-48",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-50",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-51",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-54",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "WV-2024-55",
+      "weeks": 13
+    },
+    {
+      "individual-local-identifier": "LA-2024-47",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "LA-2024-50",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "LA-2024-58",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-32",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-39",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-40",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-41",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-47",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-49",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-53",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-58",
+      "weeks": 12
+    },
+    {
+      "individual-local-identifier": "WV-2024-52",
+      "weeks": 11
+    },
+    {
+      "individual-local-identifier": "LA-2024-52",
+      "weeks": 10
+    },
+    {
+      "individual-local-identifier": "WV-2024-37",
+      "weeks": 10
+    },
+    {
+      "individual-local-identifier": "LA-2024-63",
+      "weeks": 8
+    },
+    {
+      "individual-local-identifier": "NS-2023-16",
+      "weeks": 8
+    },
+    {
+      "individual-local-identifier": "NY-2023-57",
+      "weeks": 8
+    },
+    {
+      "individual-local-identifier": "WV-2023-23",
+      "weeks": 7
+    },
+    {
+      "individual-local-identifier": "WV-2024-26",
+      "weeks": 7
+    },
+    {
+      "individual-local-identifier": "WI-2024-03",
+      "weeks": 6
+    },
+    {
+      "individual-local-identifier": "LA-2024-67",
+      "weeks": 5
+    },
+    {
+      "individual-local-identifier": "LA-2024-68",
+      "weeks": 5
+    },
+    {
+      "individual-local-identifier": "LA-2024-69",
+      "weeks": 5
+    },
+    {
+      "individual-local-identifier": "LA-2024-75",
+      "weeks": 5
+    },
+    {
+      "individual-local-identifier": "LA-2024-88",
+      "weeks": 5
+    },
+    {
+      "individual-local-identifier": "LA-2024-93",
+      "weeks": 5
+    },
+    {
+      "individual-local-identifier": "WV-2023-20",
+      "weeks": 5
+    },
+    {
+      "individual-local-identifier": "LA-2024-36",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-42",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-70",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-76",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-77",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-78",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-80",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-81",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-83",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-84",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-87",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-89",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-90",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-91",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-92",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "NS-2023-13",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "NS-2023-14",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "NS-2023-15",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "NY-2023-52",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "SC-2023-26",
+      "weeks": 4
+    },
+    {
+      "individual-local-identifier": "LA-2024-40",
+      "weeks": 3
+    },
+    {
+      "individual-local-identifier": "LA-2024-41",
+      "weeks": 3
+    },
+    {
+      "individual-local-identifier": "LA-2024-74",
+      "weeks": 3
+    },
+    {
+      "individual-local-identifier": "NY-2023-51",
+      "weeks": 3
+    },
+    {
+      "individual-local-identifier": "NY-2023-53",
+      "weeks": 3
+    },
+    {
+      "individual-local-identifier": "LA-2024-79",
+      "weeks": 2
+    },
+    {
+      "individual-local-identifier": "LA-2024-86",
+      "weeks": 2
+    },
+    {
+      "individual-local-identifier": "NY-2023-50",
+      "weeks": 2
+    },
+    {
+      "individual-local-identifier": "NY-2023-56",
+      "weeks": 2
+    },
+    {
+      "individual-local-identifier": "WV-2024-56",
+      "weeks": 2
+    },
+    {
+      "individual-local-identifier": "LA-2023-33",
+      "weeks": 1
+    },
+    {
+      "individual-local-identifier": "LA-2024-72",
+      "weeks": 1
+    },
+    {
+      "individual-local-identifier": "LA-2024-85",
+      "weeks": 1
+    },
+    {
+      "individual-local-identifier": "NS-2023-12",
+      "weeks": 1
+    },
+    {
+      "individual-local-identifier": "WV-2023-06",
+      "weeks": 1
+    },
+    {
+      "individual-local-identifier": "WV-2024-43",
+      "weeks": 1
+    },
+    {
+      "individual-local-identifier": "WV-2024-57",
+      "weeks": 1
+    }
+  ],
+  "source": {
+    "dataset_id": "DRYAD-AMEWOO-FLIGHT-2025",
+    "doi": "10.5061/dryad.2fqz6130t",
+    "license": "CC0-1.0",
+    "timestamp_timezone": "UTC",
+    "coordinate_fields_used": [
+      "ID",
+      "time",
+      "lon",
+      "lat"
+    ],
+    "selection_scope": "GPS locations published for a flight-altitude analysis; this is not asserted to be a complete, unbiased telemetry event stream",
+    "derived_state_fields_used_as_prediction_labels": false
+  },
+  "inputs": {
+    "candidate_events": {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/dryad/amwo_flight_altitudes/amwo_flight_altitudes.csv",
+      "bytes": 2189041,
+      "sha256": "1751515c105b67c64aa1855e15f4e8928ed60aa6d64ecac85c09512c4ac58cb3"
+    },
+    "source_readme": {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/dryad/amwo_flight_altitudes/README_source.md",
+      "bytes": 3611,
+      "sha256": "6e8334512fa54eb2657976c03f2da4a2b81bfbe9e7f1d208a2299d8be8dbe9c6"
+    },
+    "birdflow_tuning_reference": {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/tracking/american_woodcock/USGS_Woodcock_Migration-argos.csv",
+      "bytes": 6124844,
+      "sha256": "1da9c9295a2cc4a1edbdcd70cbd134eef40029843a747725785844585ebab088"
+    }
+  },
+  "implementation": {
+    "audit_script": {
+      "path": "/home/liuxh/opensource/MigrationGpt/scripts/audit_independent_tracking.py",
+      "bytes": 6603,
+      "sha256": "714c7643dfa6caf1858a5048ef67d7319f53adc5a4b1c4c719044438582e3ae2"
+    },
+    "tracking_quality_module": {
+      "path": "/home/liuxh/opensource/MigrationGpt/src/evaluation/tracking_data_quality.py",
+      "bytes": 13863,
+      "sha256": "5f9b3db7d6565e9a2bf5614c5feb5b9f281e8c0fa20ddf573d0f4b52ed538422"
+    },
+    "weekly_selection_script": {
+      "path": "/home/liuxh/opensource/MigrationGpt/scripts/prepare_weekly_tracking.py",
+      "bytes": 5958,
+      "sha256": "7cc42a23eabe2c8afc0f16bdb1046973622573cee5070148d48d69c9f9a78602"
+    }
+  },
+  "candidate_weekly_artifact": {
+    "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m7_independent_amewoo_weekly.parquet",
+    "bytes": 25902,
+    "sha256": "ea142d08c30d82978b9a9e2926eb4751d985a71203d2e113b2dde94b1a6a63d3",
+    "rows": 840,
+    "birds": 56,
+    "weeks_per_bird": {
+      "minimum": 10,
+      "median": 13.0,
+      "maximum": 23
+    },
+    "method": "nearest real observation to Thursday 12:00 in each ISO week",
+    "interpolation": false
+  }
+}

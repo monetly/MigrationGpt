@@ -118,13 +118,15 @@ M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow
 
 | 状态 | 文件/门槛 | 完成内容 | 验证 |
 |---|---|---|---|
-| `DONE` | `src/evaluation/tracking_data_quality.py` | Movebank 字段标准化、有效性/重复/重叠、发布后覆盖与资格状态 | 合成审计通过；全项目 57/57 tests |
+| `DONE` | `src/evaluation/tracking_data_quality.py` | Movebank/Dryad 字段标准化、有效性/重复/重叠、字段可用性、发布后覆盖与资格状态 | Dryad 映射回归通过；全项目 58/58 tests |
 | `DONE` | `scripts/download_movebank_study.py` | token/basic auth、可恢复下载、reference tables、人工许可停点、study access 预检与无凭据 manifest | license、secret serialization、错误 ID 和 metadata-only access 回归测试 |
-| `DONE` | `scripts/audit_independent_tracking.py` | 调用统一审计；仅合格时生成真实周观测候选及输入/输出哈希 | 合成 8 鸟×12 周通过；发布前/重叠失败即停 |
-| `DONE` | `notebooks/m7_independent_tracking_quality.ipynb` | acquisition、参考队列 profile、审计结果与周覆盖的可复现伴随 notebook | 从头执行；候选 0 行并显式显示 `BLOCKED_STUDY_ACCESS`；参考表 23,799 行/71 鸟 |
+| `DONE` | `scripts/audit_independent_tracking.py` | 默认审计公开 Dryad 队列；仅合格时生成真实周观测候选并冻结源 README/输入/输出哈希 | 16,020 行全部有效；56 只鸟通过 10 周阈值；参考重叠为 0 |
+| `DONE` | `notebooks/m7_independent_tracking_quality.ipynb` | Dryad acquisition、候选/参考 profile、审计、字段可用性、周覆盖与冻结哈希复核 | 从头执行；显示 `ELIGIBLE_POST_RELEASE_CANDIDATE`，全部冻结哈希匹配 |
+| `DONE` | `docs/research/M7_DRYAD_TRACKING_AUDIT.json` | 冻结 Dryad CC0 来源、原始文件哈希、质量、发布日期切分、重叠和周候选 | 3,752 条发布后事件；56 只鸟、1,894 条合格事件；840 条真实周观测；Gate B 通过 |
 | `DONE` | `docs/research/M7_BIRDFLOW_LOO_PARAMETER_AUDIT.json` | 冻结官方 2026 all-species LOO 规则、源文件哈希与 American Woodcock 参数 | Zenodo `data.tar.gz` MD5 和结果行交叉核验 |
 | `DONE` | `docs/research/M7_INDEPENDENT_TRACKING_PROTOCOL.md` | 两个正交门槛、阈值、状态、许可和停止规则 | 代码/官方 API/论文与归档逐项对照 |
-| `BLOCKED` | Movebank study `351564596` | token 与正确 study ID 已核验；770 个体、44,442 个已部署位置的元数据可见，但候选事件为 0 行 | `i_can_see_data=false`、`i_have_download_access=false`；需研究数据管理者授予下载权限 |
+| `DONE` | Dryad `10.5061/dryad.2fqz6130t` Gate B | CC0 CSV/README 已冻结，发布后覆盖、质量与参考重叠审计通过 | `ELIGIBLE_POST_RELEASE_CANDIDATE`；源缺 event/tag ID 的证据限制已登记 |
+| `BLOCKED` | Movebank study `351564596`（可选扩展） | token 与正确 study ID 已核验；770 个体、44,442 个已部署位置的元数据可见，但候选事件为 0 行 | 无下载权限；不再阻塞当前 Dryad Gate B |
 | `BLOCKED` | American Woodcock LOO model artifact | LOO 参数已核验；对应 2023 eBird S&T 150 km 模型尚未取得/重建 | 取得后必须做 52 周、质量守恒和 S1 投影 QA |
 
 M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说明测试队列候选合格；
@@ -174,11 +176,11 @@ M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说�
   存在 checkpoint 选择偏差的历史诊断，不能作为论文主结果。
 - M5 第一遍校准、历史气候态和群体约束已完成。M6 的五种子完整矩阵及逐鸟配对推断
   已冻结；因目标物种 tracking 调参泄漏，只能作为诊断上界。
-- BirdFlow 数据独立性核验已完成且不通过：官方 legacy American Woodcock 模型用同一
+- BirdFlow 数据独立性核验已完成且 legacy prior 不通过：官方 American Woodcock 模型用
   `10.5441/001/1.8764q39q` tracking dataset 做物种特异超参数选择。2026 官方归档已将
-  all-species LOO 组合核验为 `obs1.0/ent0.001443/dist0.008658/pow0.2`；当前科学阻塞是
-  重建/取得该 LOO 模型，以及取得 Movebank `351564596` 的 study data download access 并
-  完成发布后队列审计。
+  all-species LOO 组合核验为 `obs1.0/ent0.001443/dist0.008658/pow0.2`。公开 Dryad 队列已
+  通过 Gate B；当前正式实验的唯一资格阻塞是重建/取得对应 LOO 模型并完成 52 周、质量
+  守恒和 S1 投影 QA。Movebank `351564596` 无权限只影响可选扩展。
 - 历史 `data/*.csv` 尚未补齐 DOI、许可和推荐引用，暂不能进入正式论文实验。
 
 最后更新：2026-07-17。

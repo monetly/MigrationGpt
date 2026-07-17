@@ -38,10 +38,12 @@ def build_notebook() -> nbf.NotebookNode:
             """
             ## Context & Methods
 
-            The candidate is checked against the exact tracking cohort used to tune
-            the historical American Woodcock BirdFlow model. We normalize Movebank
-            fields, reject invalid or invisible coordinates, expose duplicates, and
-            check bird, tag, event, and exact timestamp-coordinate overlap.
+            The candidate is the public CC0 Dryad flight-altitude cohort
+            (`10.5061/dryad.2fqz6130t`). It is checked against the exact tracking
+            cohort used to tune the historical American Woodcock BirdFlow model. We
+            normalize Dryad and Movebank fields, reject invalid or invisible
+            coordinates, expose duplicates, and check bird, tag, event, and exact
+            timestamp-coordinate overlap.
 
             **Key assumptions**
 
@@ -52,12 +54,16 @@ def build_notebook() -> nbf.NotebookNode:
               never interpolates a location.
             - Pre-release data are not called independent without explicit provenance
               showing that they were unavailable to BirdFlow tuning.
+            - The Dryad file is a published flight-altitude analysis subset, not a
+              complete unbiased telemetry stream. Only observed ID/time/coordinates
+              are used; derived movement-state fields are not prediction labels.
             """
         ),
         _code(
             """
             # ruff: noqa: E402 - support execution from the notebook directory.
 
+            import hashlib
             import json
             import sys
             from pathlib import Path
@@ -76,18 +82,17 @@ def build_notebook() -> nbf.NotebookNode:
             )
 
             RAW_EVENTS = PROJECT_ROOT / (
-                "data/external/movebank/ewmrc_american_woodcock/events.csv"
+                "data/external/dryad/amwo_flight_altitudes/"
+                "amwo_flight_altitudes.csv"
             )
-            DOWNLOAD_MANIFEST = RAW_EVENTS.parent / "download_manifest.json"
+            SOURCE_README = RAW_EVENTS.parent / "README_source.md"
+            SOURCE_DOI = "10.5061/dryad.2fqz6130t"
             REFERENCE_EVENTS = PROJECT_ROOT / (
                 "data/external/birdflow/tracking/american_woodcock/"
                 "USGS_Woodcock_Migration-argos.csv"
             )
-            DOWNLOAD_COMMAND = " ".join(
-                [
-                    "python scripts/download_movebank_study.py",
-                    "--study-id 351564596",
-                ]
+            FROZEN_AUDIT = PROJECT_ROOT / (
+                "docs/research/M7_DRYAD_TRACKING_AUDIT.json"
             )
             """
         ),
@@ -99,46 +104,50 @@ def build_notebook() -> nbf.NotebookNode:
                 if RAW_EVENTS.exists()
                 else 0
             )
-            manifest = (
-                json.loads(DOWNLOAD_MANIFEST.read_text(encoding="utf-8"))
-                if DOWNLOAD_MANIFEST.exists()
-                else {}
-            )
-            has_candidate_events = candidate_rows > 0
+            has_candidate_events = candidate_rows > 0 and SOURCE_README.exists()
             acquisition_status = (
                 "READY_FOR_QC"
                 if has_candidate_events
-                else manifest.get("status", "BLOCKED_DOWNLOAD")
+                else "MISSING_PUBLIC_DRYAD_FILES"
             )
             availability = pl.DataFrame(
                 {
-                    "item": ["candidate_events", "tuning_reference"],
-                    "exists": [RAW_EVENTS.exists(), REFERENCE_EVENTS.exists()],
-                    "rows": [candidate_rows, None],
-                    "path": [str(RAW_EVENTS), str(REFERENCE_EVENTS)],
+                    "item": [
+                        "candidate_events",
+                        "source_readme",
+                        "tuning_reference",
+                        "frozen_audit",
+                    ],
+                    "exists": [
+                        RAW_EVENTS.exists(),
+                        SOURCE_README.exists(),
+                        REFERENCE_EVENTS.exists(),
+                        FROZEN_AUDIT.exists(),
+                    ],
+                    "rows": [candidate_rows, None, None, None],
+                    "path": [
+                        str(RAW_EVENTS),
+                        str(SOURCE_README),
+                        str(REFERENCE_EVENTS),
+                        str(FROZEN_AUDIT),
+                    ],
                 }
             )
             print(f"Acquisition status: {acquisition_status}")
             if not has_candidate_events:
-                print(
-                    "Candidate events are unavailable. Check study access, then run:"
-                )
-                print(DOWNLOAD_COMMAND)
-                print(
-                    "If license terms are saved, review them and rerun with the "
-                    "printed --license-md5 value."
-                )
+                print(f"Download the CSV and README from https://doi.org/{SOURCE_DOI}")
             availability
             """
         ),
         _code(
             """
-            def profile(path: Path) -> pl.DataFrame:
+            def profile(name: str, path: Path) -> pl.DataFrame:
                 frame = read_tracking_table(str(path))
                 normalized, missing = normalize_tracking_events(frame)
                 timestamps = normalized["timestamp"].drop_nulls()
                 return pl.DataFrame(
                     {
+                        "cohort": [name],
                         "rows": [normalized.height],
                         "birds": [
                             normalized["individual-local-identifier"].n_unique()
@@ -153,12 +162,12 @@ def build_notebook() -> nbf.NotebookNode:
                     }
                 )
 
-            reference_profile = (
-                profile(REFERENCE_EVENTS)
-                if REFERENCE_EVENTS.exists()
-                else pl.DataFrame({"status": ["MISSING_REFERENCE"]})
-            )
-            reference_profile
+            profiles = []
+            if RAW_EVENTS.exists():
+                profiles.append(profile("dryad_candidate", RAW_EVENTS))
+            if REFERENCE_EVENTS.exists():
+                profiles.append(profile("birdflow_tuning_reference", REFERENCE_EVENTS))
+            pl.concat(profiles, how="vertical") if profiles else pl.DataFrame()
             """
         ),
         _markdown("## Results"),
@@ -169,6 +178,10 @@ def build_notebook() -> nbf.NotebookNode:
                     read_tracking_table(str(RAW_EVENTS)),
                     read_tracking_table(str(REFERENCE_EVENTS)),
                 )
+                print(f"Eligibility: {audit.report['eligibility']}")
+                week_threshold = audit.report["thresholds"][
+                    "minimum_unique_iso_weeks_per_bird"
+                ]
                 result_summary = pl.DataFrame(
                     {
                         "eligibility": [audit.report["eligibility"]],
@@ -181,6 +194,16 @@ def build_notebook() -> nbf.NotebookNode:
                         "eligible_birds": [
                             audit.report["birds"]["meeting_week_threshold"]
                         ],
+                        "eligible_candidate_rows": [
+                            audit.report["post_release"]["candidate_rows"]
+                        ],
+                        "eligible_weekly_rows": [
+                            int(
+                                audit.weekly_coverage.filter(
+                                    pl.col("weeks") >= week_threshold
+                                )["weeks"].sum()
+                            )
+                        ],
                         "overlap_signals": [
                             sum(
                                 value["count"]
@@ -192,6 +215,17 @@ def build_notebook() -> nbf.NotebookNode:
                     }
                 )
                 weekly_coverage = audit.weekly_coverage
+                identifier_counts = audit.report[
+                    "overlap_identifier_availability"
+                ]["candidate_unique_non_null"]
+                identifier_availability = pl.DataFrame(
+                    {
+                        "identifier": list(identifier_counts),
+                        "candidate_unique_non_null": list(
+                            identifier_counts.values()
+                        ),
+                    }
+                )
             else:
                 result_summary = pl.DataFrame(
                     {
@@ -199,6 +233,8 @@ def build_notebook() -> nbf.NotebookNode:
                         "valid_unique_rows": [None],
                         "post_release_rows": [None],
                         "eligible_birds": [None],
+                        "eligible_candidate_rows": [None],
+                        "eligible_weekly_rows": [None],
                         "overlap_signals": [None],
                     }
                 )
@@ -212,12 +248,60 @@ def build_notebook() -> nbf.NotebookNode:
                         "weeks": pl.UInt32,
                     },
                 )
+                identifier_availability = pl.DataFrame(
+                    {
+                        "identifier": [],
+                        "candidate_unique_non_null": [],
+                    },
+                    schema={
+                        "identifier": pl.String,
+                        "candidate_unique_non_null": pl.UInt32,
+                    },
+                )
             result_summary
             """
         ),
         _code(
             """
+            identifier_availability
+            """
+        ),
+        _code(
+            """
             weekly_coverage.head(20)
+            """
+        ),
+        _code(
+            """
+            def sha256(path: Path) -> str:
+                digest = hashlib.sha256()
+                with path.open("rb") as handle:
+                    for block in iter(lambda: handle.read(1024 * 1024), b""):
+                        digest.update(block)
+                return digest.hexdigest()
+
+            if FROZEN_AUDIT.exists() and has_candidate_events:
+                frozen = json.loads(FROZEN_AUDIT.read_text(encoding="utf-8"))
+                frozen_check = pl.DataFrame(
+                    {
+                        "eligibility_matches": [
+                            frozen["eligibility"] == audit.report["eligibility"]
+                        ],
+                        "candidate_sha256_matches": [
+                            frozen["inputs"]["candidate_events"]["sha256"]
+                            == sha256(RAW_EVENTS)
+                        ],
+                        "readme_sha256_matches": [
+                            frozen["inputs"]["source_readme"]["sha256"]
+                            == sha256(SOURCE_README)
+                        ],
+                    }
+                )
+            else:
+                frozen_check = pl.DataFrame(
+                    {"status": ["FROZEN_AUDIT_OR_SOURCE_FILES_MISSING"]}
+                )
+            frozen_check
             """
         ),
         _markdown(
@@ -227,8 +311,13 @@ def build_notebook() -> nbf.NotebookNode:
             - `ELIGIBLE_POST_RELEASE_CANDIDATE` passes only the independent-test
               cohort gate.
             - Any reference overlap is a hard rejection, not a warning.
+            - The source has bird IDs but no event or tag IDs; chronology and exact
+              timestamp-coordinate checks carry the independence evidence for those
+              unavailable identifiers.
             - A pre-release-only cohort remains a provenance candidate, not a formal
               independent test.
+            - Conclusions must be scoped to this flight-altitude study subset; it is
+              not evidence about a complete continuous telemetry stream.
             - The paper experiment starts only after this gate and the tracking-free
               BirdFlow LOO-prior gate both pass.
             """

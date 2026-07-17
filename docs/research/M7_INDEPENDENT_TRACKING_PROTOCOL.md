@@ -52,35 +52,62 @@ S1 投影 QA，再冻结模型及所有父输入哈希。不得对 M7 测试数�
 
 ## Gate B：独立跟踪队列
 
-首选候选源为 Movebank study `351564596`，研究名
-“American Woodcock Migration Ecology in Eastern North America”。下载必须通过账户权限
-和数据管理者指定的许可流程。脚本不会自动同意许可：首次遇到条款时保存
-`license_terms.html`、打印 MD5 并停止；研究者阅读条款后才可显式传入该 MD5。
+当前候选源为 Berigan et al. (2025) 公开的 Dryad 数据集
+`10.5061/dryad.2fqz6130t`，文件 `amwo_flight_altitudes.csv`，许可为 CC0 1.0。原始表包含
+2020–2024 年东部种群的 GPS 位置及飞行高度分析协变量；README 明确 `time` 为 UTC。
+审计只读取四个直接观测字段：`ID → individual-local-identifier`、`time → timestamp`、
+`lon → location-long`、`lat → location-lat`。`migratory_state`、`moving` 和
+`possible_flight_location` 等派生状态不作为预测标签或筛选条件。
 
-```bash
-export MOVEBANK_API_TOKEN='...'
-python scripts/download_movebank_study.py --study-id 351564596
+本地冻结文件：
 
-# 仅在人工阅读保存的条款后执行；使用脚本打印的真实值
-python scripts/download_movebank_study.py \
-  --study-id 351564596 \
-  --license-md5 '<reviewed-md5>'
+```text
+1751515c105b67c64aa1855e15f4e8928ed60aa6d64ecac85c09512c4ac58cb3  amwo_flight_altitudes.csv
+6e8334512fa54eb2657976c03f2da4a2b81bfbe9e7f1d208a2299d8be8dbe9c6  README_source.md
 ```
 
-也可使用 `MOVEBANK_USERNAME` 与 `MOVEBANK_PASSWORD`。凭据只从环境变量读取，不写入
-URL 日志、manifest 或仓库。
-
-2026-07-17 的 token 认证预检已能读取该研究的元数据：770 个个体、764 次部署、
-44,442 个已部署位置，最后位置时间为 2026-05-18；但账户返回
-`i_can_see_data=false` 和 `i_have_download_access=false`，因此事件表为 0 行，状态冻结为
-`BLOCKED_STUDY_ACCESS`。这不是可通过自动接受许可解决的状态；必须先由研究数据管理者
-授予下载权限。脚本在研究元数据后执行权限预检，禁止把只有表头的 CSV 记为成功下载。
-
-下载完成后运行：
+运行并冻结审计：
 
 ```bash
-python scripts/audit_independent_tracking.py
+python scripts/audit_independent_tracking.py \
+  --report-path docs/research/M7_DRYAD_TRACKING_AUDIT.json
 ```
+
+该文件是为飞行高度研究发布的分析子集，不宣称是完整、无选择的连续遥测流。因此正式
+结论必须限定在这个可观测采样机制与迁徙期覆盖内；不能把结果外推为所有季节、所有定位
+频率下的性能。这个限制不影响坐标作为 token 目标，但会限制结论的总体代表性。
+
+### Gate B 冻结结果
+
+2026-07-17 的自动审计结果为 `ELIGIBLE_POST_RELEASE_CANDIDATE`：
+
+| 检查 | 结果 |
+|---|---:|
+| 原始行 / 个体 | 16,020 / 339 |
+| 无效时间、经纬度、精确重复 | 0 / 0 / 0 |
+| 2023-07-20 后行 / 个体 | 3,752 / 106 |
+| 达到至少 10 个 ISO 周的个体 | 56 |
+| 进入候选的发布后事件 | 1,894 |
+| 周四 12:00 最近真实观测候选 | 840 行 / 56 只鸟 |
+| 参考 bird ID / 精确时间-坐标重叠 | 0 / 0 |
+
+Dryad 源没有 event ID 和 tag ID，因此这两类“0 重叠”代表字段不可用，不能当成额外的
+独立性证据。Gate B 的主要证据是：候选严格取 BirdFlow 发布日之后的事件、56 只鸟满足
+预注册覆盖阈值、bird ID 不重叠，且精确时间-坐标不重叠。字段可用性和全部周覆盖已写入
+`M7_DRYAD_TRACKING_AUDIT.json`。
+
+周候选 `data/derived/m7_independent_amewoo_weekly.parquet` 的 SHA-256 为
+`ea142d08c30d82978b9a9e2926eb4751d985a71203d2e113b2dde94b1a6a63d3`；每鸟 10–23 周，
+中位数 13 周，全部位置均为真实观测且没有插值。
+
+### 受限 Movebank 源的状态
+
+Movebank study `351564596`（“American Woodcock Migration Ecology in Eastern North
+America”）仍作为可能的未来扩展源。2026-07-17 的 token 认证预检可读取 770 个个体、
+764 次部署和 44,442 个已部署位置的元数据，但账户返回 `i_can_see_data=false`、
+`i_have_download_access=false`，事件表为 0 行，状态冻结为 `BLOCKED_STUDY_ACCESS`。
+这不是自动接受许可可以解决的状态；脚本继续保留权限预检和人工许可停点，但该受限源
+不再阻塞当前 Dryad Gate B。
 
 审计执行以下失败即停检查：
 
@@ -137,6 +164,8 @@ PRE_RELEASE_NOT_PROVEN_INDEPENDENT
   `fb99925872ab0c32c631c42857ef9dca`；
 - Movebank Direct Read API 与许可流程：
   `https://github.com/movebank/movebank-api-doc`；
+- Berigan et al. (2025) Dryad GPS/高度数据：`10.5061/dryad.2fqz6130t`，CC0 1.0；
+- Berigan et al. (2025) 配套论文：`10.1093/ornithapp/duaf017`；
 - Clements et al. (2024)：`10.1093/ornithology/ukae008`；
 - Clements Dryad 数据：`10.5061/dryad.2bvq83bxq`。
 

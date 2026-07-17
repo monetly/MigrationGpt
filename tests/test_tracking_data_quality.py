@@ -18,7 +18,10 @@ from scripts.download_movebank_study import (
     _study_access_record,
     build_manifest,
 )
-from src.evaluation.tracking_data_quality import audit_tracking_events
+from src.evaluation.tracking_data_quality import (
+    audit_tracking_events,
+    normalize_tracking_events,
+)
 
 
 def _events(
@@ -65,6 +68,27 @@ def test_post_release_cohort_with_coverage_is_eligible() -> None:
     assert result.report["paper_eligible"] is False
     assert result.report["birds"]["meeting_week_threshold"] == 8
     assert result.candidate_events.height == 8 * 12
+
+
+def test_dryad_columns_normalize_and_remain_auditable() -> None:
+    dryad = _events().select(
+        pl.col("individual_local_identifier").alias("ID"),
+        pl.col("timestamp").alias("time"),
+        pl.col("location_long").alias("lon"),
+        pl.col("location_lat").alias("lat"),
+    )
+    normalized, missing = normalize_tracking_events(dryad)
+    assert missing == []
+    assert normalized["individual-local-identifier"].n_unique() == 8
+
+    result = audit_tracking_events(dryad, _reference())
+    assert result.report["eligibility"] == "ELIGIBLE_POST_RELEASE_CANDIDATE"
+    availability = result.report["overlap_identifier_availability"]
+    assert availability["candidate_unique_non_null"] == {
+        "individual-local-identifier": 8,
+        "tag-local-identifier": 0,
+        "event-id": 0,
+    }
 
 
 def test_pre_release_cohort_needs_provenance_confirmation() -> None:
