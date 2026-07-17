@@ -118,13 +118,13 @@ M6 主效应比较是 `Observation + BirdFlow` 对 `Observation-only`；BirdFlow
 
 | 状态 | 文件/门槛 | 完成内容 | 验证 |
 |---|---|---|---|
-| `DONE` | `src/evaluation/tracking_data_quality.py` | Movebank 字段标准化、有效性/重复/重叠、发布后覆盖与资格状态 | 合成审计通过；全项目 53/53 tests |
-| `DONE` | `scripts/download_movebank_study.py` | token/basic auth、可恢复下载、reference tables、人工许可停点与无凭据 manifest | license response 和 secret serialization 单元测试 |
+| `DONE` | `src/evaluation/tracking_data_quality.py` | Movebank 字段标准化、有效性/重复/重叠、发布后覆盖与资格状态 | 合成审计通过；全项目 57/57 tests |
+| `DONE` | `scripts/download_movebank_study.py` | token/basic auth、可恢复下载、reference tables、人工许可停点、study access 预检与无凭据 manifest | license、secret serialization、错误 ID 和 metadata-only access 回归测试 |
 | `DONE` | `scripts/audit_independent_tracking.py` | 调用统一审计；仅合格时生成真实周观测候选及输入/输出哈希 | 合成 8 鸟×12 周通过；发布前/重叠失败即停 |
-| `DONE` | `notebooks/m7_independent_tracking_quality.ipynb` | acquisition、参考队列 profile、审计结果与周覆盖的可复现伴随 notebook | 从头执行；`BLOCKED_DOWNLOAD`；参考表 23,799 行/71 鸟 |
+| `DONE` | `notebooks/m7_independent_tracking_quality.ipynb` | acquisition、参考队列 profile、审计结果与周覆盖的可复现伴随 notebook | 从头执行；候选 0 行并显式显示 `BLOCKED_STUDY_ACCESS`；参考表 23,799 行/71 鸟 |
 | `DONE` | `docs/research/M7_BIRDFLOW_LOO_PARAMETER_AUDIT.json` | 冻结官方 2026 all-species LOO 规则、源文件哈希与 American Woodcock 参数 | Zenodo `data.tar.gz` MD5 和结果行交叉核验 |
 | `DONE` | `docs/research/M7_INDEPENDENT_TRACKING_PROTOCOL.md` | 两个正交门槛、阈值、状态、许可和停止规则 | 代码/官方 API/论文与归档逐项对照 |
-| `BLOCKED` | Movebank study `3515664596` | 候选事件尚未下载 | 缺账户凭据与人工 license review |
+| `BLOCKED` | Movebank study `351564596` | token 与正确 study ID 已核验；770 个体、44,442 个已部署位置的元数据可见，但候选事件为 0 行 | `i_can_see_data=false`、`i_have_download_access=false`；需研究数据管理者授予下载权限 |
 | `BLOCKED` | American Woodcock LOO model artifact | LOO 参数已核验；对应 2023 eBird S&T 150 km 模型尚未取得/重建 | 取得后必须做 52 周、质量守恒和 S1 投影 QA |
 
 M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说明测试队列候选合格；
@@ -177,7 +177,8 @@ M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说�
 - BirdFlow 数据独立性核验已完成且不通过：官方 legacy American Woodcock 模型用同一
   `10.5441/001/1.8764q39q` tracking dataset 做物种特异超参数选择。2026 官方归档已将
   all-species LOO 组合核验为 `obs1.0/ent0.001443/dist0.008658/pow0.2`；当前科学阻塞是
-  重建/取得该 LOO 模型，以及完成 Movebank `3515664596` 的人工授权和发布后队列审计。
+  重建/取得该 LOO 模型，以及取得 Movebank `351564596` 的 study data download access 并
+  完成发布后队列审计。
 - 历史 `data/*.csv` 尚未补齐 DOI、许可和推荐引用，暂不能进入正式论文实验。
 
 最后更新：2026-07-17。

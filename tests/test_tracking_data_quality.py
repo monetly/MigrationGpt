@@ -9,10 +9,13 @@ import polars as pl
 import pytest
 
 from scripts.download_movebank_study import (
+    DEFAULT_STUDY_ID,
     Credential,
     LicenseRequired,
     _download_entity,
     _is_license_response,
+    _study_access_block_status,
+    _study_access_record,
     build_manifest,
 )
 from src.evaluation.tracking_data_quality import audit_tracking_events
@@ -164,3 +167,48 @@ def test_download_manifest_never_serializes_credentials(tmp_path: Path) -> None:
     assert "username" not in serialized
     assert "password" not in serialized
     assert manifest["authentication_serialized"] is False
+
+
+def test_movebank_study_id_regression() -> None:
+    assert DEFAULT_STUDY_ID == "351564596"
+
+
+def test_study_access_preflight_rejects_metadata_only_access(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "study.csv"
+    path.write_text(
+        "i_can_see_data,there_are_data_which_i_cannot_see,"
+        "i_have_download_access,license_type,number_of_individuals\n"
+        "false,true,false,CUSTOM,770\n",
+        encoding="utf-8",
+    )
+    access = _study_access_record(path)
+    assert access["record_found"] is True
+    assert access["i_can_see_data"] is False
+    assert access["i_have_download_access"] is False
+    assert access["number_of_individuals"] == "770"
+    assert _study_access_block_status(access) == "BLOCKED_STUDY_ACCESS"
+
+
+def test_study_access_preflight_rejects_header_only_lookup(
+    tmp_path: Path,
+) -> None:
+    path = tmp_path / "study.csv"
+    path.write_text("id,name\n", encoding="utf-8")
+    access = _study_access_record(path)
+    assert access == {"record_found": False}
+    assert (
+        _study_access_block_status(access)
+        == "STUDY_NOT_FOUND_OR_NOT_VISIBLE"
+    )
+
+
+def test_study_access_preflight_preserves_license_review_path() -> None:
+    access = {
+        "record_found": True,
+        "i_can_see_data": True,
+        "i_have_download_access": False,
+        "suspend_license_terms": False,
+    }
+    assert _study_access_block_status(access) is None

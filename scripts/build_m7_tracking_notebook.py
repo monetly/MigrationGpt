@@ -58,6 +58,7 @@ def build_notebook() -> nbf.NotebookNode:
             """
             # ruff: noqa: E402 - support execution from the notebook directory.
 
+            import json
             import sys
             from pathlib import Path
 
@@ -77,6 +78,7 @@ def build_notebook() -> nbf.NotebookNode:
             RAW_EVENTS = PROJECT_ROOT / (
                 "data/external/movebank/ewmrc_american_woodcock/events.csv"
             )
+            DOWNLOAD_MANIFEST = RAW_EVENTS.parent / "download_manifest.json"
             REFERENCE_EVENTS = PROJECT_ROOT / (
                 "data/external/birdflow/tracking/american_woodcock/"
                 "USGS_Woodcock_Migration-argos.csv"
@@ -84,7 +86,7 @@ def build_notebook() -> nbf.NotebookNode:
             DOWNLOAD_COMMAND = " ".join(
                 [
                     "python scripts/download_movebank_study.py",
-                    "--study-id 3515664596",
+                    "--study-id 351564596",
                 ]
             )
             """
@@ -92,21 +94,34 @@ def build_notebook() -> nbf.NotebookNode:
         _markdown("## Data"),
         _code(
             """
+            candidate_rows = (
+                read_tracking_table(str(RAW_EVENTS)).height
+                if RAW_EVENTS.exists()
+                else 0
+            )
+            manifest = (
+                json.loads(DOWNLOAD_MANIFEST.read_text(encoding="utf-8"))
+                if DOWNLOAD_MANIFEST.exists()
+                else {}
+            )
+            has_candidate_events = candidate_rows > 0
             acquisition_status = (
-                "READY_FOR_QC" if RAW_EVENTS.exists() else "BLOCKED_DOWNLOAD"
+                "READY_FOR_QC"
+                if has_candidate_events
+                else manifest.get("status", "BLOCKED_DOWNLOAD")
             )
             availability = pl.DataFrame(
                 {
                     "item": ["candidate_events", "tuning_reference"],
                     "exists": [RAW_EVENTS.exists(), REFERENCE_EVENTS.exists()],
+                    "rows": [candidate_rows, None],
                     "path": [str(RAW_EVENTS), str(REFERENCE_EVENTS)],
                 }
             )
             print(f"Acquisition status: {acquisition_status}")
-            if not RAW_EVENTS.exists():
+            if not has_candidate_events:
                 print(
-                    "Set MOVEBANK_API_TOKEN, or MOVEBANK_USERNAME and "
-                    "MOVEBANK_PASSWORD; then run:"
+                    "Candidate events are unavailable. Check study access, then run:"
                 )
                 print(DOWNLOAD_COMMAND)
                 print(
@@ -149,7 +164,7 @@ def build_notebook() -> nbf.NotebookNode:
         _markdown("## Results"),
         _code(
             """
-            if RAW_EVENTS.exists() and REFERENCE_EVENTS.exists():
+            if has_candidate_events and REFERENCE_EVENTS.exists():
                 audit = audit_tracking_events(
                     read_tracking_table(str(RAW_EVENTS)),
                     read_tracking_table(str(REFERENCE_EVENTS)),
@@ -180,7 +195,7 @@ def build_notebook() -> nbf.NotebookNode:
             else:
                 result_summary = pl.DataFrame(
                     {
-                        "eligibility": ["BLOCKED_DOWNLOAD"],
+                        "eligibility": [acquisition_status],
                         "valid_unique_rows": [None],
                         "post_release_rows": [None],
                         "eligible_birds": [None],

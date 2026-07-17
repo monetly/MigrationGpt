@@ -239,8 +239,10 @@ M7 不改变 M6 的预注册主终点和矩阵，只修复两个互不替代的�
 官方 2026 BirdFlowTuning 数据已核验 American Woodcock 的 all-species LOO 参数为
 `obs1.0/ent0.001443/dist0.008658/pow0.2`（2023 eBird S&T、150 km）。参数来源已通过
 Gate A，但对应 American Woodcock LOO 模型尚未取得或重建。Movebank study
-`3515664596` 已建立授权下载和质量审计入口，但当前缺凭据、人工许可确认和发布后覆盖
-结果。详细规则与停止条件见 `M7_INDEPENDENT_TRACKING_PROTOCOL.md`。
+`351564596` 已建立授权下载和质量审计入口；token 与元数据已核验，但账户返回
+`i_can_see_data=false`、`i_have_download_access=false`，候选事件为 0 行。当前缺研究方授予
+的 study data download access，授权后才能完成发布后覆盖与重叠审计。详细规则与停止
+条件见 `M7_INDEPENDENT_TRACKING_PROTOCOL.md`。
 
 只有两个门槛都通过，才复制 M6 的 5 seeds × 4 fractions × 2 arms 正式矩阵。不得根据
 新测试队列结果改变 LOO 参数、阈值、残差强度或缺口定义。

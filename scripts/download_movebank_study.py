@@ -22,7 +22,7 @@ from pathlib import Path
 from typing import Any
 
 API_ENDPOINT = "https://www.movebank.org/movebank/service/direct-read"
-DEFAULT_STUDY_ID = "3515664596"
+DEFAULT_STUDY_ID = "351564596"
 DEFAULT_SENSOR_TYPE_ID = "653"
 DEFAULT_OUTPUT_DIR = "data/external/movebank/ewmrc_american_woodcock"
 RELEASE_CUTOFF = "2023-07-20"
@@ -123,6 +123,56 @@ def _valid_csv(path: Path) -> bool:
     return len(header) > 0 and not header[0].lstrip().startswith("<")
 
 
+def _movebank_boolean(value: str | None) -> bool | None:
+    if value is None:
+        return None
+    normalized = value.strip().lower()
+    if normalized == "true":
+        return True
+    if normalized == "false":
+        return False
+    return None
+
+
+def _study_access_record(path: Path) -> dict[str, Any]:
+    """Return non-sensitive access facts from a downloaded study record."""
+    with path.open("r", encoding="utf-8-sig", newline="") as handle:
+        row = next(csv.DictReader(handle), None)
+    if row is None:
+        return {"record_found": False}
+    return {
+        "record_found": True,
+        "i_can_see_data": _movebank_boolean(row.get("i_can_see_data")),
+        "there_are_data_which_i_cannot_see": _movebank_boolean(
+            row.get("there_are_data_which_i_cannot_see")
+        ),
+        "i_have_download_access": _movebank_boolean(
+            row.get("i_have_download_access")
+        ),
+        "study_permission": row.get("study_permission") or None,
+        "license_type": row.get("license_type") or None,
+        "suspend_license_terms": _movebank_boolean(
+            row.get("suspend_license_terms")
+        ),
+        "number_of_individuals": row.get("number_of_individuals") or None,
+        "number_of_deployments": row.get("number_of_deployments") or None,
+        "number_of_deployed_locations": (
+            row.get("number_of_deployed_locations") or None
+        ),
+        "timestamp_last_deployed_location": (
+            row.get("timestamp_last_deployed_location") or None
+        ),
+    }
+
+
+def _study_access_block_status(access: Mapping[str, Any]) -> str | None:
+    if not access.get("record_found"):
+        return "STUDY_NOT_FOUND_OR_NOT_VISIBLE"
+    if access.get("i_can_see_data") is False:
+        return "BLOCKED_STUDY_ACCESS"
+    return None
+
+
 def _download_entity(
     parameters: Mapping[str, str],
     destination: Path,
@@ -209,6 +259,7 @@ def build_manifest(
     status: str,
     license_md5: str | None,
     entity_statuses: Mapping[str, str],
+    study_access: Mapping[str, Any] | None = None,
 ) -> dict[str, Any]:
     """Build provenance without accepting or exposing authentication material."""
     files = {
@@ -236,6 +287,7 @@ def build_manifest(
         "birdflow_release_cutoff": RELEASE_CUTOFF,
         "license_md5_supplied": license_md5,
         "license_terms": license_record,
+        "study_access": dict(study_access) if study_access is not None else None,
         "entity_statuses": dict(entity_statuses),
         "files": files,
         "authentication_serialized": False,
@@ -291,6 +343,8 @@ def main() -> None:
     credential = _credential_from_environment()
     statuses: dict[str, str] = {}
     blocked: LicenseRequired | None = None
+    study_access: dict[str, Any] | None = None
+    access_block_status: str | None = None
     for name, parameters in _entities(args.study_id, args.sensor_type_id):
         try:
             statuses[name] = _download_entity(
@@ -307,7 +361,19 @@ def main() -> None:
             blocked = caught
             break
 
-    status = "BLOCKED_LICENSE_REVIEW" if blocked else "DOWNLOADED"
+        if name == "study":
+            study_access = _study_access_record(output_dir / "study.csv")
+            access_block_status = _study_access_block_status(study_access)
+            if access_block_status is not None:
+                statuses[name] = access_block_status.lower()
+                break
+
+    if blocked:
+        status = "BLOCKED_LICENSE_REVIEW"
+    elif access_block_status is not None:
+        status = access_block_status
+    else:
+        status = "DOWNLOADED"
     manifest = build_manifest(
         output_dir,
         study_id=args.study_id,
@@ -315,6 +381,7 @@ def main() -> None:
         status=status,
         license_md5=args.license_md5,
         entity_statuses=statuses,
+        study_access=study_access,
     )
     manifest_path = output_dir / "download_manifest.json"
     manifest_path.write_text(
@@ -325,6 +392,19 @@ def main() -> None:
         print(f"License terms saved to {blocked.path}")
         print(f"Review the terms, then rerun with --license-md5 {blocked.md5}")
         raise SystemExit(2)
+    if access_block_status == "BLOCKED_STUDY_ACCESS":
+        print(
+            "Movebank study metadata is visible, but this account does not have "
+            "study data download access."
+        )
+        print("Request study access in Movebank before rerunning the downloader.")
+        raise SystemExit(3)
+    if access_block_status == "STUDY_NOT_FOUND_OR_NOT_VISIBLE":
+        print(
+            "Movebank returned no study record. Confirm the study ID and account "
+            "visibility before rerunning the downloader."
+        )
+        raise SystemExit(4)
     print(f"Downloaded Movebank study {args.study_id} to {output_dir}")
 
 

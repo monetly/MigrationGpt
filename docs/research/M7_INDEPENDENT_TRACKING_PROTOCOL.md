@@ -52,23 +52,29 @@ S1 投影 QA，再冻结模型及所有父输入哈希。不得对 M7 测试数�
 
 ## Gate B：独立跟踪队列
 
-首选候选源为 Movebank study `3515664596`，研究名
+首选候选源为 Movebank study `351564596`，研究名
 “American Woodcock Migration Ecology in Eastern North America”。下载必须通过账户权限
 和数据管理者指定的许可流程。脚本不会自动同意许可：首次遇到条款时保存
 `license_terms.html`、打印 MD5 并停止；研究者阅读条款后才可显式传入该 MD5。
 
 ```bash
 export MOVEBANK_API_TOKEN='...'
-python scripts/download_movebank_study.py --study-id 3515664596
+python scripts/download_movebank_study.py --study-id 351564596
 
 # 仅在人工阅读保存的条款后执行；使用脚本打印的真实值
 python scripts/download_movebank_study.py \
-  --study-id 3515664596 \
+  --study-id 351564596 \
   --license-md5 '<reviewed-md5>'
 ```
 
 也可使用 `MOVEBANK_USERNAME` 与 `MOVEBANK_PASSWORD`。凭据只从环境变量读取，不写入
 URL 日志、manifest 或仓库。
+
+2026-07-17 的 token 认证预检已能读取该研究的元数据：770 个个体、764 次部署、
+44,442 个已部署位置，最后位置时间为 2026-05-18；但账户返回
+`i_can_see_data=false` 和 `i_have_download_access=false`，因此事件表为 0 行，状态冻结为
+`BLOCKED_STUDY_ACCESS`。这不是可通过自动接受许可解决的状态；必须先由研究数据管理者
+授予下载权限。脚本在研究元数据后执行权限预检，禁止把只有表头的 CSV 记为成功下载。
 
 下载完成后运行：
 
