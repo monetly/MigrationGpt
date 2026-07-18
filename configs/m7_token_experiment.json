@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "benchmark": "docs/research/M7_TOKEN_BENCHMARK.json",
+  "data_path": "data/derived/m7_independent_amewoo_tokens.parquet",
+  "tokenizer_dir": "results/paper/m2/amewoo_kronos_tokenizer/best",
+  "birdflow_prior": "data/derived/birdflow_loo_s1_prior.npz",
+  "species_column": "birdflow_species",
+  "output_root": "results/paper/m7/formal_token",
+  "training": {
+    "sequence_length": 64,
+    "stride": 32,
+    "min_sequence_length": 4,
+    "model_dim": 256,
+    "layers": 4,
+    "heads": 8,
+    "feedforward_dim": 1024,
+    "dropout": 0.1,
+    "epochs": 20,
+    "batch_size": 32,
+    "learning_rate": 0.0003,
+    "weight_decay": 0.01,
+    "grad_clip": 1.0,
+    "num_workers": 2,
+    "device": "cuda"
+  },
+  "treatment": {
+    "birdflow_prior_scale": 1.0,
+    "fixed_birdflow_prior_scale": true
+  },
+  "calibration": {
+    "enabled": true,
+    "checkpoint_name": "calibrated"
+  },
+  "inference": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20260718,
+    "confidence_level": 0.95,
+    "material_guardrail": 0.02
+  }
+}
