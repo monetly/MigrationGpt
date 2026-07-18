@@ -1,0 +1,165 @@
+{
+  "schema_version": 1,
+  "milestone": "M7b",
+  "created_at": "2026-07-18T08:16:42.810256+00:00",
+  "status": "PASS_READY_FOR_POSTHOC_EXPLORATORY_TRAINING",
+  "confirmatory_use_allowed": false,
+  "gates": {
+    "development_only_smoothing_selection": "PASS",
+    "strict_geographic_tokenizer": "PASS",
+    "training_calibration_prior_support": "PASS",
+    "external_labels_used_for_method_selection": false,
+    "predictor_training_ready": true
+  },
+  "frozen_treatment": {
+    "uniform_background_mixture": 0.05,
+    "minimum_probability_floor": 0.0001953125,
+    "fixed_birdflow_prior_scale": 0.04858735157374206,
+    "maximum_relative_prior_logit_range": 0.4124979660510951
+  },
+  "tracked_inputs_and_reports": [
+    {
+      "path": "configs/m7b_prior_smoothing.json",
+      "bytes": 1155,
+      "sha256": "899588ee4357f5e640e5f79c5ee754c81b4a36dc2426a0be4599563b1101f963"
+    },
+    {
+      "path": "configs/m7b_geographic_preflight.json",
+      "bytes": 1684,
+      "sha256": "944a808ad5b1b983502491a0d82e90d344ab40c5607013373d675e4462eccd79"
+    },
+    {
+      "path": "configs/m7b_token_experiment.json",
+      "bytes": 1723,
+      "sha256": "70d0311db3651f0de979f5a182e28767d9c3e0acdfe7335b15aa9ebde453a29d"
+    },
+    {
+      "path": "docs/research/M7B_PRIOR_SMOOTHING_SELECTION.json",
+      "bytes": 6035,
+      "sha256": "8873204d152841f057ac56a151c0c55efb82ddf6ba3a51c401b9f7f4b58fcb07"
+    },
+    {
+      "path": "docs/research/M7B_GEOGRAPHIC_PREFLIGHT.json",
+      "bytes": 15878,
+      "sha256": "1c5bbd897aad99c5bad03939a7bf5b35a2cc45664da0934100260a7fdd4d0099"
+    },
+    {
+      "path": "docs/research/M7B_TOKEN_BENCHMARK.json",
+      "bytes": 17916,
+      "sha256": "e078bfd87207b361880b1ff3fa70a73d22f86b387df289885161179f91ef11cc"
+    },
+    {
+      "path": "docs/research/M7B_SMOOTHED_PRIOR_PROTOCOL.md",
+      "bytes": 3851,
+      "sha256": "672316c0d0cc63517fc92f3538dd11a226556a4e7dc71e05a3c13c1d7b54f294"
+    },
+    {
+      "path": "scripts/build_m7b_smoothed_prior.py",
+      "bytes": 10836,
+      "sha256": "0e4a54bdbf475de1a60a77c43f700c1e7951b8c319adef67843cd304785ea12e"
+    },
+    {
+      "path": "scripts/audit_m7a_geographic_preflight.py",
+      "bytes": 11924,
+      "sha256": "986702484da35941e7b1db5be17fc9e0b5be1b3e04f3cd2989fc20c71d301f9d"
+    },
+    {
+      "path": "scripts/build_m7b_token_benchmark.py",
+      "bytes": 5787,
+      "sha256": "f8385111cb485b0958f79a129a4b4a513b73a636da711ca8a3a8ab5bb2bbea5f"
+    },
+    {
+      "path": "scripts/build_m7b_design_manifest.py",
+      "bytes": 6230,
+      "sha256": "3b3aeabb212f9289aa550a38f51c18d546fce3475c1f2bfd7e8dd166a2eb0f11"
+    },
+    {
+      "path": "scripts/run_m7b_token_experiment.py",
+      "bytes": 4186,
+      "sha256": "fdca922f9bf48db2a48198cd4f4110854c1d25a71d3222ea27a9e6c671cbb0ae"
+    },
+    {
+      "path": "scripts/run_m7_token_experiment.py",
+      "bytes": 14546,
+      "sha256": "b0a3639e88cbc37f4fe8c8ae4138570cb036d30644251537649fad31b86333ee"
+    },
+    {
+      "path": "scripts/train_trajectory_predictor.py",
+      "bytes": 27121,
+      "sha256": "59c39a90b128661ae25f0e99d3fc2e9bbb7704cfc96a5595f53f807008c19db6"
+    },
+    {
+      "path": "scripts/calibrate_trajectory_predictor.py",
+      "bytes": 10618,
+      "sha256": "21b7f5c4790ec704da64f6775345bc250c91bcb81cee0642ef10d91e9870a14a"
+    },
+    {
+      "path": "scripts/evaluate_m7_token_prediction.py",
+      "bytes": 9699,
+      "sha256": "6ae9c8587cd94b0d2de71d40160fb43d4bdd6b1e34e878fe4a752338bcfd1b6c"
+    },
+    {
+      "path": "scripts/analyze_m7_token_results.py",
+      "bytes": 11641,
+      "sha256": "ed505a20ad9ebf265b6dc1d139624aee849f1200f4544b346dcc7963971d84cf"
+    },
+    {
+      "path": "src/models/birdflow.py",
+      "bytes": 7647,
+      "sha256": "d04d70579556ffc5e4418b605a88c4ce2952c5224ce57ad49dca63b0cf4a2a3d"
+    },
+    {
+      "path": "src/models/kronos_spatial.py",
+      "bytes": 53064,
+      "sha256": "dfa5f0acf4ed9124a3876a02596af1d08024c3cdd4238f44f5363b3a66d1d04a"
+    },
+    {
+      "path": "src/models/trajectory_predictor.py",
+      "bytes": 25416,
+      "sha256": "174b757a348b3827085e98f324738467c4441b06880156e2630ee6326349b608"
+    },
+    {
+      "path": "tests/test_m7b_prior_smoothing.py",
+      "bytes": 1389,
+      "sha256": "9502b00227e6e744621adcdd01cc51b40049d68c3a32313aeaba0913a9ea34e5"
+    }
+  ],
+  "frozen_workspace_artifacts": [
+    {
+      "path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+      "bytes": 29962,
+      "sha256": "0395b352081459c571849eb9444b13f4ecc0660b7e771eb5ba3cc7897745a740"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_prior.npz",
+      "bytes": 1372910,
+      "sha256": "bf105fca8ea691824b3c392e7e24d02159e27fc1439e10af1fd397e7bbdc6fb7"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_prior_smoothed.npz",
+      "bytes": 1352312,
+      "sha256": "ab48a01f37751daa7788b4a7f9b0535bce9b926bcc058f298db3e7f955cc317a"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_projection.provenance.json",
+      "bytes": 3838,
+      "sha256": "308d7170e7e69ddb18288fa6ad147cbbefbe1d208f39420b526fc95a0c70b4eb"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/geographic_tokenizer_contract.json",
+      "bytes": 3297,
+      "sha256": "fb2568246656765fd97979a3b22bded77082cee22ceb6e65f5503d47c968396e"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 983,
+      "sha256": "bec527d5c91dbf8532d5df06c2f6afab9bb867889c46eba192c5ba34abdc55ef"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  ],
+  "next_step": "Run the frozen five-seed paired M7b matrix and report the exposed external cohort descriptively only."
+}

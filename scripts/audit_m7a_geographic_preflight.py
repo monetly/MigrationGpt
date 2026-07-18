@@ -64,6 +64,7 @@ def main() -> None:
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
+    milestone = str(config.get("milestone", "M7a"))
     benchmark_path = Path(config["benchmark"])
     data_path = Path(config["data_path"])
     source_data_path = Path(config["source_data_path"])
@@ -72,6 +73,11 @@ def main() -> None:
     prior_path = Path(config["birdflow_prior"])
     archive_path = Path(config["birdflow_archive"])
     projection_path = Path(config["birdflow_projection_provenance"])
+    selection_path = (
+        Path(config["prior_smoothing_selection"])
+        if config.get("prior_smoothing_selection")
+        else None
+    )
     output_path = args.output or Path(config["output"])
 
     benchmark = json.loads(benchmark_path.read_text(encoding="utf-8"))
@@ -79,9 +85,21 @@ def main() -> None:
     frame = pl.read_parquet(data_path).sort(
         ["individual-local-identifier", "timestamp"]
     )
+    audit_split_keys = config.get("audit_split_keys")
+    if audit_split_keys:
+        audited_bird_ids = {
+            str(bird_id)
+            for split_key in audit_split_keys
+            for bird_id in benchmark["split"][split_key]
+        }
+        frame = frame.filter(
+            pl.col("individual-local-identifier")
+            .cast(pl.String)
+            .is_in(audited_bird_ids)
+        )
     model = KronosSpatialTokenizer.from_pretrained(tokenizer_dir)
     if not model.config.hierarchical_grid_geography:
-        raise RuntimeError("M7a requires hierarchical_grid_geography")
+        raise RuntimeError("Geographic preflight requires hierarchical_grid_geography")
     prior = BirdFlowPrior.from_npz(prior_path)
 
     latitude = torch.from_numpy(frame["location-lat"].to_numpy().copy()).double()
@@ -179,11 +197,13 @@ def main() -> None:
             "individual-local-identifier", maintain_order=True
         )
     }
-    role_keys = {
+    role_keys: dict[str, str] = {
         "training": "training_bird_ids",
         "calibration": "calibration_bird_ids",
-        "external_test_posthoc": "external_test_bird_ids",
     }
+    score_external_posthoc = bool(config.get("score_external_posthoc", True))
+    if score_external_posthoc:
+        role_keys["external_test_posthoc"] = "external_test_bird_ids"
     role_scores: dict[str, Any] = {}
     for role, key in role_keys.items():
         items = [
@@ -194,20 +214,22 @@ def main() -> None:
         ]
         role_scores[role] = _summarize_scores(items)
 
-    frozen_items = [
-        _score_indices(
-            groups[str(gap["bird_id"])],
-            list(
-                range(
-                    int(gap["first_hidden_index"]),
-                    int(gap["last_hidden_index"]) + 1,
-                )
-            ),
-            prior,
-        )
-        for gap in benchmark["continuous_gap_masks"]
-    ]
-    frozen_external_scores = _summarize_scores(frozen_items)
+    frozen_external_scores = None
+    if score_external_posthoc:
+        frozen_items = [
+            _score_indices(
+                groups[str(gap["bird_id"])],
+                list(
+                    range(
+                        int(gap["first_hidden_index"]),
+                        int(gap["last_hidden_index"]) + 1,
+                    )
+                ),
+                prior,
+            )
+            for gap in benchmark["continuous_gap_masks"]
+        ]
+        frozen_external_scores = _summarize_scores(frozen_items)
     support_gate_roles = config["contract"]["prior_support_gate_roles"]
     support_zeros = {
         role: role_scores[role]["coarse_prior_target_probability"][
@@ -226,7 +248,7 @@ def main() -> None:
 
     output = {
         "schema_version": 1,
-        "milestone": "M7a",
+        "milestone": milestone,
         "created_at": datetime.now(timezone.utc).isoformat(),
         "status": status,
         "ready_for_predictor_training": ready,
@@ -238,6 +260,8 @@ def main() -> None:
         "tokenizer_domain_contract": tokenizer_contract,
         "all_adjacent_transitions_by_role": role_scores,
         "frozen_external_gap_transitions_posthoc": frozen_external_scores,
+        "external_test_labels_scored": score_external_posthoc,
+        "audit_split_keys": audit_split_keys,
         "interpretation": (
             "The strict coordinate-only S1/S2 interface is validated independently "
             "of trajectory history. Any remaining zero prior targets are a BirdFlow "
@@ -261,9 +285,19 @@ def main() -> None:
             _record(contract_path),
             _record(tokenizer_dir / model.config_name),
             _record(tokenizer_dir / model.weights_name),
+            *([] if selection_path is None else [_record(selection_path)]),
         ],
         "inference_boundary": config["inference_boundary"],
     }
+    if selection_path is not None:
+        selection = json.loads(selection_path.read_text(encoding="utf-8"))
+        if selection["output_prior"]["sha256"] != _sha256(prior_path):
+            raise RuntimeError("Prior smoothing report does not match configured prior")
+        if selection["external_test_labels_used"]:
+            raise RuntimeError("External-test labels entered prior method selection")
+        if selection["confirmatory_use_allowed"]:
+            raise RuntimeError("Posthoc M7b selection cannot become confirmatory")
+        output["prior_smoothing_selection"] = selection
     output_path.parent.mkdir(parents=True, exist_ok=True)
     output_path.write_text(
         json.dumps(output, ensure_ascii=False, indent=2) + "\n",

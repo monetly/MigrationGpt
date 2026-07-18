@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "milestone": "M7b",
+  "status": "POSTHOC_DEVELOPMENT_SELECTION_NOT_CONFIRMATORY",
+  "benchmark": "docs/research/M7_TOKEN_BENCHMARK.json",
+  "data_path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+  "raw_prior": "data/derived/birdflow_loo_geographic_s1_prior.npz",
+  "output_prior": "data/derived/birdflow_loo_geographic_s1_prior_smoothed.npz",
+  "output": "docs/research/M7B_PRIOR_SMOOTHING_SELECTION.json",
+  "bird_id_column": "individual-local-identifier",
+  "background_mixture_candidates": [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "selection_policy": "smallest candidate greater than or equal to the maximum exact-zero target rate across training and calibration roles",
+  "base_birdflow_prior_scale": 0.04858735157374206,
+  "maximum_prior_logit_range": 0.5,
+  "support_gate_probability": 1e-12,
+  "selection_roles": [
+    "training",
+    "calibration"
+  ],
+  "inference_boundary": "Only training and calibration birds may determine the background mixture and log-prior scale. External-test birds are not loaded into the selection frame, and M7b remains posthoc engineering evidence."
+}

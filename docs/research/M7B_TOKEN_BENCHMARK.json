@@ -1,0 +1,643 @@
+{
+  "schema_version": 1,
+  "milestone": "M7b",
+  "status": "POSTHOC_EXPLORATORY_DESIGN_FROZEN_NOT_TRAINED",
+  "created_at": "2026-07-18T08:15:01.571559+00:00",
+  "scientific_role": "Engineering regression of the corrected geographic-token and smoothed-prior interface; not a new confirmatory hypothesis test.",
+  "primary_descriptive_endpoint": "external-gap S1 token NLL",
+  "secondary_descriptive_endpoints": [
+    "S1 Top-1 accuracy",
+    "S1 Brier score",
+    "S1 ECE-15",
+    "1/2/4/8-step horizon effects"
+  ],
+  "parent_benchmark": {
+    "path": "docs/research/M7_TOKEN_BENCHMARK.json",
+    "bytes": 17475,
+    "sha256": "fa09b236029a441560d0ca1a1b5e05a9a250a2063b2847c4e5beb50b8ac9d4df"
+  },
+  "inputs": [
+    {
+      "path": "configs/m7b_token_experiment.json",
+      "bytes": 1723,
+      "sha256": "70d0311db3651f0de979f5a182e28767d9c3e0acdfe7335b15aa9ebde453a29d"
+    },
+    {
+      "path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+      "bytes": 29962,
+      "sha256": "0395b352081459c571849eb9444b13f4ecc0660b7e771eb5ba3cc7897745a740"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_prior_smoothed.npz",
+      "bytes": 1352312,
+      "sha256": "ab48a01f37751daa7788b4a7f9b0535bce9b926bcc058f298db3e7f955cc317a"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 983,
+      "sha256": "bec527d5c91dbf8532d5df06c2f6afab9bb867889c46eba192c5ba34abdc55ef"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    },
+    {
+      "path": "docs/research/M7B_GEOGRAPHIC_PREFLIGHT.json",
+      "bytes": 15878,
+      "sha256": "1c5bbd897aad99c5bad03939a7bf5b35a2cc45664da0934100260a7fdd4d0099"
+    },
+    {
+      "path": "docs/research/M7B_PRIOR_SMOOTHING_SELECTION.json",
+      "bytes": 6035,
+      "sha256": "8873204d152841f057ac56a151c0c55efb82ddf6ba3a51c401b9f7f4b58fcb07"
+    }
+  ],
+  "split_design": {
+    "unit": "bird",
+    "stratification": "capture-region identifier prefix",
+    "selection_features": [
+      "bird identifier",
+      "capture-region prefix"
+    ],
+    "tracking_labels_used": false,
+    "split_seed": 20260718
+  },
+  "split": {
+    "training_bird_ids": [
+      "LA-2024-34",
+      "LA-2024-35",
+      "LA-2024-37",
+      "LA-2024-38",
+      "LA-2024-39",
+      "LA-2024-43",
+      "LA-2024-44",
+      "LA-2024-45",
+      "LA-2024-46",
+      "LA-2024-47",
+      "LA-2024-52",
+      "LA-2024-54",
+      "LA-2024-55",
+      "LA-2024-56",
+      "LA-2024-60",
+      "LA-2024-61",
+      "LA-2024-64",
+      "LA-2024-65",
+      "WI-2023-01",
+      "WV-2023-11",
+      "WV-2024-27",
+      "WV-2024-29",
+      "WV-2024-30",
+      "WV-2024-31",
+      "WV-2024-32",
+      "WV-2024-33",
+      "WV-2024-34",
+      "WV-2024-35",
+      "WV-2024-36",
+      "WV-2024-37",
+      "WV-2024-39",
+      "WV-2024-41",
+      "WV-2024-42",
+      "WV-2024-44",
+      "WV-2024-46",
+      "WV-2024-48",
+      "WV-2024-51",
+      "WV-2024-53",
+      "WV-2024-54",
+      "WV-2024-58"
+    ],
+    "calibration_bird_ids": [
+      "LA-2024-49",
+      "LA-2024-53",
+      "LA-2024-59",
+      "LA-2024-66",
+      "WV-2024-28",
+      "WV-2024-38",
+      "WV-2024-47",
+      "WV-2024-49"
+    ],
+    "external_test_bird_ids": [
+      "LA-2024-50",
+      "LA-2024-51",
+      "LA-2024-58",
+      "LA-2024-62",
+      "WV-2024-40",
+      "WV-2024-50",
+      "WV-2024-52",
+      "WV-2024-55"
+    ],
+    "pairwise_overlap": []
+  },
+  "gap_design": {
+    "mask_seed": 20260719,
+    "gap_steps": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "gaps_per_bird_per_horizon": 1,
+    "right_anchor_excluded_from_scoring_prefix": true,
+    "teacher_forcing": "Only earlier hidden tokens required by the autoregressive factorization are supplied when scoring a multi-step gap."
+  },
+  "continuous_gap_masks": [
+    {
+      "bird_id": "LA-2024-50",
+      "gap_steps": 1,
+      "left_anchor_index": 8,
+      "first_hidden_index": 9,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-c2a2ca0441a8f555af91ac8a"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-50",
+      "gap_steps": 2,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 2,
+      "right_anchor_index": 3,
+      "hidden_event_ids": [
+        "dryad-9c007005a22f320c4421b3d8",
+        "dryad-2270a72761683945ffe03f6a"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-50",
+      "gap_steps": 4,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "dryad-797c46ee2b7bd92d7b2c89dd",
+        "dryad-86c32dd2dacd3f5c1cbac81e",
+        "dryad-c2a2ca0441a8f555af91ac8a",
+        "dryad-5ef16db99d64c1e2cb68d693"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-50",
+      "gap_steps": 8,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-2270a72761683945ffe03f6a",
+        "dryad-94a9d4b85ca3689d6d18732f",
+        "dryad-0fcc40c54e8d01f8cd6e068b",
+        "dryad-2b2d4e25450cc4fa7642a31a",
+        "dryad-7ad98f66ccfc497d47b324e7",
+        "dryad-797c46ee2b7bd92d7b2c89dd",
+        "dryad-86c32dd2dacd3f5c1cbac81e",
+        "dryad-c2a2ca0441a8f555af91ac8a"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-51",
+      "gap_steps": 1,
+      "left_anchor_index": 9,
+      "first_hidden_index": 10,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "dryad-a7884d2d971fe3440d466c88"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-51",
+      "gap_steps": 2,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "dryad-b6e1073bde9bb36c2ac8b716",
+        "dryad-9663f51af1fbcb5bb37110ee"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-51",
+      "gap_steps": 4,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 5,
+      "right_anchor_index": 6,
+      "hidden_event_ids": [
+        "dryad-eeac3d6e477e00b55ae088a1",
+        "dryad-a244765bfbb87a2066329c60",
+        "dryad-6099b4bd35456cee4774704a",
+        "dryad-19deb8520554481712838c62"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-51",
+      "gap_steps": 8,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 11,
+      "right_anchor_index": 12,
+      "hidden_event_ids": [
+        "dryad-6099b4bd35456cee4774704a",
+        "dryad-19deb8520554481712838c62",
+        "dryad-7f56a06eec5cd81a637d4e36",
+        "dryad-b6e1073bde9bb36c2ac8b716",
+        "dryad-9663f51af1fbcb5bb37110ee",
+        "dryad-091b6bb2be681edbfac606d2",
+        "dryad-a7884d2d971fe3440d466c88",
+        "dryad-abfd6ab47aa78454a3d2efd0"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-58",
+      "gap_steps": 1,
+      "left_anchor_index": 5,
+      "first_hidden_index": 6,
+      "last_hidden_index": 6,
+      "right_anchor_index": 7,
+      "hidden_event_ids": [
+        "dryad-00bb6aabf467acaffc702db6"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-58",
+      "gap_steps": 2,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "dryad-373957512f869763dff445a6",
+        "dryad-db7e1a3bead004327daf392b"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-58",
+      "gap_steps": 4,
+      "left_anchor_index": 5,
+      "first_hidden_index": 6,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-00bb6aabf467acaffc702db6",
+        "dryad-373957512f869763dff445a6",
+        "dryad-db7e1a3bead004327daf392b",
+        "dryad-862bb4784a0852ea96b5e60f"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-58",
+      "gap_steps": 8,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-6b7c63fba5f5a417021e2810",
+        "dryad-8c0cf68a340aea5bc799f230",
+        "dryad-ba54858b9323c1a706657c27",
+        "dryad-1fdd7b9768ef34940d2f3cbb",
+        "dryad-00bb6aabf467acaffc702db6",
+        "dryad-373957512f869763dff445a6",
+        "dryad-db7e1a3bead004327daf392b",
+        "dryad-862bb4784a0852ea96b5e60f"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-62",
+      "gap_steps": 1,
+      "left_anchor_index": 8,
+      "first_hidden_index": 9,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-f985ad0c4534e7b8a3a955c4"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-62",
+      "gap_steps": 2,
+      "left_anchor_index": 13,
+      "first_hidden_index": 14,
+      "last_hidden_index": 15,
+      "right_anchor_index": 16,
+      "hidden_event_ids": [
+        "dryad-93114ae8f8624cc79035ae0b",
+        "dryad-6132769b845805e0a307b640"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-62",
+      "gap_steps": 4,
+      "left_anchor_index": 11,
+      "first_hidden_index": 12,
+      "last_hidden_index": 15,
+      "right_anchor_index": 16,
+      "hidden_event_ids": [
+        "dryad-96afced3f37aa31c75bbb951",
+        "dryad-f8d8c37f4c886935e0d58eb0",
+        "dryad-93114ae8f8624cc79035ae0b",
+        "dryad-6132769b845805e0a307b640"
+      ]
+    },
+    {
+      "bird_id": "LA-2024-62",
+      "gap_steps": 8,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-9d9730e390976c728ab4ef6e",
+        "dryad-758e9490d67fc9915ae51d55",
+        "dryad-46e8735dcbc7f8bfca3ad185",
+        "dryad-24ed7845eed7f586c99567cb",
+        "dryad-338284f44f0e249afa75bb4b",
+        "dryad-42fb63f659a6beebcf548399",
+        "dryad-7b56d84d9de2311f6b832fb4",
+        "dryad-f985ad0c4534e7b8a3a955c4"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-40",
+      "gap_steps": 1,
+      "left_anchor_index": 8,
+      "first_hidden_index": 9,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-a0d3e5dbf93e75ee63c5b1be"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-40",
+      "gap_steps": 2,
+      "left_anchor_index": 5,
+      "first_hidden_index": 6,
+      "last_hidden_index": 7,
+      "right_anchor_index": 8,
+      "hidden_event_ids": [
+        "dryad-313dc83756acad444a6eb534",
+        "dryad-de2baaeb715df9dd0a9cc327"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-40",
+      "gap_steps": 4,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 7,
+      "right_anchor_index": 8,
+      "hidden_event_ids": [
+        "dryad-c868f662d1c3c447b61682dd",
+        "dryad-a281d250a69813ad57fa1c70",
+        "dryad-313dc83756acad444a6eb534",
+        "dryad-de2baaeb715df9dd0a9cc327"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-40",
+      "gap_steps": 8,
+      "left_anchor_index": 2,
+      "first_hidden_index": 3,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "dryad-5fb9cc0baa751ba7a2ec380d",
+        "dryad-c868f662d1c3c447b61682dd",
+        "dryad-a281d250a69813ad57fa1c70",
+        "dryad-313dc83756acad444a6eb534",
+        "dryad-de2baaeb715df9dd0a9cc327",
+        "dryad-8b723ca633564f71512af1c2",
+        "dryad-a0d3e5dbf93e75ee63c5b1be",
+        "dryad-7dbec25b1722442d93cc8dbb"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-50",
+      "gap_steps": 1,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "dryad-9dbf2a8031bb804bac233ed8"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-50",
+      "gap_steps": 2,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 3,
+      "right_anchor_index": 4,
+      "hidden_event_ids": [
+        "dryad-994928e36e471a57f7208870",
+        "dryad-b7876295631f12e4f200e4f6"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-50",
+      "gap_steps": 4,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "dryad-500a1307d4c268f95169983c",
+        "dryad-ebfbcd6a36148e68524a4e34",
+        "dryad-4c2b6487b0f2f83a0bc5e293",
+        "dryad-66b8ce943ea5eba353a67b19"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-50",
+      "gap_steps": 8,
+      "left_anchor_index": 2,
+      "first_hidden_index": 3,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "dryad-b7876295631f12e4f200e4f6",
+        "dryad-9dbf2a8031bb804bac233ed8",
+        "dryad-aa5e99762b04c947390453c6",
+        "dryad-2e23d0acba646713750c7bc4",
+        "dryad-500a1307d4c268f95169983c",
+        "dryad-ebfbcd6a36148e68524a4e34",
+        "dryad-4c2b6487b0f2f83a0bc5e293",
+        "dryad-66b8ce943ea5eba353a67b19"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-52",
+      "gap_steps": 1,
+      "left_anchor_index": 7,
+      "first_hidden_index": 8,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "dryad-e1341e5980590fc630c855c3"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-52",
+      "gap_steps": 2,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "dryad-cbf854a4b8bb3c6dec379e86",
+        "dryad-e1341e5980590fc630c855c3"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-52",
+      "gap_steps": 4,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 7,
+      "right_anchor_index": 8,
+      "hidden_event_ids": [
+        "dryad-739a2325ab386bd9c5f8ba81",
+        "dryad-436ec8c3233a2b8adaaca404",
+        "dryad-e65e6a794ee61ac0392659f7",
+        "dryad-cbf854a4b8bb3c6dec379e86"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-52",
+      "gap_steps": 8,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "dryad-34a78cb52ccd44ba05eb8946",
+        "dryad-35cd41fc47795351b8fb23bd",
+        "dryad-739a2325ab386bd9c5f8ba81",
+        "dryad-436ec8c3233a2b8adaaca404",
+        "dryad-e65e6a794ee61ac0392659f7",
+        "dryad-cbf854a4b8bb3c6dec379e86",
+        "dryad-e1341e5980590fc630c855c3",
+        "dryad-2855cb5eea6a1e04ace520b4"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-55",
+      "gap_steps": 1,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "dryad-aea7158d8ea924b46c0459c1"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-55",
+      "gap_steps": 2,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 5,
+      "right_anchor_index": 6,
+      "hidden_event_ids": [
+        "dryad-aea7158d8ea924b46c0459c1",
+        "dryad-57ba9d733a14ae6323dda5eb"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-55",
+      "gap_steps": 4,
+      "left_anchor_index": 7,
+      "first_hidden_index": 8,
+      "last_hidden_index": 11,
+      "right_anchor_index": 12,
+      "hidden_event_ids": [
+        "dryad-788ca329fbad835acfa5fb30",
+        "dryad-e1ff27cc3d65bbd68dea85af",
+        "dryad-a0852c560dff4ca82ce6fbc3",
+        "dryad-f080a9f83a5c4e2e3a80a6af"
+      ]
+    },
+    {
+      "bird_id": "WV-2024-55",
+      "gap_steps": 8,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 11,
+      "right_anchor_index": 12,
+      "hidden_event_ids": [
+        "dryad-aea7158d8ea924b46c0459c1",
+        "dryad-57ba9d733a14ae6323dda5eb",
+        "dryad-2476e66962d4b99d955cd23a",
+        "dryad-e954c959448f3247ef887c39",
+        "dryad-788ca329fbad835acfa5fb30",
+        "dryad-e1ff27cc3d65bbd68dea85af",
+        "dryad-a0852c560dff4ca82ce6fbc3",
+        "dryad-f080a9f83a5c4e2e3a80a6af"
+      ]
+    }
+  ],
+  "training_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "experiment_matrix": [
+    {
+      "training_seed": 42,
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 42,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "training_seed": 43,
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 43,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "training_seed": 44,
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 44,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "training_seed": 45,
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 45,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "training_seed": 46,
+      "model": "observation_only"
+    },
+    {
+      "training_seed": 46,
+      "model": "tracking_free_birdflow"
+    }
+  ],
+  "paired_initialization_rule": "For each seed, all shape-compatible control parameters are copied exactly into the treatment initialization before either model trains.",
+  "model_comparison": {
+    "control": "observation_only",
+    "treatment": "tracking_free_birdflow"
+  },
+  "analysis_rule": "Report paired seed and bird-bootstrap effects descriptively. The exposed external labels cannot tune checkpoints, temperatures, prior scale, smoothing, or any method choice.",
+  "confirmatory_success_rule": null,
+  "inference_boundary": "M7b is a posthoc engineering regression on already exposed external birds. It may compare implementations descriptively but cannot establish a new confirmatory BirdFlow effect.",
+  "scope_limit": "The Dryad flight-altitude analysis subset is not a complete unbiased telemetry stream; inference is limited to its observed migration sampling."
+}

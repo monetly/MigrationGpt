@@ -1,0 +1,181 @@
+{
+  "schema_version": 1,
+  "milestone": "M7b",
+  "created_at": "2026-07-18T08:10:25.669958+00:00",
+  "status": "PASS_DEVELOPMENT_ONLY_SMOOTHING_SELECTION",
+  "confirmatory_use_allowed": false,
+  "ready_for_geographic_preflight": true,
+  "selection_policy": "smallest candidate greater than or equal to the maximum exact-zero target rate across training and calibration roles",
+  "selection_roles": [
+    "training",
+    "calibration"
+  ],
+  "external_test_labels_used": false,
+  "development_birds": 48,
+  "development_rows": 731,
+  "raw_exact_zero_target_rates": {
+    "training": 0.01929824561403509,
+    "calibration": 0.04424778761061947
+  },
+  "maximum_raw_exact_zero_target_rate": 0.04424778761061947,
+  "background_mixture_candidates": [
+    0.01,
+    0.02,
+    0.05,
+    0.1,
+    0.2
+  ],
+  "selected_uniform_background_mixture": 0.05,
+  "minimum_probability_floor": 0.0001953125,
+  "fusion": {
+    "policy": "Use the architecture default weak log-prior scale, reduced only if required by the predeclared maximum relative logit range.",
+    "base_scale": 0.04858735157374206,
+    "selected_fixed_scale": 0.04858735157374206,
+    "maximum_allowed_logit_range": 0.5,
+    "actual_maximum_logit_range": 0.4124979660510951
+  },
+  "raw_support_by_role": {
+    "training": {
+      "transitions": 570,
+      "unique_target_codes": 50,
+      "coarse_prior_target_probability": {
+        "count": 570,
+        "exact_zero_count": 11,
+        "at_or_below_1e-12_count": 11,
+        "below_1e-6_count": 11,
+        "minimum": 0.0,
+        "median": 0.42452962696552277,
+        "mean": 0.33540695701522694,
+        "maximum": 0.5448047518730164,
+        "clipped_nll_mean": 2.176315129903263
+      },
+      "abundance_target_probability": {
+        "count": 570,
+        "exact_zero_count": 11,
+        "at_or_below_1e-12_count": 11,
+        "below_1e-6_count": 11,
+        "minimum": 0.0,
+        "median": 0.006192381493747234,
+        "mean": 0.011602198606075682,
+        "maximum": 0.10182660818099976,
+        "clipped_nll_mean": 5.78813012051661
+      },
+      "prior_top1_accuracy": 0.7947368421052632
+    },
+    "calibration": {
+      "transitions": 113,
+      "unique_target_codes": 18,
+      "coarse_prior_target_probability": {
+        "count": 113,
+        "exact_zero_count": 5,
+        "at_or_below_1e-12_count": 5,
+        "below_1e-6_count": 5,
+        "minimum": 0.0,
+        "median": 0.4218035340309143,
+        "mean": 0.31453947978202773,
+        "maximum": 0.5142619609832764,
+        "clipped_nll_mean": 2.9494526022768244
+      },
+      "abundance_target_probability": {
+        "count": 113,
+        "exact_zero_count": 5,
+        "at_or_below_1e-12_count": 5,
+        "below_1e-6_count": 5,
+        "minimum": 0.0,
+        "median": 0.006749732419848442,
+        "mean": 0.012292018498647543,
+        "maximum": 0.055744901299476624,
+        "clipped_nll_mean": 6.236920960512056
+      },
+      "prior_top1_accuracy": 0.7522123893805309
+    }
+  },
+  "smoothed_support_by_role": {
+    "training": {
+      "transitions": 570,
+      "unique_target_codes": 50,
+      "coarse_prior_target_probability": {
+        "count": 570,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531248835846782,
+        "median": 0.4034983813762665,
+        "mean": 0.3188319131721775,
+        "maximum": 0.5177597403526306,
+        "clipped_nll_mean": 1.8356056985483604
+      },
+      "abundance_target_probability": {
+        "count": 570,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531248835846782,
+        "median": 0.006078074686229229,
+        "mean": 0.011217401133239546,
+        "maximum": 0.09693058580160141,
+        "clipped_nll_mean": 5.253110608865909
+      },
+      "prior_top1_accuracy": 0.7947368421052632
+    },
+    "calibration": {
+      "transitions": 113,
+      "unique_target_codes": 18,
+      "coarse_prior_target_probability": {
+        "count": 113,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531250291038305,
+        "median": 0.4009086787700653,
+        "mean": 0.29900781572211754,
+        "maximum": 0.4887441396713257,
+        "clipped_nll_mean": 2.107109113104302
+      },
+      "abundance_target_probability": {
+        "count": 113,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531250291038305,
+        "median": 0.006607557646930218,
+        "mean": 0.011872730139319464,
+        "maximum": 0.053152963519096375,
+        "clipped_nll_mean": 5.226052320122876
+      },
+      "prior_top1_accuracy": 0.7522123893805309
+    }
+  },
+  "support_gate_zero_counts": {
+    "training": 0,
+    "calibration": 0
+  },
+  "inference_boundary": "Only training and calibration birds may determine the background mixture and log-prior scale. External-test birds are not loaded into the selection frame, and M7b remains posthoc engineering evidence.",
+  "inputs": [
+    {
+      "path": "configs/m7b_prior_smoothing.json",
+      "bytes": 1155,
+      "sha256": "899588ee4357f5e640e5f79c5ee754c81b4a36dc2426a0be4599563b1101f963"
+    },
+    {
+      "path": "docs/research/M7_TOKEN_BENCHMARK.json",
+      "bytes": 17475,
+      "sha256": "fa09b236029a441560d0ca1a1b5e05a9a250a2063b2847c4e5beb50b8ac9d4df"
+    },
+    {
+      "path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+      "bytes": 29962,
+      "sha256": "0395b352081459c571849eb9444b13f4ecc0660b7e771eb5ba3cc7897745a740"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_prior.npz",
+      "bytes": 1372910,
+      "sha256": "bf105fca8ea691824b3c392e7e24d02159e27fc1439e10af1fd397e7bbdc6fb7"
+    }
+  ],
+  "output_prior": {
+    "path": "data/derived/birdflow_loo_geographic_s1_prior_smoothed.npz",
+    "bytes": 1352312,
+    "sha256": "ab48a01f37751daa7788b4a7f9b0535bce9b926bcc058f298db3e7f955cc317a"
+  }
+}

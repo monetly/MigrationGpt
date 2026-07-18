@@ -1,0 +1,435 @@
+{
+  "schema_version": 1,
+  "milestone": "M7b",
+  "created_at": "2026-07-18T08:10:41.120700+00:00",
+  "status": "PASS_GEOGRAPHIC_PREFLIGHT_READY_FOR_EXPLORATORY_TRAINING",
+  "ready_for_predictor_training": true,
+  "confirmatory_use_allowed": false,
+  "tokenizer_contract_passed": true,
+  "prior_support_gate_passed": true,
+  "prior_support_gate_zero_counts": {
+    "training": 0,
+    "calibration": 0
+  },
+  "tokenizer_checks": {
+    "coordinate_rows": 731,
+    "stored_vs_direct_s1_mismatches": 0,
+    "stored_vs_direct_s2_mismatches": 0,
+    "tracking_vs_birdflow_projection_s1_mismatches": 0,
+    "decode_encode_round_trip_mismatches": 0,
+    "source_outside_encoded_cell": 0,
+    "decoded_center_outside_encoded_cell": 0,
+    "cell_error_bound_violations": 0,
+    "unique_s1_codes": 56,
+    "unique_s2_codes": 93,
+    "reconstruction_error_km": {
+      "mean": 5.326516461027872,
+      "p95": 8.18269369383021,
+      "maximum": 9.466532736656252
+    },
+    "represented_cell_center_error_bound_km": {
+      "mean": 9.852168183755673,
+      "p95": 10.237507033764324,
+      "maximum": 10.241992655330687
+    },
+    "represented_cell_diameter_km": {
+      "mean": 19.701998816107345,
+      "p95": 20.472288323590757,
+      "maximum": 20.4819406909115
+    }
+  },
+  "tokenizer_domain_contract": {
+    "schema_version": 1,
+    "created_at": "2026-07-18T06:38:37.815033+00:00",
+    "status": "PASS_STRICT_GEOGRAPHIC_TOKENIZER_CONTRACT",
+    "method": "deterministic_equal_area_hierarchical_grid",
+    "scientific_role": "The tokenizer domain is derived only from the tracking-free BirdFlow grid. No individual tracking coordinate fits its boundaries.",
+    "contract": {
+      "location_only": true,
+      "out_of_domain_policy": "error",
+      "decoded_location": "represented_cell_center",
+      "round_trip_ids_exact": true,
+      "only_reconstruction_error": "quantization within the fine cell represented by the complete (S1, S2) token pair"
+    },
+    "grid": {
+      "latitude_parameterization": "sin(latitude)",
+      "latitude_min_degrees": 26.428720161529956,
+      "latitude_max_degrees": 53.5186027049995,
+      "longitude_min_degrees": -103.73798872262995,
+      "longitude_max_degrees": -56.45213622185972,
+      "coarse_bins_per_axis": 16,
+      "fine_bins_per_coarse_axis": 16,
+      "final_bins_per_axis": 256,
+      "representable_joint_cells": 65536,
+      "domain_padding_fraction": 0.05
+    },
+    "domain_contract_metrics": {
+      "coordinates": 285,
+      "unique_s1_codes": 148,
+      "unique_joint_s1_s2_cells": 285,
+      "round_trip_mismatches": 0,
+      "source_outside_encoded_cell": 0,
+      "decoded_center_outside_encoded_cell": 0,
+      "cell_error_bound_violations": 0,
+      "reconstruction_error_km": {
+        "mean": 5.145485718501378,
+        "p95": 8.16383528443477,
+        "maximum": 9.469663478729093
+      },
+      "represented_cell_center_error_bound_km": {
+        "minimum": 9.578369251684428,
+        "median": 9.748886281633865,
+        "maximum": 10.411714316954043
+      },
+      "represented_cell_diameter_km": {
+        "minimum": 19.156402148780252,
+        "median": 19.495028539090324,
+        "maximum": 20.82025794804268
+      }
+    },
+    "full_vocabulary_contract_metrics": {
+      "represented_s1_s2_cells": 65536,
+      "round_trip_mismatches": 0,
+      "decoded_centers_outside_cell": 0,
+      "fine_cell_area_km2": 183.48399461987597,
+      "coarse_s1_cell_area_km2": 46971.90262268825,
+      "fine_cell_center_error_bound_km": {
+        "minimum": 9.578334325545043,
+        "median": 9.849697110980955,
+        "maximum": 10.461308887053805
+      },
+      "fine_cell_diameter_km": {
+        "minimum": 19.156402148780252,
+        "median": 19.696660847548724,
+        "maximum": 20.919245093893483
+      }
+    },
+    "input": {
+      "path": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll_portable.npz",
+      "bytes": 4920623,
+      "sha256": "bf598b435ef37d0e53b09f35f86b3f8a2b08eacaf4039e43c490f7902ba44dea"
+    },
+    "artifacts": [
+      {
+        "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer_config.json",
+        "bytes": 983,
+        "sha256": "bec527d5c91dbf8532d5df06c2f6afab9bb867889c46eba192c5ba34abdc55ef"
+      },
+      {
+        "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer.pt",
+        "bytes": 2208,
+        "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+      }
+    ],
+    "arguments": {
+      "domain_archive_path": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll_portable.npz",
+      "output_dir": "results/paper/m7a/amewoo_geographic_tokenizer",
+      "latitude_array": "latitude",
+      "longitude_array": "longitude",
+      "padding_fraction": 0.05
+    }
+  },
+  "all_adjacent_transitions_by_role": {
+    "training": {
+      "transitions": 570,
+      "unique_target_codes": 50,
+      "coarse_prior_target_probability": {
+        "count": 570,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531248835846782,
+        "median": 0.4034983813762665,
+        "mean": 0.3188319131721775,
+        "maximum": 0.5177597403526306,
+        "clipped_nll_mean": 1.8356056985483604
+      },
+      "abundance_target_probability": {
+        "count": 570,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531248835846782,
+        "median": 0.006078074686229229,
+        "mean": 0.011217401133239546,
+        "maximum": 0.09693058580160141,
+        "clipped_nll_mean": 5.253110608865909
+      },
+      "prior_top1_accuracy": 0.7947368421052632
+    },
+    "calibration": {
+      "transitions": 113,
+      "unique_target_codes": 18,
+      "coarse_prior_target_probability": {
+        "count": 113,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531250291038305,
+        "median": 0.4009086787700653,
+        "mean": 0.29900781572211754,
+        "maximum": 0.4887441396713257,
+        "clipped_nll_mean": 2.107109113104302
+      },
+      "abundance_target_probability": {
+        "count": 113,
+        "exact_zero_count": 0,
+        "at_or_below_1e-12_count": 0,
+        "below_1e-6_count": 0,
+        "minimum": 0.00019531250291038305,
+        "median": 0.006607557646930218,
+        "mean": 0.011872730139319464,
+        "maximum": 0.053152963519096375,
+        "clipped_nll_mean": 5.226052320122876
+      },
+      "prior_top1_accuracy": 0.7522123893805309
+    }
+  },
+  "frozen_external_gap_transitions_posthoc": null,
+  "external_test_labels_scored": false,
+  "audit_split_keys": [
+    "training_bird_ids",
+    "calibration_bird_ids"
+  ],
+  "interpretation": "The strict coordinate-only S1/S2 interface is validated independently of trajectory history. Any remaining zero prior targets are a BirdFlow support/fusion issue, not a geographic tokenizer mismatch.",
+  "required_next_action": "Freeze the exploratory predictor configuration before training.",
+  "inputs": [
+    {
+      "path": "configs/m7b_geographic_preflight.json",
+      "bytes": 1684,
+      "sha256": "944a808ad5b1b983502491a0d82e90d344ab40c5607013373d675e4462eccd79"
+    },
+    {
+      "path": "docs/research/M7_TOKEN_BENCHMARK.json",
+      "bytes": 17475,
+      "sha256": "fa09b236029a441560d0ca1a1b5e05a9a250a2063b2847c4e5beb50b8ac9d4df"
+    },
+    {
+      "path": "data/derived/m7_independent_amewoo_weekly.parquet",
+      "bytes": 25902,
+      "sha256": "ea142d08c30d82978b9a9e2926eb4751d985a71203d2e113b2dde94b1a6a63d3"
+    },
+    {
+      "path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+      "bytes": 29962,
+      "sha256": "0395b352081459c571849eb9444b13f4ecc0660b7e771eb5ba3cc7897745a740"
+    },
+    {
+      "path": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll_portable.npz",
+      "bytes": 4920623,
+      "sha256": "bf598b435ef37d0e53b09f35f86b3f8a2b08eacaf4039e43c490f7902ba44dea"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_prior_smoothed.npz",
+      "bytes": 1352312,
+      "sha256": "ab48a01f37751daa7788b4a7f9b0535bce9b926bcc058f298db3e7f955cc317a"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_projection.provenance.json",
+      "bytes": 3838,
+      "sha256": "308d7170e7e69ddb18288fa6ad147cbbefbe1d208f39420b526fc95a0c70b4eb"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/geographic_tokenizer_contract.json",
+      "bytes": 3297,
+      "sha256": "fb2568246656765fd97979a3b22bded77082cee22ceb6e65f5503d47c968396e"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 983,
+      "sha256": "bec527d5c91dbf8532d5df06c2f6afab9bb867889c46eba192c5ba34abdc55ef"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    },
+    {
+      "path": "docs/research/M7B_PRIOR_SMOOTHING_SELECTION.json",
+      "bytes": 6035,
+      "sha256": "8873204d152841f057ac56a151c0c55efb82ddf6ba3a51c401b9f7f4b58fcb07"
+    }
+  ],
+  "inference_boundary": "M7b smoothing and preflight use only training/calibration birds. The eight exposed M7 external-test birds are not scored and M7b cannot support a new confirmatory claim.",
+  "prior_smoothing_selection": {
+    "schema_version": 1,
+    "milestone": "M7b",
+    "created_at": "2026-07-18T08:10:25.669958+00:00",
+    "status": "PASS_DEVELOPMENT_ONLY_SMOOTHING_SELECTION",
+    "confirmatory_use_allowed": false,
+    "ready_for_geographic_preflight": true,
+    "selection_policy": "smallest candidate greater than or equal to the maximum exact-zero target rate across training and calibration roles",
+    "selection_roles": [
+      "training",
+      "calibration"
+    ],
+    "external_test_labels_used": false,
+    "development_birds": 48,
+    "development_rows": 731,
+    "raw_exact_zero_target_rates": {
+      "training": 0.01929824561403509,
+      "calibration": 0.04424778761061947
+    },
+    "maximum_raw_exact_zero_target_rate": 0.04424778761061947,
+    "background_mixture_candidates": [
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "selected_uniform_background_mixture": 0.05,
+    "minimum_probability_floor": 0.0001953125,
+    "fusion": {
+      "policy": "Use the architecture default weak log-prior scale, reduced only if required by the predeclared maximum relative logit range.",
+      "base_scale": 0.04858735157374206,
+      "selected_fixed_scale": 0.04858735157374206,
+      "maximum_allowed_logit_range": 0.5,
+      "actual_maximum_logit_range": 0.4124979660510951
+    },
+    "raw_support_by_role": {
+      "training": {
+        "transitions": 570,
+        "unique_target_codes": 50,
+        "coarse_prior_target_probability": {
+          "count": 570,
+          "exact_zero_count": 11,
+          "at_or_below_1e-12_count": 11,
+          "below_1e-6_count": 11,
+          "minimum": 0.0,
+          "median": 0.42452962696552277,
+          "mean": 0.33540695701522694,
+          "maximum": 0.5448047518730164,
+          "clipped_nll_mean": 2.176315129903263
+        },
+        "abundance_target_probability": {
+          "count": 570,
+          "exact_zero_count": 11,
+          "at_or_below_1e-12_count": 11,
+          "below_1e-6_count": 11,
+          "minimum": 0.0,
+          "median": 0.006192381493747234,
+          "mean": 0.011602198606075682,
+          "maximum": 0.10182660818099976,
+          "clipped_nll_mean": 5.78813012051661
+        },
+        "prior_top1_accuracy": 0.7947368421052632
+      },
+      "calibration": {
+        "transitions": 113,
+        "unique_target_codes": 18,
+        "coarse_prior_target_probability": {
+          "count": 113,
+          "exact_zero_count": 5,
+          "at_or_below_1e-12_count": 5,
+          "below_1e-6_count": 5,
+          "minimum": 0.0,
+          "median": 0.4218035340309143,
+          "mean": 0.31453947978202773,
+          "maximum": 0.5142619609832764,
+          "clipped_nll_mean": 2.9494526022768244
+        },
+        "abundance_target_probability": {
+          "count": 113,
+          "exact_zero_count": 5,
+          "at_or_below_1e-12_count": 5,
+          "below_1e-6_count": 5,
+          "minimum": 0.0,
+          "median": 0.006749732419848442,
+          "mean": 0.012292018498647543,
+          "maximum": 0.055744901299476624,
+          "clipped_nll_mean": 6.236920960512056
+        },
+        "prior_top1_accuracy": 0.7522123893805309
+      }
+    },
+    "smoothed_support_by_role": {
+      "training": {
+        "transitions": 570,
+        "unique_target_codes": 50,
+        "coarse_prior_target_probability": {
+          "count": 570,
+          "exact_zero_count": 0,
+          "at_or_below_1e-12_count": 0,
+          "below_1e-6_count": 0,
+          "minimum": 0.00019531248835846782,
+          "median": 0.4034983813762665,
+          "mean": 0.3188319131721775,
+          "maximum": 0.5177597403526306,
+          "clipped_nll_mean": 1.8356056985483604
+        },
+        "abundance_target_probability": {
+          "count": 570,
+          "exact_zero_count": 0,
+          "at_or_below_1e-12_count": 0,
+          "below_1e-6_count": 0,
+          "minimum": 0.00019531248835846782,
+          "median": 0.006078074686229229,
+          "mean": 0.011217401133239546,
+          "maximum": 0.09693058580160141,
+          "clipped_nll_mean": 5.253110608865909
+        },
+        "prior_top1_accuracy": 0.7947368421052632
+      },
+      "calibration": {
+        "transitions": 113,
+        "unique_target_codes": 18,
+        "coarse_prior_target_probability": {
+          "count": 113,
+          "exact_zero_count": 0,
+          "at_or_below_1e-12_count": 0,
+          "below_1e-6_count": 0,
+          "minimum": 0.00019531250291038305,
+          "median": 0.4009086787700653,
+          "mean": 0.29900781572211754,
+          "maximum": 0.4887441396713257,
+          "clipped_nll_mean": 2.107109113104302
+        },
+        "abundance_target_probability": {
+          "count": 113,
+          "exact_zero_count": 0,
+          "at_or_below_1e-12_count": 0,
+          "below_1e-6_count": 0,
+          "minimum": 0.00019531250291038305,
+          "median": 0.006607557646930218,
+          "mean": 0.011872730139319464,
+          "maximum": 0.053152963519096375,
+          "clipped_nll_mean": 5.226052320122876
+        },
+        "prior_top1_accuracy": 0.7522123893805309
+      }
+    },
+    "support_gate_zero_counts": {
+      "training": 0,
+      "calibration": 0
+    },
+    "inference_boundary": "Only training and calibration birds may determine the background mixture and log-prior scale. External-test birds are not loaded into the selection frame, and M7b remains posthoc engineering evidence.",
+    "inputs": [
+      {
+        "path": "configs/m7b_prior_smoothing.json",
+        "bytes": 1155,
+        "sha256": "899588ee4357f5e640e5f79c5ee754c81b4a36dc2426a0be4599563b1101f963"
+      },
+      {
+        "path": "docs/research/M7_TOKEN_BENCHMARK.json",
+        "bytes": 17475,
+        "sha256": "fa09b236029a441560d0ca1a1b5e05a9a250a2063b2847c4e5beb50b8ac9d4df"
+      },
+      {
+        "path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+        "bytes": 29962,
+        "sha256": "0395b352081459c571849eb9444b13f4ecc0660b7e771eb5ba3cc7897745a740"
+      },
+      {
+        "path": "data/derived/birdflow_loo_geographic_s1_prior.npz",
+        "bytes": 1372910,
+        "sha256": "bf105fca8ea691824b3c392e7e24d02159e27fc1439e10af1fd397e7bbdc6fb7"
+      }
+    ],
+    "output_prior": {
+      "path": "data/derived/birdflow_loo_geographic_s1_prior_smoothed.npz",
+      "bytes": 1352312,
+      "sha256": "ab48a01f37751daa7788b4a7f9b0535bce9b926bcc058f298db3e7f955cc317a"
+    }
+  }
+}
