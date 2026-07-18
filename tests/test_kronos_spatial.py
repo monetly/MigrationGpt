@@ -9,6 +9,7 @@ import polars as pl
 import torch
 
 from src.models.kronos_spatial import (
+    EARTH_RADIUS_KM,
     KronosSpatialTokenizer,
     KronosSpatialTokenizerConfig,
     binary_to_subtoken_ids,
@@ -323,6 +324,78 @@ class KronosTokenizerTests(unittest.TestCase):
             complete["spatial_fine_id"][5],
             isolated["spatial_fine_id"][0],
         )
+
+    def test_hierarchical_grid_latlon_round_trip_stays_in_same_cell(self) -> None:
+        model = self._grid_model()
+        latitude = torch.tensor([[20.0, 31.25, 45.5, 60.0]])
+        longitude = torch.tensor([[-120.0, -101.75, -79.25, -60.0]])
+
+        coarse_ids, fine_ids = model.encode_latlon(latitude, longitude)
+        decoded_latitude, decoded_longitude = model.decode_latlon(
+            coarse_ids, fine_ids
+        )
+        recovered = model.encode_latlon(decoded_latitude, decoded_longitude)
+        self.assertTrue(torch.equal(recovered[0], coarse_ids))
+        self.assertTrue(torch.equal(recovered[1], fine_ids))
+
+        lat_lo, lat_hi, lon_lo, lon_hi = model.geographic_cell_bounds(
+            coarse_ids, fine_ids
+        )
+        for values in (latitude, decoded_latitude):
+            self.assertTrue(torch.all(values >= lat_lo - 1e-5))
+            self.assertTrue(torch.all(values <= lat_hi + 1e-5))
+        for values in (longitude, decoded_longitude):
+            self.assertTrue(torch.all(values >= lon_lo - 1e-5))
+            self.assertTrue(torch.all(values <= lon_hi + 1e-5))
+
+        source_sphere = latlon_to_unit_sphere(
+            latitude.double(), longitude.double()
+        )
+        decoded_sphere = latlon_to_unit_sphere(
+            decoded_latitude.double(), decoded_longitude.double()
+        )
+        error_km = (
+            torch.acos(
+                (source_sphere * decoded_sphere).sum(dim=-1).clamp(-1.0, 1.0)
+            )
+            * EARTH_RADIUS_KM
+        )
+        center_error_bound_km = model.geographic_cell_center_error_bound_km(
+            coarse_ids, fine_ids
+        )
+        self.assertTrue(torch.all(error_km <= center_error_bound_km + 1e-5))
+
+    def test_hierarchical_grid_refuses_out_of_domain_coordinates(self) -> None:
+        model = self._grid_model()
+        with self.assertRaisesRegex(ValueError, "refuses to clip"):
+            model.encode_latlon(torch.tensor([19.9]), torch.tensor([-100.0]))
+        with self.assertRaisesRegex(ValueError, "refuses to clip"):
+            model.encode_latlon(torch.tensor([30.0]), torch.tensor([-59.9]))
+        with self.assertRaisesRegex(ValueError, "refuses to clip"):
+            model.encode_latlon(
+                torch.tensor([19.99999], dtype=torch.float64),
+                torch.tensor([-100.0], dtype=torch.float64),
+            )
+
+        features = torch.zeros(1, 1, model.config.input_dim)
+        features[..., :3] = latlon_to_unit_sphere(
+            torch.tensor([[19.99999]]), torch.tensor([[-100.0]])
+        )
+        with self.assertRaisesRegex(ValueError, "refuses to clip"):
+            model.encode(features)
+
+    def test_hierarchical_grid_ignores_invalid_padded_coordinates(self) -> None:
+        model = self._grid_model()
+        features = torch.zeros(1, 2, model.config.input_dim)
+        features[0, 0, :3] = latlon_to_unit_sphere(
+            torch.tensor(30.0), torch.tensor(-100.0)
+        )
+        coarse_ids, fine_ids = model.encode(
+            features,
+            padding_mask=torch.tensor([[False, True]]),
+        )
+        self.assertTrue(coarse_ids[0, 0] >= 0)
+        self.assertTrue(fine_ids[0, 0] >= 0)
 
     def test_bird_level_split_has_no_window_leakage(self) -> None:
         frames = [

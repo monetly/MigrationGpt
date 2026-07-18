@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "milestone": "M7a",
+  "created_at": "2026-07-18T06:38:51.127012+00:00",
+  "status": "PASS_TOKENIZER_BLOCKED_PRIOR_SUPPORT_REMEDIATION",
+  "gates": {
+    "strict_geographic_tokenizer": "PASS_STRICT_GEOGRAPHIC_TOKENIZER_CONTRACT",
+    "tracking_birdflow_token_interface": "PASS",
+    "prior_support": "BLOCKED",
+    "ready_for_predictor_training": false,
+    "confirmatory_use_allowed": false
+  },
+  "grid": {
+    "latitude_parameterization": "sin(latitude)",
+    "latitude_min_degrees": 26.428720161529956,
+    "latitude_max_degrees": 53.5186027049995,
+    "longitude_min_degrees": -103.73798872262995,
+    "longitude_max_degrees": -56.45213622185972,
+    "coarse_bins_per_axis": 16,
+    "fine_bins_per_coarse_axis": 16,
+    "final_bins_per_axis": 256,
+    "representable_joint_cells": 65536,
+    "domain_padding_fraction": 0.05
+  },
+  "full_vocabulary_contract_metrics": {
+    "represented_s1_s2_cells": 65536,
+    "round_trip_mismatches": 0,
+    "decoded_centers_outside_cell": 0,
+    "fine_cell_area_km2": 183.48399461987597,
+    "coarse_s1_cell_area_km2": 46971.90262268825,
+    "fine_cell_center_error_bound_km": {
+      "minimum": 9.578334325545043,
+      "median": 9.849697110980955,
+      "maximum": 10.461308887053805
+    },
+    "fine_cell_diameter_km": {
+      "minimum": 19.156402148780252,
+      "median": 19.696660847548724,
+      "maximum": 20.919245093893483
+    }
+  },
+  "tracked_inputs_and_reports": [
+    {
+      "path": "configs/m7a_geographic_preflight.json",
+      "bytes": 1451,
+      "sha256": "760a66f7416dc3dfc3cd16d9c2b78d554981deaa25ffa6e5ec27b3897abda9bf"
+    },
+    {
+      "path": "docs/research/M7A_GEOGRAPHIC_PREFLIGHT.json",
+      "bytes": 10867,
+      "sha256": "e9b3fa4eccb94d5b3296a5c616fdccd8c763987a15859709f6674aba39a6d408"
+    },
+    {
+      "path": "docs/research/M7A_GEOGRAPHIC_TOKENIZER_PROTOCOL.md",
+      "bytes": 5582,
+      "sha256": "02b2457925135e9f7e0954aec823761c574cb0db973035c827ddd3e03a6ae583"
+    },
+    {
+      "path": "scripts/audit_m7a_geographic_preflight.py",
+      "bytes": 10263,
+      "sha256": "50afea518917a32e034c07c0706eb46c85f195bedb1bfccc9c37a909255ac003"
+    },
+    {
+      "path": "scripts/build_geographic_grid_tokenizer.py",
+      "bytes": 12797,
+      "sha256": "504fddddc004b72c55e94d5f2358e81583fbee8b3a1c32c130c453b08aedfe78"
+    },
+    {
+      "path": "scripts/build_m7a_artifact_manifest.py",
+      "bytes": 4387,
+      "sha256": "c4841da8c4d0681d31ad30e7e2354a4e61895eaf3ff2cad0a532ef60ef7cab34"
+    },
+    {
+      "path": "scripts/encode_kronos_spatial.py",
+      "bytes": 7624,
+      "sha256": "bcb8f904961ffe63354dc2eb72c5861029ddeac1b576b74188e8b73c58f5b4b3"
+    },
+    {
+      "path": "scripts/prepare_birdflow_prior.py",
+      "bytes": 6569,
+      "sha256": "6943bb6443977dd7185866d0d862ab5c9f2672ea80bb24fbd47151a5efcf3241"
+    },
+    {
+      "path": "scripts/project_birdflow_to_s1.py",
+      "bytes": 38882,
+      "sha256": "543dd444ae2858a71cd61116a1fe1ee473126c993c495ab4bfbfb8ec30bda02c"
+    },
+    {
+      "path": "src/models/kronos_spatial.py",
+      "bytes": 53064,
+      "sha256": "dfa5f0acf4ed9124a3876a02596af1d08024c3cdd4238f44f5363b3a66d1d04a"
+    },
+    {
+      "path": "tests/test_kronos_spatial.py",
+      "bytes": 16960,
+      "sha256": "ae507472c4150dd047f0c7dd565b28f5eba633558e6d4b986fd7a72f54ae7515"
+    }
+  ],
+  "frozen_workspace_artifacts": [
+    {
+      "path": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll_portable.npz",
+      "bytes": 4920623,
+      "sha256": "bf598b435ef37d0e53b09f35f86b3f8a2b08eacaf4039e43c490f7902ba44dea"
+    },
+    {
+      "path": "data/derived/m7_independent_amewoo_weekly.parquet",
+      "bytes": 25902,
+      "sha256": "ea142d08c30d82978b9a9e2926eb4751d985a71203d2e113b2dde94b1a6a63d3"
+    },
+    {
+      "path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+      "bytes": 29962,
+      "sha256": "0395b352081459c571849eb9444b13f4ecc0660b7e771eb5ba3cc7897745a740"
+    },
+    {
+      "path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet.stats.json",
+      "bytes": 2241,
+      "sha256": "538c854ad3a4f5e56795d72b9b937fc46b9de2d7a06854b974912bf1b273657b"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_abundance.parquet",
+      "bytes": 32799,
+      "sha256": "8225c63799e61ca4a664896f7df83da956c155d7d627f73049a5e92871ce54fe"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_transitions.parquet",
+      "bytes": 1503723,
+      "sha256": "fdc8f3e2691e2590b81fca94eddcbe57a62240c679720f408cf96db0e9dfc09f"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_projection.provenance.json",
+      "bytes": 3838,
+      "sha256": "308d7170e7e69ddb18288fa6ad147cbbefbe1d208f39420b526fc95a0c70b4eb"
+    },
+    {
+      "path": "data/derived/birdflow_loo_geographic_s1_prior.npz",
+      "bytes": 1372910,
+      "sha256": "bf105fca8ea691824b3c392e7e24d02159e27fc1439e10af1fd397e7bbdc6fb7"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/geographic_tokenizer_contract.json",
+      "bytes": 3297,
+      "sha256": "fb2568246656765fd97979a3b22bded77082cee22ceb6e65f5503d47c968396e"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 983,
+      "sha256": "bec527d5c91dbf8532d5df06c2f6afab9bb867889c46eba192c5ba34abdc55ef"
+    },
+    {
+      "path": "results/paper/m7a/amewoo_geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  ],
+  "next_step": "Specify nonzero prior smoothing and fusion strength using training and calibration birds only, rerun this preflight, and keep the exposed M7 external birds out of confirmatory method selection."
+}

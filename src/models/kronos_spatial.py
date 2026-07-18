@@ -628,18 +628,70 @@ class KronosSpatialTokenizer(nn.Module):
     def _encode_hierarchical_grid(
         self,
         features: Tensor,
+        padding_mask: Tensor | None = None,
     ) -> tuple[Tensor, Tensor]:
-        """Map current sphere coordinates to coarse and residual grid IDs."""
+        """Map coordinates to grid IDs without silently clipping valid rows."""
         if features.ndim != 3:
             raise ValueError("features must have shape [batch, time, feature]")
         if features.shape[-1] != self.config.input_dim:
             raise ValueError(
                 f"expected {self.config.input_dim} features, got {features.shape[-1]}"
             )
-        sphere = F.normalize(features.float()[..., :3], p=2, dim=-1, eps=1e-6)
-        latitude_coordinate = sphere[..., 2]
+        if padding_mask is not None and padding_mask.shape != features.shape[:2]:
+            raise ValueError("padding_mask must have shape [batch, time]")
+
+        raw_sphere = features.float()[..., :3]
+        valid = (
+            torch.ones(features.shape[:2], dtype=torch.bool, device=features.device)
+            if padding_mask is None
+            else ~padding_mask.bool()
+        )
+        invalid_coordinate = (~torch.isfinite(raw_sphere).all(dim=-1)) | (
+            raw_sphere.norm(dim=-1) <= 1e-6
+        )
+        if torch.any(invalid_coordinate & valid):
+            count = int((invalid_coordinate & valid).sum().item())
+            raise ValueError(
+                f"hierarchical geographic tokenizer received {count} invalid "
+                "unit-sphere coordinates"
+            )
+
+        sphere = F.normalize(raw_sphere, p=2, dim=-1, eps=1e-6)
+        latitude_coordinate = sphere[..., 2].clamp(-1.0, 1.0)
+        latitude = torch.rad2deg(torch.asin(latitude_coordinate))
         longitude = torch.rad2deg(torch.atan2(sphere[..., 1], sphere[..., 0]))
 
+        outside = (
+            (latitude < self.config.grid_latitude_min)
+            | (latitude > self.config.grid_latitude_max)
+            | (longitude < self.config.grid_longitude_min)
+            | (longitude > self.config.grid_longitude_max)
+        ) & valid
+        if torch.any(outside):
+            count = int(outside.sum().item())
+            outside_latitude = latitude[outside]
+            outside_longitude = longitude[outside]
+            raise ValueError(
+                "hierarchical geographic tokenizer refuses to clip "
+                f"{count} out-of-domain coordinates; observed latitude "
+                f"[{float(outside_latitude.min()):.6f}, "
+                f"{float(outside_latitude.max()):.6f}], longitude "
+                f"[{float(outside_longitude.min()):.6f}, "
+                f"{float(outside_longitude.max()):.6f}], configured latitude "
+                f"[{self.config.grid_latitude_min:.6f}, "
+                f"{self.config.grid_latitude_max:.6f}], longitude "
+                f"[{self.config.grid_longitude_min:.6f}, "
+                f"{self.config.grid_longitude_max:.6f}]"
+            )
+
+        return self._grid_ids_from_coordinates(latitude_coordinate, longitude)
+
+    def _grid_ids_from_coordinates(
+        self,
+        latitude_coordinate: Tensor,
+        longitude: Tensor,
+    ) -> tuple[Tensor, Tensor]:
+        """Map sin(latitude)/longitude coordinates already validated in-domain."""
         latitude_min = math.sin(math.radians(self.config.grid_latitude_min))
         latitude_max = math.sin(math.radians(self.config.grid_latitude_max))
         latitude_fraction = (
@@ -649,7 +701,6 @@ class KronosSpatialTokenizer(nn.Module):
             (longitude - self.config.grid_longitude_min)
             / (self.config.grid_longitude_max - self.config.grid_longitude_min)
         ).clamp(0.0, 1.0 - 1e-7)
-
         coarse_bins = self.config.grid_coarse_bins_per_axis
         fine_bins = self.config.grid_fine_bins_per_axis
         total_bins = coarse_bins * fine_bins
@@ -662,6 +713,175 @@ class KronosSpatialTokenizer(nn.Module):
         coarse_ids = coarse_latitude * coarse_bins + coarse_longitude
         fine_ids = fine_latitude * fine_bins + fine_longitude
         return coarse_ids, fine_ids
+
+    def _require_hierarchical_grid(self) -> None:
+        if not self.config.hierarchical_grid_geography:
+            raise RuntimeError(
+                "geographic grid operations require hierarchical_grid_geography"
+            )
+
+    @torch.no_grad()
+    def encode_latlon(
+        self,
+        latitude: Tensor,
+        longitude: Tensor,
+    ) -> tuple[Tensor, Tensor]:
+        """Encode latitude/longitude as a pure geographic S1/S2 function.
+
+        Inputs may be scalars, vectors, or ``[batch, time]`` matrices. The output
+        shape exactly matches the input shape. Coordinates outside the configured
+        domain are rejected instead of being silently assigned to an edge cell.
+        """
+        self._require_hierarchical_grid()
+        if latitude.shape != longitude.shape:
+            raise ValueError("latitude and longitude must have the same shape")
+        if latitude.ndim > 2:
+            raise ValueError("latitude and longitude must have at most two dimensions")
+        if latitude.device != longitude.device:
+            raise ValueError("latitude and longitude must be on the same device")
+        if not torch.isfinite(latitude).all() or not torch.isfinite(longitude).all():
+            raise ValueError("latitude and longitude must be finite")
+        if torch.any((latitude < -90.0) | (latitude > 90.0)):
+            raise ValueError("latitude must be in [-90, 90]")
+        if torch.any((longitude < -180.0) | (longitude > 180.0)):
+            raise ValueError("longitude must be in [-180, 180]")
+        outside = (
+            (latitude < self.config.grid_latitude_min)
+            | (latitude > self.config.grid_latitude_max)
+            | (longitude < self.config.grid_longitude_min)
+            | (longitude > self.config.grid_longitude_max)
+        )
+        if torch.any(outside):
+            count = int(outside.sum().item())
+            raise ValueError(
+                "hierarchical geographic tokenizer refuses to clip "
+                f"{count} out-of-domain latitude/longitude coordinates"
+            )
+        latitude = latitude.to(dtype=torch.float64)
+        longitude = longitude.to(dtype=torch.float64)
+        latitude_coordinate = torch.sin(torch.deg2rad(latitude))
+        return self._grid_ids_from_coordinates(latitude_coordinate, longitude)
+
+    @torch.no_grad()
+    def decode_latlon(
+        self,
+        coarse_ids: Tensor,
+        fine_ids: Tensor,
+    ) -> tuple[Tensor, Tensor]:
+        """Decode S1/S2 IDs to the center of their represented geographic cell."""
+        self._require_hierarchical_grid()
+        sphere = self._decode_hierarchical_grid(coarse_ids, fine_ids)
+        latitude = torch.rad2deg(torch.asin(sphere[..., 2].clamp(-1.0, 1.0)))
+        longitude = torch.rad2deg(torch.atan2(sphere[..., 1], sphere[..., 0]))
+        return latitude, longitude
+
+    @torch.no_grad()
+    def geographic_cell_bounds(
+        self,
+        coarse_ids: Tensor,
+        fine_ids: Tensor,
+    ) -> tuple[Tensor, Tensor, Tensor, Tensor]:
+        """Return fine-cell bounds for each S1/S2 pair.
+
+        Cells are lower-inclusive and upper-exclusive, except that the global
+        maximum domain boundary is accepted into the final bin.
+        """
+        self._require_hierarchical_grid()
+        if coarse_ids.shape != fine_ids.shape:
+            raise ValueError("coarse_ids and fine_ids must have the same shape")
+        vocabulary_size = self.config.subtoken_vocabulary_size
+        if torch.any(coarse_ids < 0) or torch.any(coarse_ids >= vocabulary_size):
+            raise ValueError("coarse subtoken ID is outside its vocabulary")
+        if torch.any(fine_ids < 0) or torch.any(fine_ids >= vocabulary_size):
+            raise ValueError("fine subtoken ID is outside its vocabulary")
+
+        coarse_bins = self.config.grid_coarse_bins_per_axis
+        fine_bins = self.config.grid_fine_bins_per_axis
+        total_bins = coarse_bins * fine_bins
+        coarse_latitude = torch.div(
+            coarse_ids.long(), coarse_bins, rounding_mode="floor"
+        )
+        coarse_longitude = coarse_ids.long().remainder(coarse_bins)
+        fine_latitude = torch.div(
+            fine_ids.long(), fine_bins, rounding_mode="floor"
+        )
+        fine_longitude = fine_ids.long().remainder(fine_bins)
+        latitude_bin = coarse_latitude * fine_bins + fine_latitude
+        longitude_bin = coarse_longitude * fine_bins + fine_longitude
+
+        dtype = torch.float64
+        latitude_bin = latitude_bin.to(dtype)
+        longitude_bin = longitude_bin.to(dtype)
+        latitude_coordinate_min = math.sin(
+            math.radians(self.config.grid_latitude_min)
+        )
+        latitude_coordinate_max = math.sin(
+            math.radians(self.config.grid_latitude_max)
+        )
+        latitude_step = (
+            latitude_coordinate_max - latitude_coordinate_min
+        ) / total_bins
+        latitude_lower = torch.rad2deg(
+            torch.asin(
+                (latitude_coordinate_min + latitude_bin * latitude_step).clamp(
+                    -1.0, 1.0
+                )
+            )
+        )
+        latitude_upper = torch.rad2deg(
+            torch.asin(
+                (
+                    latitude_coordinate_min
+                    + (latitude_bin + 1.0) * latitude_step
+                ).clamp(-1.0, 1.0)
+            )
+        )
+        longitude_step = (
+            self.config.grid_longitude_max - self.config.grid_longitude_min
+        ) / total_bins
+        longitude_lower = (
+            self.config.grid_longitude_min + longitude_bin * longitude_step
+        )
+        longitude_upper = longitude_lower + longitude_step
+        return latitude_lower, latitude_upper, longitude_lower, longitude_upper
+
+    @torch.no_grad()
+    def geographic_cell_diameter_km(
+        self,
+        coarse_ids: Tensor,
+        fine_ids: Tensor,
+    ) -> Tensor:
+        """Return the maximum corner-to-corner diameter of each fine cell."""
+        lat_lo, lat_hi, lon_lo, lon_hi = self.geographic_cell_bounds(
+            coarse_ids, fine_ids
+        )
+        corner_latitude = torch.stack((lat_lo, lat_lo, lat_hi, lat_hi), dim=-1)
+        corner_longitude = torch.stack((lon_lo, lon_hi, lon_lo, lon_hi), dim=-1)
+        corners = latlon_to_unit_sphere(corner_latitude, corner_longitude).double()
+        cosine = torch.einsum("...id,...jd->...ij", corners, corners).clamp(
+            -1.0, 1.0
+        )
+        return torch.acos(cosine).amax(dim=(-2, -1)) * EARTH_RADIUS_KM
+
+    @torch.no_grad()
+    def geographic_cell_center_error_bound_km(
+        self,
+        coarse_ids: Tensor,
+        fine_ids: Tensor,
+    ) -> Tensor:
+        """Return maximum center-to-corner quantization error for each cell."""
+        lat_lo, lat_hi, lon_lo, lon_hi = self.geographic_cell_bounds(
+            coarse_ids, fine_ids
+        )
+        center_latitude, center_longitude = self.decode_latlon(coarse_ids, fine_ids)
+        center = latlon_to_unit_sphere(
+            center_latitude.double(), center_longitude.double()
+        )
+        corner_latitude = torch.stack((lat_lo, lat_lo, lat_hi, lat_hi), dim=-1)
+        corner_longitude = torch.stack((lon_lo, lon_hi, lon_lo, lon_hi), dim=-1)
+        corners = latlon_to_unit_sphere(corner_latitude, corner_longitude).double()
+        cosine = torch.einsum("...d,...id->...i", center, corners).clamp(-1.0, 1.0)
+        return torch.acos(cosine).amax(dim=-1) * EARTH_RADIUS_KM
 
     def _decode_hierarchical_grid(
         self,
@@ -838,7 +1058,9 @@ class KronosSpatialTokenizer(nn.Module):
     ) -> KronosSpatialTokenizerOutput:
         """Compute Kronos coarse/fine reconstructions and tokenizer loss."""
         if self.config.hierarchical_grid_geography:
-            coarse_ids, fine_ids = self._encode_hierarchical_grid(features)
+            coarse_ids, fine_ids = self._encode_hierarchical_grid(
+                features, padding_mask
+            )
             coarse_sphere = self._decode_hierarchical_grid(
                 coarse_ids,
                 fine_ids,
@@ -1001,7 +1223,7 @@ class KronosSpatialTokenizer(nn.Module):
     ) -> tuple[Tensor, Tensor]:
         """Encode continuous observations to coarse and fine subtoken IDs."""
         if self.config.hierarchical_grid_geography:
-            return self._encode_hierarchical_grid(features)
+            return self._encode_hierarchical_grid(features, padding_mask)
         was_training = self.training
         self.eval()
         _, quantized = self._encode_quantized(features, padding_mask)

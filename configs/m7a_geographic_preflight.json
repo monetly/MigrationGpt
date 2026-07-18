@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "milestone": "M7a",
+  "status": "POSTHOC_ENGINEERING_PREFLIGHT_NOT_CONFIRMATORY",
+  "benchmark": "docs/research/M7_TOKEN_BENCHMARK.json",
+  "source_data_path": "data/derived/m7_independent_amewoo_weekly.parquet",
+  "data_path": "data/derived/m7a_independent_amewoo_geographic_tokens.parquet",
+  "tokenizer_dir": "results/paper/m7a/amewoo_geographic_tokenizer/best",
+  "tokenizer_contract": "results/paper/m7a/amewoo_geographic_tokenizer/geographic_tokenizer_contract.json",
+  "birdflow_archive": "data/external/birdflow/models/amewoo_2023_150km_loo_st098_ll_portable.npz",
+  "birdflow_prior": "data/derived/birdflow_loo_geographic_s1_prior.npz",
+  "birdflow_projection_provenance": "data/derived/birdflow_loo_geographic_s1_projection.provenance.json",
+  "species_column": "birdflow_species",
+  "output": "docs/research/M7A_GEOGRAPHIC_PREFLIGHT.json",
+  "contract": {
+    "coordinate_only": true,
+    "out_of_domain_policy": "error",
+    "round_trip_ids_exact": true,
+    "decoded_point_must_remain_in_encoded_cell": true,
+    "maximum_error_source": "quantization within the fine cell represented by the complete S1/S2 pair; S1 alone denotes the coarser parent cell",
+    "prior_support_gate_roles": [
+      "training",
+      "calibration"
+    ]
+  },
+  "inference_boundary": "The eight M7 external-test birds are already exposed and may be used only for posthoc interface diagnostics, never for a new confirmatory claim."
+}

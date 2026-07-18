@@ -192,14 +192,22 @@ def encode_coordinates_to_s1(
     encoded = np.empty(unique_coordinates.shape[0], dtype=np.int64)
     for start in range(0, unique_coordinates.shape[0], batch_size):
         chunk = unique_coordinates[start : start + batch_size]
-        lat = torch.from_numpy(chunk[:, 0]).float().unsqueeze(-1).to(device)
-        lon = torch.from_numpy(chunk[:, 1]).float().unsqueeze(-1).to(device)
-        delta_hours = torch.zeros_like(lat)
-        features = build_spatial_features(lat, lon, delta_hours)
-        coarse_ids, _ = model.encode(features)
-        encoded[start : start + chunk.shape[0]] = (
-            coarse_ids[:, 0].detach().cpu().numpy()
-        )
+        lat = torch.from_numpy(chunk[:, 0]).float().to(device)
+        lon = torch.from_numpy(chunk[:, 1]).float().to(device)
+        if model.config.hierarchical_grid_geography:
+            coarse_ids, _ = model.encode_latlon(lat, lon)
+            encoded[start : start + chunk.shape[0]] = (
+                coarse_ids.detach().cpu().numpy()
+            )
+        else:
+            lat = lat.unsqueeze(-1)
+            lon = lon.unsqueeze(-1)
+            delta_hours = torch.zeros_like(lat)
+            features = build_spatial_features(lat, lon, delta_hours)
+            coarse_ids, _ = model.encode(features)
+            encoded[start : start + chunk.shape[0]] = (
+                coarse_ids[:, 0].detach().cpu().numpy()
+            )
     return encoded[inverse]
 
 
@@ -1004,13 +1012,21 @@ def main() -> None:
     artifacts = [_path_record(abundance_output)]
     if transition_output is not None:
         artifacts.append(_path_record(transition_output))
+    encoding_assumption = (
+        "Each coordinate is encoded by the strict deterministic geographic grid; "
+        "S1 is a pure function of latitude/longitude and out-of-domain coordinates "
+        "are rejected."
+        if model.config.hierarchical_grid_geography
+        else (
+            "Each grid-cell center is encoded as a length-one stationary spatial "
+            "prototype (delta_hours=0); transition endpoints are encoded "
+            "independently."
+        )
+    )
     provenance = {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "script": str(Path(__file__).resolve()),
-        "encoding_assumption": (
-            "Each grid-cell center is encoded as a length-one stationary spatial "
-            "prototype (delta_hours=0); transition endpoints are encoded independently."
-        ),
+        "encoding_assumption": encoding_assumption,
         "input_mode": input_mode,
         "raster_value_semantics": args.raster_value_semantics,
         "week_count": args.week_count,
