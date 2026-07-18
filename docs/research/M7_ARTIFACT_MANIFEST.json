@@ -1,14 +1,27 @@
 {
   "schema_version": 1,
   "milestone": "M7",
-  "status": "READY_FOR_PREREGISTERED_M7_EXPERIMENTS",
-  "created_at": "2026-07-17T17:19:25.371379+00:00",
+  "status": "FORMAL_EXPERIMENT_COMPLETE_STRONG_CLAIM_NOT_SUPPORTED",
+  "created_at": "2026-07-18T06:06:06.074315+00:00",
   "gates": {
     "tracking_free_prior": "PASS_TRACKING_FREE_LOO_MODEL_REBUILT",
     "independent_tracking": "ELIGIBLE_POST_RELEASE_CANDIDATE",
-    "performance_result_available": false
+    "performance_result_available": true
   },
+  "formal_decision": {
+    "primary_nll_improvement": false,
+    "top1_noninferior": false,
+    "brier_noninferior": false,
+    "ece_noninferior": false,
+    "strong_claim_supported": false
+  },
+  "post_run_diagnosis": "FAIL_PRIOR_TOKEN_INTERFACE_MISMATCH",
   "tracked_inputs_and_reports": [
+    {
+      "path": "configs/m7_token_experiment.json",
+      "bytes": 1055,
+      "sha256": "cfb680c56b8512909b342425a2bc3d67aaf02404d6a4de1b5c51e83ea0ec67ba"
+    },
     {
       "path": "configs/m7_birdflow_loo_rebuild.json",
       "bytes": 4431,
@@ -30,14 +43,59 @@
       "sha256": "d4f538f2de4ee9137ff97929d03c8fed42d24225414a9392b9bcb315c5acf702"
     },
     {
+      "path": "docs/research/M7_FORMAL_TOKEN_EFFECTS.csv",
+      "bytes": 1553,
+      "sha256": "00cf265909e044bb3ae4bf0022d6c38191b3375c89444bfbab92bd7f3df4cd68"
+    },
+    {
+      "path": "docs/research/M7_FORMAL_TOKEN_REPORT.md",
+      "bytes": 8242,
+      "sha256": "56b54ff35affd3cd37d7e64be098ba5b5f9a194ceaed0ef01ade8d3cd7d6a0ee"
+    },
+    {
+      "path": "docs/research/M7_FORMAL_TOKEN_RESULTS.json",
+      "bytes": 8452,
+      "sha256": "0efa228146e418710c967e8c6e6ae5b47ca788554ab8a6107926e2b95df0d003"
+    },
+    {
       "path": "docs/research/M7_INDEPENDENT_TRACKING_PROTOCOL.md",
-      "bytes": 10879,
-      "sha256": "c913a37bc386c6c1bc7687bbe98256b0ee2baa2c4e1b6b3ebe46611fa69f3beb"
+      "bytes": 12643,
+      "sha256": "28ab80d7d72243b82d8a1732634134846e1b3e1ccf935a16cc9e7f4a764b6359"
+    },
+    {
+      "path": "docs/research/M7_PRIOR_SUPPORT_AUDIT.json",
+      "bytes": 5656,
+      "sha256": "59a3ea2feb7bb52118fc969048a79a461a21f475a1c52d71350575adfce6357f"
+    },
+    {
+      "path": "docs/research/M7_TOKEN_BENCHMARK.json",
+      "bytes": 17475,
+      "sha256": "fa09b236029a441560d0ca1a1b5e05a9a250a2063b2847c4e5beb50b8ac9d4df"
+    },
+    {
+      "path": "scripts/analyze_m7_token_results.py",
+      "bytes": 11641,
+      "sha256": "ed505a20ad9ebf265b6dc1d139624aee849f1200f4544b346dcc7963971d84cf"
+    },
+    {
+      "path": "scripts/audit_m7_prior_support.py",
+      "bytes": 11120,
+      "sha256": "ec52681161a3a7aad99dbdd25a4828e7f82da1161d91a72975c7546397670aa5"
     },
     {
       "path": "scripts/build_m7_artifact_manifest.py",
-      "bytes": 4210,
-      "sha256": "e80f5910d14ee9ec2a01abaef8d4389f77f429766300c1839e6bc4e40197c844"
+      "bytes": 5966,
+      "sha256": "94d9f02061ae0da80d73b5360548c0b0ff4083e31b007643fe389c655cc8c6e3"
+    },
+    {
+      "path": "scripts/build_m7_token_benchmark.py",
+      "bytes": 12209,
+      "sha256": "8f275fea7389feab989ac3982038309d84893f7fb92981486d0ece038834d6dc"
+    },
+    {
+      "path": "scripts/evaluate_m7_token_prediction.py",
+      "bytes": 9699,
+      "sha256": "6ae9c8587cd94b0d2de71d40160fb43d4bdd6b1e34e878fe4a752338bcfd1b6c"
     },
     {
       "path": "scripts/export_birdflow_rds.py",
@@ -58,6 +116,11 @@
       "path": "scripts/project_birdflow_to_s1.py",
       "bytes": 38243,
       "sha256": "f9bb90579475004ef402b760a840a4e083496ccce074e2ff1b99957c8c7feaeb"
+    },
+    {
+      "path": "scripts/run_m7_token_experiment.py",
+      "bytes": 14546,
+      "sha256": "b0a3639e88cbc37f4fe8c8ae4138570cb036d30644251537649fad31b86333ee"
     },
     {
       "path": "scripts/validate_birdflow_hdf.py",
@@ -142,6 +205,11 @@
       "sha256": "408de7da5299a78b618fde5eef7acb98a1480a322272d75c0c4614e0954c6a27"
     },
     {
+      "path": "data/derived/m7_independent_amewoo_tokens.parquet",
+      "bytes": 30381,
+      "sha256": "dc7248d9128edcf54147456cc556e6aca2a7568dcd4515a550935edd075f4a1e"
+    },
+    {
       "path": "data/derived/m7_independent_amewoo_weekly.parquet",
       "bytes": 25902,
       "sha256": "ea142d08c30d82978b9a9e2926eb4751d985a71203d2e113b2dde94b1a6a63d3"
@@ -155,7 +223,62 @@
       "path": "results/paper/m2/amewoo_kronos_tokenizer/best/spatial_tokenizer.pt",
       "bytes": 644528,
       "sha256": "b9ecd18bb30876fed09d2f54aa5aafaa83aaae3f8b41533facc844308884eeba"
+    },
+    {
+      "path": "results/paper/m7/formal_token/run_manifest.json",
+      "bytes": 5384,
+      "sha256": "f68854d4fa2f8fe957537fb05838572e0d2357824b56c94db07127679aec70a7"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_42/observation_only/token_evaluation.json",
+      "bytes": 122314,
+      "sha256": "589d064c2906332644b75c619ccfa086efbd4d7c912ffa3d973e4581c29f3103"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_42/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123038,
+      "sha256": "e7ac4550f3bfe317893fa5b149c300ed86dab86077851f2403be88d77f510ed9"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_43/observation_only/token_evaluation.json",
+      "bytes": 122414,
+      "sha256": "f33abbc8b648a1c716ab5c65c9b7acc6caae488ded2d52989ec9a7b920bf51a6"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_43/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123050,
+      "sha256": "8a13d73f6646eebc1dbc55b36752122d3cf5178cf4218d7f0015fc156ef8a561"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_44/observation_only/token_evaluation.json",
+      "bytes": 122427,
+      "sha256": "939853961f05b5a485afca60d1b2cf92d33948aad1db8393f230d2527a5aac9e"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_44/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 122995,
+      "sha256": "b5d2655b4e35faff5e160b136a23d5e2046ddcf200911df5abfcbbb93388eb63"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_45/observation_only/token_evaluation.json",
+      "bytes": 122469,
+      "sha256": "a09e8489ad4dd92ba36feeafa0a1ffa8883817f7ad563aa2810c80a7c4c7f2d0"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_45/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123006,
+      "sha256": "eb5d72d03b5c80fe51b207a05e4efbac8e3219b47084fc2c08560677e290bad3"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_46/observation_only/token_evaluation.json",
+      "bytes": 122411,
+      "sha256": "fc9f1c36c331f77dd2b5894016fc2573889e82c5c782aa9192a9bc4dcceff203"
+    },
+    {
+      "path": "results/paper/m7/formal_token/seed_46/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123020,
+      "sha256": "6d982cbcf55efc1a2c6b5039d17ce400bcdb47c0763ac7fde3099df3e3838e53"
     }
   ],
-  "next_step": "Freeze bird-level train/calibration/test assignments, gaps, and seeds before running the paired M7 token-prediction experiment."
+  "next_step": "Replace the causal-prefix/stationary-prototype token mismatch with a coordinate-local geographic token interface, pass support checks on training/calibration data, and use a new untouched independent cohort for any confirmatory claim."
 }

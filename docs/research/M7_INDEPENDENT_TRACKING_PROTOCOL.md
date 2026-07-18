@@ -193,9 +193,36 @@ PRE_RELEASE_NOT_PROVEN_INDEPENDENT
   鸟子集、相同缺口、相同初始化规则和逐鸟配对 bootstrap；
 - 只有主要 NLL 改善且校准/准确率护栏无实质恶化时，才支持强结论。
 
-Gate A 与 Gate B 现在都已通过数据与工件检查。下一阶段仍需先冻结 56 只候选鸟中的
-train/calibration/test ID、缺口与随机种子，再运行 Observation-only 对
-Observation + tracking-free BirdFlow 的 M7 配对实验；当前状态不等于已经得到性能结论。
+## 正式实验结果与事后接口审计
+
+56 只候选鸟已按冻结设计分为 40 只训练鸟、8 只 calibration 鸟和 8 只外部测试鸟；
+1/2/4/8 步连续缺口、5 个训练种子、相同初始化规则和全部输入哈希见
+`M7_TOKEN_BENCHMARK.json`。正式矩阵已完整运行。
+
+主要结果不支持强结论。Observation-only 的 S1 NLL 为 `2.8840`，tracking-free
+BirdFlow treatment 为 `16.9995`；control minus treatment 的配对效应为 `-14.1154`
+（95% 鸟级 bootstrap CI `[-14.6405, -13.5775]`），5/5 个种子方向均不利于
+BirdFlow。Top-1、Brier 和 ECE 三个共同报告护栏也全部失败。完整结果见
+`M7_FORMAL_TOKEN_RESULTS.json` 与 `M7_FORMAL_TOKEN_REPORT.md`。
+
+结果揭示的是当前 treatment 的接口失败，不能解释为 BirdFlow 生态先验本身已被证伪。
+冻结的 M2 tokenizer 对每个位置使用 causal trajectory prefix，而 BirdFlow 栅格坐标被
+编码为独立的 length-one stationary prototype，因此两处 S1 并非同一个随机变量。对
+840 个相同坐标逐行复算时，S1 一致率仅为 `6.67%`；prior 全年只覆盖 10 个 code，
+而 causal tracking token 使用 62 个 code。更关键的是，训练、calibration、外部测试的
+全部 784 个相邻转移目标，以及冻结缺口中的全部 120 个计分目标，在注入 prior 下均为
+精确零概率。固定 scale 1.0 的 `log(prior)` 注入会因此给真实类别施加约 `-27.631`
+的 logit 项。证据见 `M7_PRIOR_SUPPORT_AUDIT.json`。
+
+该审计是看到正式结果后的诊断，不允许据此在已经暴露的 8 只外部测试鸟上选择新 scale、
+平滑常数、tokenizer 或融合方式。下一次确认性实验必须先使用纯坐标决定的 geographic
+tokenizer，运行同坐标 token 一致率和 train/calibration prior-support 预检，再冻结
+平滑与融合规则，并在新的未触碰独立跟踪队列上评分。当前状态为：
+
+```text
+FORMAL_EXPERIMENT_COMPLETE_STRONG_CLAIM_NOT_SUPPORTED
+ROOT_CAUSE_FAIL_PRIOR_TOKEN_INTERFACE_MISMATCH
+```
 
 ## 可核验来源
 

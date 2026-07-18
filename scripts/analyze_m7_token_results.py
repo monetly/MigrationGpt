@@ -22,6 +22,14 @@ def _sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def _record(path: Path) -> dict[str, Any]:
+    return {
+        "path": str(path),
+        "bytes": path.stat().st_size,
+        "sha256": _sha256(path),
+    }
+
+
 def _metrics(rows: list[dict[str, Any]], *, bins: int = 15) -> dict[str, float]:
     if not rows:
         raise ValueError("Cannot compute metrics from no token rows")
@@ -117,6 +125,7 @@ def main() -> None:
     )
     parser.add_argument("--run-manifest", type=Path, default=None)
     parser.add_argument("--output", type=Path, default=None)
+    parser.add_argument("--csv-output", type=Path, default=None)
     args = parser.parse_args()
 
     config = json.loads(args.config.read_text(encoding="utf-8"))
@@ -131,17 +140,12 @@ def main() -> None:
         payload = json.loads(path.read_text(encoding="utf-8"))
         key = (int(item["training_seed"]), str(item["model"]))
         evaluations[key] = payload
-        input_records.append(
-            {
-                "path": str(path),
-                "bytes": path.stat().st_size,
-                "sha256": _sha256(path),
-            }
-        )
+        input_records.append(_record(path))
 
+    benchmark_path = Path(config["benchmark"])
     expected_seeds = [
         int(seed)
-        for seed in json.loads(Path(config["benchmark"]).read_text(encoding="utf-8"))[
+        for seed in json.loads(benchmark_path.read_text(encoding="utf-8"))[
             "training_seeds"
         ]
     ]
@@ -244,7 +248,12 @@ def main() -> None:
             "control_s1_token_scores": len(combined["observation_only"]),
             "treatment_s1_token_scores": len(combined["tracking_free_birdflow"]),
         },
-        "inputs": input_records,
+        "design_inputs": [
+            _record(args.config),
+            _record(benchmark_path),
+            _record(manifest_path),
+        ],
+        "evaluation_inputs": input_records,
         "validation_checks": {
             "complete_matrix": True,
             "paired_token_keys_exact": True,
@@ -261,7 +270,8 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
-    csv_path = output_path.with_name("paired_effects.csv")
+    csv_path = args.csv_output or output_path.with_name("paired_effects.csv")
+    csv_path.parent.mkdir(parents=True, exist_ok=True)
     with csv_path.open("w", encoding="utf-8", newline="") as handle:
         writer = csv.DictWriter(
             handle,
@@ -273,6 +283,7 @@ def main() -> None:
                 "ci_lower",
                 "ci_upper",
             ),
+            lineterminator="\n",
         )
         writer.writeheader()
         for metric, values in overall.items():
