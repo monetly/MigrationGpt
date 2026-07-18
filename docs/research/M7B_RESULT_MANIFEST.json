@@ -1,0 +1,410 @@
+{
+  "schema_version": 1,
+  "milestone": "M7b",
+  "created_at": "2026-07-18T08:27:31.635061+00:00",
+  "status": "COMPLETE_POSTHOC_FAVORABLE_POINT_ESTIMATE_UNCERTAIN",
+  "confirmatory_use_allowed": false,
+  "source_training_commit": "88bee483e934922e0eaf3c9c962568aa157c45a3",
+  "summary": {
+    "observation_only_s1_nll": 2.712438012063503,
+    "birdflow_s1_nll": 2.665943669794748,
+    "nll_improvement": {
+      "estimate": 0.04649434226875515,
+      "ci_lower": -0.0615635961728791,
+      "ci_upper": 0.13864670325070616
+    },
+    "positive_nll_seeds": 5,
+    "seed_count": 5,
+    "confirmatory_decision_evaluated": false
+  },
+  "tracked_inputs_and_reports": [
+    {
+      "path": "configs/m7b_token_experiment.json",
+      "bytes": 1723,
+      "sha256": "70d0311db3651f0de979f5a182e28767d9c3e0acdfe7335b15aa9ebde453a29d"
+    },
+    {
+      "path": "docs/research/M7B_DESIGN_MANIFEST.json",
+      "bytes": 5902,
+      "sha256": "36f637541f55bcc45c4e62e8f4c43028056d032a8b56cdb0384da29c331b9f4e"
+    },
+    {
+      "path": "docs/research/M7B_TOKEN_BENCHMARK.json",
+      "bytes": 17916,
+      "sha256": "e078bfd87207b361880b1ff3fa70a73d22f86b387df289885161179f91ef11cc"
+    },
+    {
+      "path": "docs/research/M7B_PRIOR_SMOOTHING_SELECTION.json",
+      "bytes": 6035,
+      "sha256": "8873204d152841f057ac56a151c0c55efb82ddf6ba3a51c401b9f7f4b58fcb07"
+    },
+    {
+      "path": "docs/research/M7B_GEOGRAPHIC_PREFLIGHT.json",
+      "bytes": 15878,
+      "sha256": "1c5bbd897aad99c5bad03939a7bf5b35a2cc45664da0934100260a7fdd4d0099"
+    },
+    {
+      "path": "docs/research/M7B_EXPLORATORY_RESULTS.json",
+      "bytes": 8953,
+      "sha256": "66316b9accaf21e414b51c32dcb1ac2bd17a93455c9e3393c7dd44850bef0f81"
+    },
+    {
+      "path": "docs/research/M7B_EXPLORATORY_EFFECTS.csv",
+      "bytes": 1709,
+      "sha256": "58048e9594550e379751682a3989c5b81d40d7b2e10dfc18f90801f72aec790f"
+    },
+    {
+      "path": "docs/research/M7B_EXPLORATORY_REPORT.md",
+      "bytes": 4382,
+      "sha256": "ba2a97ce6697c4c0240bb426adb29d35ddf56e634b1e63512954ba63352dfd83"
+    },
+    {
+      "path": "scripts/run_m7b_token_experiment.py",
+      "bytes": 5706,
+      "sha256": "5888c46aa28383d50aab27f325f1329710917ccb1242f7efc91847a46f2f8bf9"
+    },
+    {
+      "path": "scripts/analyze_m7_token_results.py",
+      "bytes": 12372,
+      "sha256": "871ba9412a584b6c786191812770f9fae5720f62e103184960a87019ca995bee"
+    },
+    {
+      "path": "scripts/build_m7b_result_manifest.py",
+      "bytes": 6384,
+      "sha256": "4ed58755b48b0d19b9409282ecc78ba1869759055578039f36d867ae7d3cc18c"
+    }
+  ],
+  "frozen_training_and_evaluation_artifacts": [
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/run_manifest.json",
+      "bytes": 5872,
+      "sha256": "276389d2e70f5d014655da559a5bbe38e5a96e0eae6da547ad74cf4eb47d2f15"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/initialization/paired_initialization.json",
+      "bytes": 3856,
+      "sha256": "217d18c4a8e7ac47c6bd7e669a1ca64c3580b543bc712113707e448a36364b1f"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "97ef48e209d21250bdef1f4ab11dff474ed4829cfb6d4b9d40cd6e2b2be2fac5"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "97ef48e209d21250bdef1f4ab11dff474ed4829cfb6d4b9d40cd6e2b2be2fac5"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "4d22d5c134ff3dc5aed2027d463eaa18ededd0a56ac83162e64c7362c68c6ae5"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/observation_only/stage_1/training_metrics.json",
+      "bytes": 25607,
+      "sha256": "dea7ef164ce611099a316aacec0625056c6613a3390c25396302cbdc8cbdb3a6"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/tracking_free_birdflow/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "045710fc2b1ce83f20cd8818ac6216bf5ca6d96f757de956f292a49293247398"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/tracking_free_birdflow/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "045710fc2b1ce83f20cd8818ac6216bf5ca6d96f757de956f292a49293247398"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "904aecd40554d88c44f6981f7dc102c41912d79c3b83342f33f72f643d2cfb5f"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/tracking_free_birdflow/stage_2/training_metrics.json",
+      "bytes": 25897,
+      "sha256": "df7939302ce9322e0e6af3b0fb8b089abd94792bfa2f40b2d988d8a76a45098d"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/initialization/paired_initialization.json",
+      "bytes": 3856,
+      "sha256": "092167f6b86cf69d25972800ae0d38bd290b1ebe1a17b8dccd04c78445a7d4ba"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "563874c1d35e1c39ee940524113a9a1efd06fe0e0eeb8b10b24d2d3afb0fa3a1"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "563874c1d35e1c39ee940524113a9a1efd06fe0e0eeb8b10b24d2d3afb0fa3a1"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "c072b15fd3a3b767befe909a0739320fbe94f51384c8c915e73c1ee3a5f93dfb"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/observation_only/stage_1/training_metrics.json",
+      "bytes": 25512,
+      "sha256": "708240369cb7e235542f7fa9352a4a94afb080a97686a63d5cae3c82c8b82a2e"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/tracking_free_birdflow/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "1717ada86f9bf393338fbb7da2cc11c3be4d00d0649cd41d016dc2b8c9f9b1f2"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/tracking_free_birdflow/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "1717ada86f9bf393338fbb7da2cc11c3be4d00d0649cd41d016dc2b8c9f9b1f2"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "d2d0be99c88d7e6440eb6142fa99bfa1fbfd6294b6590b2e5e18c0758cc94bff"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/tracking_free_birdflow/stage_2/training_metrics.json",
+      "bytes": 25877,
+      "sha256": "f7d1c247a5d09ab333a41825ad3b3290fdca5a2048e015d918abc2da0ae12baa"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/initialization/paired_initialization.json",
+      "bytes": 3856,
+      "sha256": "5beb99e45499c1097f327c3322042fce050984bec72643e202fd91609b63cf1d"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "424b9233cea939848fd2d669f20919f69db1abb0f2f2be559cc5b30ef8b651ce"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "424b9233cea939848fd2d669f20919f69db1abb0f2f2be559cc5b30ef8b651ce"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "6ee8e6d437d4fda342ea4c47b5416b302f8488075d2d14d91c6a3129505825da"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/observation_only/stage_1/training_metrics.json",
+      "bytes": 25532,
+      "sha256": "2ec191b4950d878fe3fb5e8bc5b9b3233b3ee0751f81e24bc27b2d9d5fdbb245"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/tracking_free_birdflow/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "8958ebcab0adb1c133391ddb7afae79011d95869bd962eb8a5fb1721cf10b5dc"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/tracking_free_birdflow/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "8958ebcab0adb1c133391ddb7afae79011d95869bd962eb8a5fb1721cf10b5dc"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "ff771f381e4ab7e1f7fd1f057686a2ee1e9fa7f6cbb9714f8c2067b7a81c9d71"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/tracking_free_birdflow/stage_2/training_metrics.json",
+      "bytes": 25874,
+      "sha256": "e903ecce9fc3c7fbb980b12387764dc2369e669d15ff4e3b64381f7b52af9a66"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/initialization/paired_initialization.json",
+      "bytes": 3856,
+      "sha256": "42b99a7020c3679e6e121882445b14cd572a1e7e3e5e07748f176d22e74c05ae"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "e55343ec7424f1c53031e0dce8f087e55ec97c1330575d0b382301fbb9c96fdd"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "e55343ec7424f1c53031e0dce8f087e55ec97c1330575d0b382301fbb9c96fdd"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "46b9c673982822751c8fadc27b560dfaa10b735cac52a0c1edaeda22f0c2efd3"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/observation_only/stage_1/training_metrics.json",
+      "bytes": 25586,
+      "sha256": "9b5831fb82d8aa691f83e5e3097db78455497f8d00f847200298e53960b43b18"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/tracking_free_birdflow/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "6d449913d263dc42ce899fdeacab7bb3842140c5fc134f7f27757a7470770bf7"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/tracking_free_birdflow/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "6d449913d263dc42ce899fdeacab7bb3842140c5fc134f7f27757a7470770bf7"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "8811bcd5377c743ee3fa8dbbf6c48d94209500a3a3f30c3aaeaaf5b9017adc0e"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/tracking_free_birdflow/stage_2/training_metrics.json",
+      "bytes": 25927,
+      "sha256": "9307ca588c727fa9b5c047ff4f2c3cc4e87de73da1b8240df75fb708f5dc4974"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/initialization/paired_initialization.json",
+      "bytes": 3856,
+      "sha256": "8a157d1d0260d68450c9a6f9c7d9ebc1b498bf96210329d4333654ed655cf0c8"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/observation_only/stage_1/best/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "f551fba2f041b5c25fea132164ec4aa5cdc88ad677d1823825c8888f627d092a"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/observation_only/stage_1/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "db453def1e7461224e3ee36767e5a686ad81743f3f8247006ed2b3be3e074d22"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+      "bytes": 14044480,
+      "sha256": "f551fba2f041b5c25fea132164ec4aa5cdc88ad677d1823825c8888f627d092a"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "225acdeb2ee873d6433cbb4eea9a43d04d006a5b5ce70737b7a0d016d15c293c"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/observation_only/stage_1/training_metrics.json",
+      "bytes": 25553,
+      "sha256": "4d247ecfcc21679c3cbad563f00be591ac1f7c98964c3884388209dc1028321e"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/tracking_free_birdflow/stage_2/best/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "ac21eebc98c3a770bf28aaa6f445ab08ea0e3718ac16031f3162f9903efa9567"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/tracking_free_birdflow/stage_2/best/trajectory_predictor_config.json",
+      "bytes": 450,
+      "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+      "bytes": 14050324,
+      "sha256": "ac21eebc98c3a770bf28aaa6f445ab08ea0e3718ac16031f3162f9903efa9567"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+      "bytes": 480,
+      "sha256": "bc3bc2b21568ab37148ad39677aaba4c9dc2c73b2cf4fac4f721e2572a7090f9"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/tracking_free_birdflow/stage_2/training_metrics.json",
+      "bytes": 25924,
+      "sha256": "0acaa26852c6146b803b54d6b1de6824bdbf6cca7a12f7a65a3d00229b5adb2a"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/observation_only/token_evaluation.json",
+      "bytes": 123002,
+      "sha256": "c226e0dd108864423a1c93ff9b7dfc51255d6a071786f533df0afb357f4b3d3a"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123248,
+      "sha256": "b323c6a496fb16ab0144fd0c6bbffeb5bca8267431898774807590b88733fd28"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/observation_only/token_evaluation.json",
+      "bytes": 123044,
+      "sha256": "fd116eb69258b64375886601c40e60e128f9e3f6de131a5c6dbe490a04d5ff23"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123231,
+      "sha256": "22ecebf8a897c9c45f3eb9a568b1eded8f051af0a8fec7574779aeb638bfbc09"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/observation_only/token_evaluation.json",
+      "bytes": 123038,
+      "sha256": "da630bfc89b716cc9afdc68d3970f2e566e344ae93589909570158f8c5442208"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123281,
+      "sha256": "cef10823895d71d917daa46ef4963c67ede8ced67a276c7077a41da1a96f88f2"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/observation_only/token_evaluation.json",
+      "bytes": 123051,
+      "sha256": "04ae362da8f339516b2129f3ee22651439a4b803c66507cfe6d8a271acec5d6a"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123351,
+      "sha256": "1edfe15e55a85df5322529c6851939161d9998579ce199bd62cefc1048c81094"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/observation_only/token_evaluation.json",
+      "bytes": 123073,
+      "sha256": "43194c375c807c06828df590953739dca42eea2cc052880801a750107904a6b1"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123299,
+      "sha256": "ddbcd1db9af43b75c8a9855ff3c68678b66c8d6b712d3e3e5fd71d9b484fbe1a"
+    }
+  ],
+  "next_step": "Register the frozen M7b method on a new untouched independent telemetry cohort before making any confirmatory BirdFlow claim."
+}

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "milestone": "M7b",
-  "created_at": "2026-07-18T08:16:42.810256+00:00",
+  "created_at": "2026-07-18T08:25:30.081152+00:00",
   "status": "PASS_READY_FOR_POSTHOC_EXPLORATORY_TRAINING",
   "confirmatory_use_allowed": false,
   "gates": {
@@ -75,8 +75,8 @@
     },
     {
       "path": "scripts/run_m7b_token_experiment.py",
-      "bytes": 4186,
-      "sha256": "fdca922f9bf48db2a48198cd4f4110854c1d25a71d3222ea27a9e6c671cbb0ae"
+      "bytes": 5706,
+      "sha256": "5888c46aa28383d50aab27f325f1329710917ccb1242f7efc91847a46f2f8bf9"
     },
     {
       "path": "scripts/run_m7_token_experiment.py",
@@ -100,8 +100,8 @@
     },
     {
       "path": "scripts/analyze_m7_token_results.py",
-      "bytes": 11641,
-      "sha256": "ed505a20ad9ebf265b6dc1d139624aee849f1200f4544b346dcc7963971d84cf"
+      "bytes": 12372,
+      "sha256": "871ba9412a584b6c786191812770f9fae5720f62e103184960a87019ca995bee"
     },
     {
       "path": "src/models/birdflow.py",

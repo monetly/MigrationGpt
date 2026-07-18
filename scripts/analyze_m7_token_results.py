@@ -211,17 +211,33 @@ def main() -> None:
             **{**bootstrap_args, "seed": bootstrap_args["seed"] + gap_steps},
         )
 
-    material = float(inference["material_guardrail"])
-    decision = {
-        "primary_nll_improvement": overall["nll_improvement"]["ci_lower"] > 0.0,
-        "top1_noninferior": overall["top1_change"]["ci_lower"] >= -material,
-        "brier_noninferior": overall["brier_change"]["ci_upper"] <= material,
-        "ece_noninferior": overall["ece_change"]["ci_upper"] <= material,
-    }
-    decision["strong_claim_supported"] = all(decision.values())
+    descriptive_only = bool(inference.get("descriptive_only", False))
+    if descriptive_only:
+        decision: dict[str, Any] = {
+            "evaluated": False,
+            "strong_claim_supported": None,
+            "reason": (
+                "The external cohort was exposed during M7; M7b effects are "
+                "descriptive engineering regression results only."
+            ),
+        }
+    else:
+        material = float(inference["material_guardrail"])
+        decision = {
+            "evaluated": True,
+            "primary_nll_improvement": (
+                overall["nll_improvement"]["ci_lower"] > 0.0
+            ),
+            "top1_noninferior": overall["top1_change"]["ci_lower"] >= -material,
+            "brier_noninferior": overall["brier_change"]["ci_upper"] <= material,
+            "ece_noninferior": overall["ece_change"]["ci_upper"] <= material,
+        }
+        decision["strong_claim_supported"] = all(
+            value for key, value in decision.items() if key != "evaluated"
+        )
     payload = {
         "schema_version": 1,
-        "milestone": "M7",
+        "milestone": str(config.get("milestone", "M7")),
         "created_at": datetime.now(timezone.utc).isoformat(),
         "analysis": "paired bird-level bootstrap over frozen-seed S1 token scores",
         "metric_directions": {
@@ -241,6 +257,7 @@ def main() -> None:
             "seed_count": len(seed_effects),
         },
         "decision": decision,
+        "descriptive_only": descriptive_only,
         "bootstrap": bootstrap_args,
         "counts": {
             "birds": len({row["bird_id"] for row in combined["observation_only"]}),
@@ -260,9 +277,12 @@ def main() -> None:
             "paired_targets_exact": True,
             "metrics_recomputed_from_token_scores": True,
         },
-        "scope_limit": (
-            "Inference applies to the post-release Dryad flight-altitude analysis "
-            "subset and its observed migration sampling mechanism."
+        "scope_limit": config.get(
+            "inference_boundary",
+            (
+                "Inference applies to the post-release Dryad flight-altitude "
+                "analysis subset and its observed migration sampling mechanism."
+            ),
         ),
     }
     output_path.parent.mkdir(parents=True, exist_ok=True)

@@ -30,6 +30,14 @@ def _load(path: Path) -> dict[str, Any]:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def _record(path: Path) -> dict[str, Any]:
+    return {
+        "path": str(path.relative_to(PROJECT_ROOT)),
+        "bytes": path.stat().st_size,
+        "sha256": _sha256(path),
+    }
+
+
 def _validate_contract(config_path: Path) -> dict[str, Any]:
     config = _load(config_path)
     if config.get("milestone") != "M7b":
@@ -75,6 +83,32 @@ def _validate_contract(config_path: Path) -> dict[str, Any]:
     return config
 
 
+def _finalize_m7b_metadata(config: dict[str, Any]) -> None:
+    """Replace legacy M7 labels without changing any predicted token scores."""
+    manifest_path = PROJECT_ROOT / config["output_root"] / "run_manifest.json"
+    manifest = _load(manifest_path)
+    for experiment in manifest["experiments"]:
+        evaluation_path = PROJECT_ROOT / experiment["evaluation"]["path"]
+        evaluation = _load(evaluation_path)
+        evaluation["milestone"] = "M7b"
+        evaluation["descriptive_only"] = True
+        evaluation["confirmatory_use_allowed"] = False
+        evaluation["inference_boundary"] = config["inference_boundary"]
+        evaluation_path.write_text(
+            json.dumps(evaluation, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        experiment["evaluation"] = _record(evaluation_path)
+    manifest["milestone"] = "M7b"
+    manifest["experimental_role"] = config["status"]
+    manifest["confirmatory_use_allowed"] = False
+    manifest["inference_boundary"] = config["inference_boundary"]
+    manifest_path.write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -100,6 +134,10 @@ def main() -> None:
     try:
         sys.argv = delegated
         run_m7_token_experiment.main()
+        finalized_config = _validate_contract(
+            (PROJECT_ROOT / args.config).resolve()
+        )
+        _finalize_m7b_metadata(finalized_config)
     finally:
         sys.argv = original_argv
 

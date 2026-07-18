@@ -1,0 +1,272 @@
+{
+  "schema_version": 1,
+  "milestone": "M7b",
+  "created_at": "2026-07-18T08:25:08.288463+00:00",
+  "analysis": "paired bird-level bootstrap over frozen-seed S1 token scores",
+  "metric_directions": {
+    "nll_improvement": "control minus treatment; positive favors BirdFlow",
+    "top1_change": "treatment minus control; positive favors BirdFlow",
+    "brier_change": "treatment minus control; negative favors BirdFlow",
+    "ece_change": "treatment minus control; negative favors BirdFlow"
+  },
+  "model_metrics": {
+    "observation_only": {
+      "nll": 2.712438012063503,
+      "top1_accuracy": 0.48833333333333334,
+      "brier_score": 0.6284114707509677,
+      "ece_15": 0.06627352081239224
+    },
+    "tracking_free_birdflow": {
+      "nll": 2.665943669794748,
+      "top1_accuracy": 0.49666666666666665,
+      "brier_score": 0.6242116687695185,
+      "ece_15": 0.06183462711051106
+    }
+  },
+  "overall_paired_effects": {
+    "nll_improvement": {
+      "estimate": 0.04649434226875515,
+      "ci_lower": -0.0615635961728791,
+      "ci_upper": 0.13864670325070616
+    },
+    "top1_change": {
+      "estimate": 0.008333333333333304,
+      "ci_lower": -0.04499999999999993,
+      "ci_upper": 0.07333333333333336
+    },
+    "brier_change": {
+      "estimate": -0.004199801981449203,
+      "ci_lower": -0.04783728679021204,
+      "ci_upper": 0.04086994757254914
+    },
+    "ece_change": {
+      "estimate": -0.0044388937018811775,
+      "ci_lower": -0.03588870927070577,
+      "ci_upper": 0.03243793023750183
+    }
+  },
+  "paired_effects_by_gap_steps": {
+    "1": {
+      "nll_improvement": {
+        "estimate": -0.0975135233253237,
+        "ci_lower": -0.404276872985065,
+        "ci_upper": 0.11357905287295589
+      },
+      "top1_change": {
+        "estimate": -0.04999999999999993,
+        "ci_lower": -0.15000000000000002,
+        "ci_upper": 0.0
+      },
+      "brier_change": {
+        "estimate": 0.07012933045625686,
+        "ci_lower": 0.0009580733999609523,
+        "ci_upper": 0.20423784956336022
+      },
+      "ece_change": {
+        "estimate": -0.00627214955165982,
+        "ci_lower": -0.01952589258784426,
+        "ci_upper": 0.04194307131692768
+      }
+    },
+    "2": {
+      "nll_improvement": {
+        "estimate": 0.08756690425798297,
+        "ci_lower": -0.007778157379943767,
+        "ci_upper": 0.23441288504516689
+      },
+      "top1_change": {
+        "estimate": 0.012500000000000067,
+        "ci_lower": 0.0,
+        "ci_upper": 0.03750000000000003
+      },
+      "brier_change": {
+        "estimate": -0.001244477927684784,
+        "ci_lower": -0.006335651688277721,
+        "ci_upper": 0.0030767470598220825
+      },
+      "ece_change": {
+        "estimate": 0.016381451394408886,
+        "ci_lower": -0.013038206283235902,
+        "ci_upper": 0.05134805338457231
+      }
+    },
+    "4": {
+      "nll_improvement": {
+        "estimate": 0.08935624475125259,
+        "ci_lower": 0.008772645239951265,
+        "ci_upper": 0.185378889925778
+      },
+      "top1_change": {
+        "estimate": 0.03750000000000003,
+        "ci_lower": -0.01874999999999999,
+        "ci_upper": 0.13124999999999998
+      },
+      "brier_change": {
+        "estimate": -0.038161699473857835,
+        "ci_lower": -0.0861659277230501,
+        "ci_upper": 0.00028143374249342
+      },
+      "ece_change": {
+        "estimate": -0.01681390546727929,
+        "ci_lower": -0.061474854522384714,
+        "ci_upper": 0.0546540959039703
+      }
+    },
+    "8": {
+      "nll_improvement": {
+        "estimate": 0.03279623372945961,
+        "ci_lower": -0.10523991444875709,
+        "ci_upper": 0.14217718567058915
+      },
+      "top1_change": {
+        "estimate": 0.0,
+        "ci_lower": -0.06562500000000004,
+        "ci_upper": 0.07187499999999997
+      },
+      "brier_change": {
+        "estimate": 0.0027511741966009806,
+        "ci_lower": -0.04978350084275007,
+        "ci_upper": 0.06250746957957745
+      },
+      "ece_change": {
+        "estimate": 0.0022952031227759934,
+        "ci_lower": -0.041054301408003105,
+        "ci_upper": 0.03393090525642038
+      }
+    }
+  },
+  "seed_effects": [
+    {
+      "seed": 42,
+      "nll_improvement": 0.05262488331645754,
+      "top1_change": -0.008333333333333415,
+      "brier_change": 0.002509121100107814,
+      "ece_change": -0.010911898035556034
+    },
+    {
+      "seed": 43,
+      "nll_improvement": 0.02213651789352289,
+      "top1_change": -0.008333333333333304,
+      "brier_change": 0.0193076600631078,
+      "ece_change": -0.03602037119368712
+    },
+    {
+      "seed": 44,
+      "nll_improvement": 0.028942038056750885,
+      "top1_change": 0.024999999999999967,
+      "brier_change": -0.02135641872882843,
+      "ece_change": -0.02284905010213456
+    },
+    {
+      "seed": 45,
+      "nll_improvement": 0.06546136500934763,
+      "top1_change": 0.008333333333333304,
+      "brier_change": -0.001972494522730517,
+      "ece_change": 0.008405071248610813
+    },
+    {
+      "seed": 46,
+      "nll_improvement": 0.06330690706769637,
+      "top1_change": 0.024999999999999967,
+      "brier_change": -0.019486877818902237,
+      "ece_change": -0.011718496990700558
+    }
+  ],
+  "seed_agreement": {
+    "nll_improvement_positive": 5,
+    "seed_count": 5
+  },
+  "decision": {
+    "evaluated": false,
+    "strong_claim_supported": null,
+    "reason": "The external cohort was exposed during M7; M7b effects are descriptive engineering regression results only."
+  },
+  "descriptive_only": true,
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 20260718,
+    "confidence_level": 0.95
+  },
+  "counts": {
+    "birds": 8,
+    "seeds": 5,
+    "control_s1_token_scores": 600,
+    "treatment_s1_token_scores": 600
+  },
+  "design_inputs": [
+    {
+      "path": "configs/m7b_token_experiment.json",
+      "bytes": 1723,
+      "sha256": "70d0311db3651f0de979f5a182e28767d9c3e0acdfe7335b15aa9ebde453a29d"
+    },
+    {
+      "path": "docs/research/M7B_TOKEN_BENCHMARK.json",
+      "bytes": 17916,
+      "sha256": "e078bfd87207b361880b1ff3fa70a73d22f86b387df289885161179f91ef11cc"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/run_manifest.json",
+      "bytes": 5872,
+      "sha256": "276389d2e70f5d014655da559a5bbe38e5a96e0eae6da547ad74cf4eb47d2f15"
+    }
+  ],
+  "evaluation_inputs": [
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/observation_only/token_evaluation.json",
+      "bytes": 123002,
+      "sha256": "c226e0dd108864423a1c93ff9b7dfc51255d6a071786f533df0afb357f4b3d3a"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_42/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123248,
+      "sha256": "b323c6a496fb16ab0144fd0c6bbffeb5bca8267431898774807590b88733fd28"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/observation_only/token_evaluation.json",
+      "bytes": 123044,
+      "sha256": "fd116eb69258b64375886601c40e60e128f9e3f6de131a5c6dbe490a04d5ff23"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_43/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123231,
+      "sha256": "22ecebf8a897c9c45f3eb9a568b1eded8f051af0a8fec7574779aeb638bfbc09"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/observation_only/token_evaluation.json",
+      "bytes": 123038,
+      "sha256": "da630bfc89b716cc9afdc68d3970f2e566e344ae93589909570158f8c5442208"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_44/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123281,
+      "sha256": "cef10823895d71d917daa46ef4963c67ede8ced67a276c7077a41da1a96f88f2"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/observation_only/token_evaluation.json",
+      "bytes": 123051,
+      "sha256": "04ae362da8f339516b2129f3ee22651439a4b803c66507cfe6d8a271acec5d6a"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_45/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123351,
+      "sha256": "1edfe15e55a85df5322529c6851939161d9998579ce199bd62cefc1048c81094"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/observation_only/token_evaluation.json",
+      "bytes": 123073,
+      "sha256": "43194c375c807c06828df590953739dca42eea2cc052880801a750107904a6b1"
+    },
+    {
+      "path": "results/paper/m7b/geographic_smoothed_token/seed_46/tracking_free_birdflow/token_evaluation.json",
+      "bytes": 123299,
+      "sha256": "ddbcd1db9af43b75c8a9855ff3c68678b66c8d6b712d3e3e5fd71d9b484fbe1a"
+    }
+  ],
+  "validation_checks": {
+    "complete_matrix": true,
+    "paired_token_keys_exact": true,
+    "paired_targets_exact": true,
+    "metrics_recomputed_from_token_scores": true
+  },
+  "scope_limit": "M7b is a posthoc engineering regression on already exposed external birds. It may compare implementations descriptively but cannot establish a new confirmatory BirdFlow effect."
+}
