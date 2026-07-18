@@ -20,6 +20,14 @@
   American Woodcock 参数证据。
 - `M7_DRYAD_TRACKING_AUDIT.json`：公开 Dryad 候选的源文件哈希、字段可用性、质量、
   发布后覆盖和历史参考重叠证据。
+- `M8_MOVEBANK_EBIRD_SCREENING.json`：跨物种 Movebank × eBird 候选、事件级发布后
+  覆盖、许可/引用状态和 BirdFlow LOO 参数证据的冻结清单。
+- `M8_MOVEBANK_EBIRD_PAIR_REPORT.md`：M8 配对结论、审计定义、质量限制、候选优先级
+  和进入正式实验前的停止条件。
+- `M8_MOVEBANK_EBIRD_REPORT_ARTIFACT.json`：可移植 HTML 技术报告的完整 manifest、
+  bounded snapshot、图表/表格和来源映射。
+- `M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql`：复现报告 bounded snapshot 的 SQL，并指回
+  M8 冻结筛选 manifest 与执行 notebook。
 
 ## 强制规则
 
@@ -44,4 +52,4 @@
 - `PLANNED`：尚未下载或尚未生成。
 - `NOT_FOR_PAPER`：仅供冒烟、调试或历史兼容，不得形成论文结论。
 
-最后更新：2026-07-17。
+最后更新：2026-07-18。

@@ -133,6 +133,30 @@ M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说�
 `LOO_PARAMETER_PROVENANCE=VERIFIED` 只说明参数未读取目标物种 tracking。二者都不等同于
 完整论文资格。
 
+## 施工中：M8 跨物种 Movebank × eBird 配对
+
+| 状态 | 文件/门槛 | 完成内容 | 验证 |
+|---|---|---|---|
+| `DONE` | `configs/m8_movebank_ebird_screening.json` | 冻结物种交集、许可、传感器、区域、发布日与覆盖门槛 | JSON 解析与配置回归测试 |
+| `DONE` | `scripts/export_m8_species_metadata.R` | 导出 eBird 2023 可用物种、BirdFlow 2026 模型物种与 validation summary | R 导出行数和关键字段检查 |
+| `DONE` | `scripts/screen_m8_movebank_ebird_pairs.py` | exact scientific-name 配对、Movebank 元数据筛选、eBird 文件目录核验与事件级发布后覆盖审计 | API 响应不序列化密钥；候选/覆盖/manifest 一致性测试 |
+| `DONE` | `notebooks/m8_movebank_ebird_screening.ipynb` | 复现候选排序、覆盖、许可、引用与 BirdFlow 历史 tracking 泄漏表 | 从头执行；6 个 code cells 全部成功 |
+| `DONE` | `docs/research/M8_MOVEBANK_EBIRD_SCREENING.json` | 冻结 100 个元数据级配对、4 个事件级候选及源文件 SHA-256 | 生成结果与 manifest 自动核验 |
+| `DONE` | `docs/research/M8_MOVEBANK_EBIRD_PAIR_REPORT.md` | 记录配对结论、审计定义、数据质量、限制和下一步 | 数值与 notebook/manifest 交叉核验 |
+| `DONE` | `docs/research/M8_MOVEBANK_EBIRD_REPORT_ARTIFACT.json` | 冻结技术报告叙事、指标、原生图表、审计表与来源映射 | portable artifact validation/package 通过；16 blocks、1 chart、2 tables |
+| `DONE` | `docs/research/M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql` | 用可执行 `VALUES` 查询复现报告 bounded snapshot，并指回冻结 manifest/notebook | SQL 语法与 artifact source contract 校验 |
+| `DONE_STRUCTURAL_QA` | `results/paper/m8/movebank_ebird_pair_report.html` | 自包含可移植技术报告 | package/structural verification 通过；WSL 无 Chromium，交互/viewport QA 未自动执行 |
+| `DONE` | `tests/test_m8_movebank_ebird_screening.py` | 物种交集、候选排名、覆盖阈值与凭据不落盘回归测试 | 3/3 通过 |
+| `READY_NEXT` | Bald Eagle `430263960` | 7 只发布后鸟达到至少 10 个 ISO 周；eBird 2023 周产品与 BirdFlow 支持均存在 | DOI/许可已核验；优先作为确认性物种 |
+| `READY_NEXT` | Long-billed Curlew `42451582` | 9 只发布后鸟通过覆盖门槛，为当前最大合格队列 | study citation 字段为空；正式下载前补推荐引用 |
+| `READY_NEXT` | Turkey Vulture `481458` | 6 只发布后鸟通过覆盖门槛，可作为生态复制 | DOI/许可已核验；仍需个体标识重叠审计 |
+| `PILOT_ONLY` | Broad-winged Hawk `28691134` | 仅 1 只发布后鸟达到 10 周 | 发布后覆盖不足，不能进入确认性比较 |
+| `PLANNED` | M8 原始输入冻结与 LOO prior 重建 | 下载选定 Movebank 事件/reference tables、eBird 27 km GeoTIFF，并为每物种重建 tracking-free prior | 哈希、引用、个体/时间重叠、52 周、质量守恒、raster support 与 S1 投影 QA |
+
+M8 的 `PASS_POST_RELEASE_PAIR` 是数据获取优先级，不是论文资格。正式训练/评估前仍须
+冻结原始文件、闭合推荐引用，并证明测试个体和测试时间未进入 BirdFlow tracking 参考或
+任何目标物种调参步骤。
+
 ## 已完成：研究记录基础设施
 
 | 状态 | 文件 | 完成内容 | 验证 |
@@ -181,6 +205,9 @@ M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说�
   all-species LOO 组合核验为 `obs1.0/ent0.001443/dist0.008658/pow0.2`。公开 Dryad 队列已
   通过 Gate B；当前正式实验的唯一资格阻塞是重建/取得对应 LOO 模型并完成 52 周、质量
   守恒和 S1 投影 QA。Movebank `351564596` 无权限只影响可选扩展。
+- M8 已找到三个可操作的跨物种配对：Bald Eagle、Long-billed Curlew 和 Turkey Vulture。
+  它们解除“没有可下载候选”的阻塞，但尚未解除原始文件冻结、引用闭合、BirdFlow 历史
+  tracking 标识重叠和每物种 LOO prior 重建的论文资格阻塞。Broad-winged Hawk 仅保留为 pilot。
 - 历史 `data/*.csv` 尚未补齐 DOI、许可和推荐引用，暂不能进入正式论文实验。
 
-最后更新：2026-07-17。
+最后更新：2026-07-18。

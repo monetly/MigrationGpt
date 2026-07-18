@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "ebirdst_version_year": 2023,
+  "birdflow_collection_release_cutoff": "2026-04-15",
+  "region": {
+    "name": "americas",
+    "minimum_latitude": -60.0,
+    "maximum_latitude": 80.0,
+    "minimum_longitude": -170.0,
+    "maximum_longitude": -30.0
+  },
+  "accepted_location_sensors": {
+    "653": "GPS",
+    "82798": "Argos Doppler Shift",
+    "3090218818": "GNSS"
+  },
+  "thresholds": {
+    "minimum_study_individuals": 6,
+    "minimum_study_locations": 500,
+    "minimum_ebird_migration_quality": 2,
+    "minimum_post_release_iso_weeks_per_bird": 10,
+    "minimum_post_release_eligible_birds": 6
+  },
+  "candidates": [
+    {
+      "study_id": "28691134",
+      "species_code": "brwhaw",
+      "scientific_name": "Buteo platypterus",
+      "common_name": "Broad-winged Hawk",
+      "role": "official_collection_replication"
+    },
+    {
+      "study_id": "42451582",
+      "species_code": "lobcur",
+      "scientific_name": "Numenius americanus",
+      "common_name": "Long-billed Curlew",
+      "role": "primary_confirmatory_candidate"
+    },
+    {
+      "study_id": "1418296656",
+      "species_code": "lobcur",
+      "scientific_name": "Numenius americanus",
+      "common_name": "Long-billed Curlew",
+      "role": "independent_training_or_replication_source"
+    },
+    {
+      "study_id": "481458",
+      "species_code": "turvul",
+      "scientific_name": "Cathartes aura",
+      "common_name": "Turkey Vulture",
+      "role": "primary_confirmatory_candidate"
+    },
+    {
+      "study_id": "1393954358",
+      "species_code": "turvul",
+      "scientific_name": "Cathartes aura",
+      "common_name": "Turkey Vulture",
+      "role": "independent_training_or_replication_source"
+    },
+    {
+      "study_id": "430263960",
+      "species_code": "baleag",
+      "scientific_name": "Haliaeetus leucocephalus",
+      "common_name": "Bald Eagle",
+      "role": "secondary_confirmatory_candidate"
+    }
+  ]
+}

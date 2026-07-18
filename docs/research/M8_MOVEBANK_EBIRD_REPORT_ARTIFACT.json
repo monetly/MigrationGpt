@@ -1,0 +1,484 @@
+{
+  "surface": "report",
+  "manifest": {
+    "version": 1,
+    "surface": "report",
+    "title": "M8 Movebank × eBird 跨物种配对审计",
+    "description": "面向模型施工的可复现数据配对、覆盖与独立性技术报告。",
+    "generatedAt": "2026-07-18T12:00:00+08:00",
+    "filters": [],
+    "cards": [
+      {
+        "id": "metadata_pairs_card",
+        "description": "通过 exact scientific-name、区域、传感器、许可和 eBird 质量门槛的元数据级配对。",
+        "dataset": "summary",
+        "sourceId": "m8_screening",
+        "metrics": [
+          {
+            "label": "元数据级配对",
+            "field": "metadata_pairs",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "passing_pairs_card",
+        "description": "同时达到发布后每物种至少 6 只鸟、每鸟至少 10 个 ISO 周的 study。",
+        "dataset": "summary",
+        "sourceId": "m8_screening",
+        "metrics": [
+          {
+            "label": "通过事件级门槛",
+            "field": "passing_pairs",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "eligible_birds_card",
+        "description": "三个通过 study 中满足发布后周覆盖门槛的个体总数。",
+        "dataset": "summary",
+        "sourceId": "m8_screening",
+        "metrics": [
+          {
+            "label": "合格发布后鸟数",
+            "field": "eligible_birds",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "ebird_objects_card",
+        "description": "每个详细候选在 eBird 2023 文件目录中的对象数。",
+        "dataset": "summary",
+        "sourceId": "m8_screening",
+        "metrics": [
+          {
+            "label": "每物种 eBird 对象",
+            "field": "ebird_objects_per_species",
+            "format": "number"
+          }
+        ]
+      }
+    ],
+    "charts": [
+      {
+        "id": "eligible_birds_chart",
+        "title": "详细候选的发布后合格鸟数",
+        "subtitle": "2026-04-15 后；每鸟至少 10 个有效 ISO 周；虚线门槛为 6 只鸟。",
+        "intent": "comparison",
+        "question": "哪些候选 study 达到确认性事件覆盖门槛？",
+        "rationale": "四个同粒度候选适合用水平条形图比较合格个体数；长物种名保持可读，并以参考线显示预注册门槛。",
+        "type": "horizontalBar",
+        "dataset": "confirmation_candidates",
+        "sourceId": "m8_screening",
+        "valueFormat": "number",
+        "encodings": {
+          "x": {
+            "field": "species",
+            "type": "nominal",
+            "label": "物种"
+          },
+          "y": {
+            "field": "eligible_birds",
+            "type": "quantitative",
+            "label": "≥10 周鸟数"
+          },
+          "tooltip": [
+            {
+              "field": "study_id",
+              "type": "text",
+              "label": "Movebank study"
+            },
+            {
+              "field": "valid_post_release_events",
+              "type": "quantitative",
+              "label": "发布后有效事件",
+              "format": "number"
+            },
+            {
+              "field": "status",
+              "type": "text",
+              "label": "状态"
+            }
+          ]
+        },
+        "palette": {
+          "kind": "identity",
+          "name": "blue"
+        },
+        "labels": {
+          "values": "all"
+        },
+        "referenceLines": [
+          {
+            "axis": "y",
+            "value": 6,
+            "label": "确认门槛",
+            "color": "neutral",
+            "lineStyle": "dashed"
+          }
+        ],
+        "settings": {
+          "orientation": "horizontal",
+          "sort": "custom",
+          "showValues": true
+        },
+        "comparisonContext": {
+          "baseline": "至少 6 只鸟",
+          "denominator": "每个 Movebank study 的发布后目标物种个体",
+          "grain": "study × species",
+          "unit": "birds"
+        }
+      }
+    ],
+    "tables": [
+      {
+        "id": "candidate_table",
+        "title": "Movebank 事件级候选",
+        "subtitle": "cutoff=2026-04-15；有效经纬度；每鸟至少 10 个 ISO 周；确认门槛至少 6 只鸟。",
+        "dataset": "candidate_details",
+        "sourceId": "m8_screening",
+        "columns": [
+          {
+            "field": "species",
+            "label": "物种",
+            "type": "text"
+          },
+          {
+            "field": "study_id",
+            "label": "Movebank study",
+            "type": "text"
+          },
+          {
+            "field": "role",
+            "label": "角色",
+            "type": "text"
+          },
+          {
+            "field": "lifetime_events",
+            "label": "终身事件",
+            "format": "number"
+          },
+          {
+            "field": "valid_post_release_events",
+            "label": "发布后有效事件",
+            "format": "number"
+          },
+          {
+            "field": "eligible_birds",
+            "label": "≥10 周鸟数",
+            "format": "number"
+          },
+          {
+            "field": "license",
+            "label": "许可",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "状态",
+            "type": "text"
+          }
+        ]
+      },
+      {
+        "id": "birdflow_independence_table",
+        "title": "BirdFlow 焦点物种历史 tracking 参考量",
+        "subtitle": "LOO 参数选择先排除焦点物种；这些计数用于识别仍需完成的标识重叠审计。",
+        "dataset": "birdflow_independence",
+        "sourceId": "birdflow_validation",
+        "columns": [
+          {
+            "field": "species",
+            "label": "物种",
+            "type": "text"
+          },
+          {
+            "field": "train_tracking_intervals",
+            "label": "train tracking intervals",
+            "format": "number"
+          },
+          {
+            "field": "test_tracking_intervals",
+            "label": "test tracking intervals",
+            "format": "number"
+          },
+          {
+            "field": "interpretation",
+            "label": "解释",
+            "type": "text"
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "id": "m8_screening",
+        "label": "M8 冻结筛选 manifest 与执行 notebook",
+        "path": "docs/research/M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql"
+      },
+      {
+        "id": "birdflow_validation",
+        "label": "BirdFlow 2026 validation archive",
+        "path": "docs/research/M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql",
+        "href": "https://doi.org/10.5281/zenodo.19634291"
+      },
+      {
+        "id": "movebank_access",
+        "label": "Movebank data access and API documentation",
+        "href": "https://www.movebank.org/cms/movebank-content/access-data"
+      },
+      {
+        "id": "ebird_status",
+        "label": "eBird Status Data Products 2023",
+        "href": "https://doi.org/10.2173/WZTW8903"
+      },
+      {
+        "id": "birdflow_method",
+        "label": "BirdFlow method paper",
+        "href": "https://doi.org/10.1186/s40462-026-00651-z"
+      }
+    ],
+    "blocks": [
+      {
+        "id": "title",
+        "type": "markdown",
+        "body": "# M8 Movebank × eBird 跨物种配对审计"
+      },
+      {
+        "id": "technical_summary",
+        "type": "markdown",
+        "sourceId": "m8_screening",
+        "body": "## 技术摘要\n\n不必等待受限的 American Woodcock study。严格筛选得到 100 个 metadata-level 配对；事件级审计确认 Bald Eagle `430263960`、Long-billed Curlew `42451582` 和 Turkey Vulture `481458` 三个 study 通过发布后覆盖门槛，共 22 只合格鸟。Bald Eagle 的 BirdFlow 历史 tracking interval 为 0/0，是首个确认性物种的最佳选择；Broad-winged Hawk 仅 1 只鸟达到 10 周，只能作为 pipeline pilot。"
+      },
+      {
+        "id": "metrics",
+        "type": "metric-strip",
+        "cardIds": [
+          "metadata_pairs_card",
+          "passing_pairs_card",
+          "eligible_birds_card",
+          "ebird_objects_card"
+        ]
+      },
+      {
+        "id": "key_findings",
+        "type": "markdown",
+        "body": "## 关键发现\n\n优先顺序为：Bald Eagle 用于最干净的确认性实验；Long-billed Curlew 提供最大发布后合格队列；Turkey Vulture 用于运动生态差异较大的复制。两个历史 study 适合作为训练/复现来源，但发布后覆盖不足，不能替代确认集。"
+      },
+      {
+        "id": "eligible_birds_chart_block",
+        "type": "chart",
+        "chartId": "eligible_birds_chart"
+      },
+      {
+        "id": "candidate_table_block",
+        "type": "table",
+        "tableId": "candidate_table"
+      },
+      {
+        "id": "scope_definitions",
+        "type": "markdown",
+        "body": "## 范围与定义\n\n配对要求 canonical scientific name 精确一致、Movebank 账号可见且可下载、位置传感器为 GPS/GNSS/Argos、study 至少 6 个体和 500 个部署位置、eBird 2023 四季质量最小值至少 2，并存在 `config.json` 与 weekly abundance median/lower/upper 27 km GeoTIFF。`PASS_POST_RELEASE_PAIR` 只表示值得冻结数据，不代表论文正式资格。"
+      },
+      {
+        "id": "methodology",
+        "type": "markdown",
+        "sourceId": "m8_screening",
+        "body": "## 方法\n\n筛选起点为 8,651 条 Movebank study 元数据、2,981 个 eBird 2023 物种，以及 152 个含 `LOO_ST098_and_LL` 行的 BirdFlow 验证物种。详细审计只读取 2026-04-15 之后的目标物种事件；剔除无效时间、越界坐标、`visible=false` 和重复 event ID，再按个体统计不同 ISO 周。原始事件只在内存中审计，凭据不写入结果。条形图只用于比较四个候选与 6 只鸟门槛；表格中的 exact counts 才是审计依据。"
+      },
+      {
+        "id": "independence",
+        "type": "markdown",
+        "body": "## BirdFlow 独立性边界\n\n四个详细物种的 tracking-free 参数均为 `obs=1.0, ent=0.001443, dist=0.008658, pow=0.2`。LOO 规则只保证超参数选择排除焦点物种；归档仍用焦点数据做事后验证，不能据此宣称整个流程未见过该物种。"
+      },
+      {
+        "id": "independence_table_block",
+        "type": "table",
+        "tableId": "birdflow_independence_table"
+      },
+      {
+        "id": "limitations",
+        "type": "markdown",
+        "body": "## 限制与稳健性\n\n本轮未冻结 Movebank 原始 event/reference/deployment 文件，也未下载 eBird GeoTIFF，因此尚未完成文件哈希、raster support、52 周质量守恒或 S1 投影 QA。Long-billed Curlew `42451582` 的 study citation 字段为空；Broad-winged Hawk 要求联系 PI。Long-billed Curlew 和 Turkey Vulture 仍需核验候选 bird/tag 与 BirdFlow 历史 tracking 参考是否重叠。任何一项失败都应阻止确认性 token score。"
+      },
+      {
+        "id": "next_steps",
+        "type": "markdown",
+        "body": "## 下一步\n\n1. 先冻结 Bald Eagle 的发布后 event/reference/deployment 表和 eBird weekly 27 km 产品，并记录 SHA-256。\n2. 用已冻结的 all-species LOO 参数重建 150 km、52 周 prior，完成质量守恒和 S1 投影 QA。\n3. 冻结 bird/tag/event ID、周目标、tokenizer 支持域和停止规则后运行 observation-only 与 observation+BirdFlow 配对实验。\n4. 按同一契约扩展 Long-billed Curlew，再以 Turkey Vulture 做生态复制。"
+      },
+      {
+        "id": "further_questions",
+        "type": "markdown",
+        "body": "## 后续科学问题\n\n- BirdFlow prior 的收益是否在追踪数据最稀缺的鸟与最长预测跨度上最大？\n- 结果是否跨猛禽、食腐鸟和鸻形目保持同方向？\n- geographic tokenizer 的单格内误差上界是否会在不同物种支持域下改变 token NLL 与公里误差的排序？"
+      }
+    ]
+  },
+  "snapshot": {
+    "version": 1,
+    "generatedAt": "2026-07-18T12:00:00+08:00",
+    "status": "ready",
+    "datasets": {
+      "summary": [
+        {
+          "metadata_pairs": 100,
+          "passing_pairs": 3,
+          "eligible_birds": 22,
+          "ebird_objects_per_species": 183
+        }
+      ],
+      "candidate_details": [
+        {
+          "priority": 1,
+          "species": "Bald Eagle",
+          "study_id": "430263960",
+          "role": "确认候选",
+          "lifetime_events": 122683,
+          "valid_post_release_events": 1813,
+          "eligible_birds": 7,
+          "license": "CC BY-NC",
+          "status": "PASS_POST_RELEASE_PAIR"
+        },
+        {
+          "priority": 2,
+          "species": "Long-billed Curlew",
+          "study_id": "42451582",
+          "role": "确认候选",
+          "lifetime_events": 431242,
+          "valid_post_release_events": 5638,
+          "eligible_birds": 9,
+          "license": "CC BY-NC",
+          "status": "PASS_POST_RELEASE_PAIR"
+        },
+        {
+          "priority": 3,
+          "species": "Turkey Vulture",
+          "study_id": "481458",
+          "role": "确认候选",
+          "lifetime_events": 1560479,
+          "valid_post_release_events": 6578,
+          "eligible_birds": 6,
+          "license": "CC BY",
+          "status": "PASS_POST_RELEASE_PAIR"
+        },
+        {
+          "priority": 4,
+          "species": "Broad-winged Hawk",
+          "study_id": "28691134",
+          "role": "pipeline pilot",
+          "lifetime_events": 75882,
+          "valid_post_release_events": 2009,
+          "eligible_birds": 1,
+          "license": "CC BY",
+          "status": "PILOT_INSUFFICIENT_POST_RELEASE_COVERAGE"
+        },
+        {
+          "priority": 5,
+          "species": "Long-billed Curlew",
+          "study_id": "1418296656",
+          "role": "历史训练/复现",
+          "lifetime_events": 425412,
+          "valid_post_release_events": 258,
+          "eligible_birds": 1,
+          "license": "CC BY-NC",
+          "status": "READY_HISTORICAL_TRAINING_SOURCE"
+        },
+        {
+          "priority": 6,
+          "species": "Turkey Vulture",
+          "study_id": "1393954358",
+          "role": "历史训练/复现",
+          "lifetime_events": 29011623,
+          "valid_post_release_events": 34816,
+          "eligible_birds": 1,
+          "license": "CC BY-NC",
+          "status": "READY_HISTORICAL_TRAINING_SOURCE"
+        }
+      ],
+      "confirmation_candidates": [
+        {
+          "priority": 1,
+          "species": "Bald Eagle",
+          "study_id": "430263960",
+          "lifetime_events": 122683,
+          "valid_post_release_events": 1813,
+          "eligible_birds": 7,
+          "license": "CC BY-NC",
+          "status": "PASS_POST_RELEASE_PAIR"
+        },
+        {
+          "priority": 2,
+          "species": "Long-billed Curlew",
+          "study_id": "42451582",
+          "lifetime_events": 431242,
+          "valid_post_release_events": 5638,
+          "eligible_birds": 9,
+          "license": "CC BY-NC",
+          "status": "PASS_POST_RELEASE_PAIR"
+        },
+        {
+          "priority": 3,
+          "species": "Turkey Vulture",
+          "study_id": "481458",
+          "lifetime_events": 1560479,
+          "valid_post_release_events": 6578,
+          "eligible_birds": 6,
+          "license": "CC BY",
+          "status": "PASS_POST_RELEASE_PAIR"
+        },
+        {
+          "priority": 4,
+          "species": "Broad-winged Hawk",
+          "study_id": "28691134",
+          "lifetime_events": 75882,
+          "valid_post_release_events": 2009,
+          "eligible_birds": 1,
+          "license": "CC BY",
+          "status": "PILOT_INSUFFICIENT_POST_RELEASE_COVERAGE"
+        }
+      ],
+      "birdflow_independence": [
+        {
+          "priority": 1,
+          "species": "Bald Eagle",
+          "train_tracking_intervals": 0,
+          "test_tracking_intervals": 0,
+          "interpretation": "最干净；归档焦点验证仅使用 banding"
+        },
+        {
+          "priority": 2,
+          "species": "Long-billed Curlew",
+          "train_tracking_intervals": 6777,
+          "test_tracking_intervals": 2905,
+          "interpretation": "LOO 参数独立；仍需核对 bird/tag 标识"
+        },
+        {
+          "priority": 3,
+          "species": "Turkey Vulture",
+          "train_tracking_intervals": 6738,
+          "test_tracking_intervals": 2900,
+          "interpretation": "LOO 参数独立；仍需核对 bird/tag 标识"
+        },
+        {
+          "priority": 4,
+          "species": "Broad-winged Hawk",
+          "train_tracking_intervals": 3844,
+          "test_tracking_intervals": 1650,
+          "interpretation": "发布后覆盖不足，且仍需历史标识审计"
+        }
+      ]
+    },
+    "accessIssues": []
+  },
+  "sources": [],
+  "package_info": {
+    "originUrl": "artifact://m8-movebank-ebird-pair-audit",
+    "controls": {
+      "edit": false,
+      "refresh": false,
+      "share": false
+    },
+    "notes": "Chart map: Key findings asks which four studies cross the six-bird threshold; horizontalBar uses species and eligible_birds with the full candidate audit as context. Exact lookup remains in the two source-backed tables."
+  }
+}
