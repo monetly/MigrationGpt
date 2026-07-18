@@ -10,10 +10,14 @@ Movebank 研究与 eBird Status & Trends 2023 产品之间，严格按科学名�
 2. Turkey Vulture，Movebank `481458`；
 3. Bald Eagle，Movebank `430263960`。
 
+其中 Bald Eagle `430263960` 已从候选推进到真实数据冻结：Movebank 发布后事件与 6 张
+reference 表、eBird 2023 `config.json` 和 3 张 52-band weekly 27 km GeoTIFF 均已下载、
+哈希并通过配对质量审计，状态为 `READY_FOR_BIRDFLOW_REBUILD`。
+
 这里的 `PASS_POST_RELEASE_PAIR` 只表示“同物种数据可取得 + 发布后事件覆盖合格 +
-eBird 周产品完整 + BirdFlow LOO 参数行存在”，还不等于论文正式实验资格。正式使用前
-仍须冻结原始文件、核验推荐引用、审计训练/测试个体标识重叠，并验证 eBird raster 对
-全部 token 目标的空间支持。
+eBird 周产品完整 + BirdFlow LOO 参数行存在”。即使 Bald Eagle 已完成原始配对冻结，
+也还不等于论文正式实验资格；仍须重建并冻结 tracking-free BirdFlow prior、完成
+geographic tokenizer QA，并在固定周目标上运行配对模型评估。
 
 ## 冻结筛选契约
 
@@ -48,6 +52,24 @@ Long-billed Curlew `42451582` 的发布后响应另有 121 条无效坐标和 1,
 `481458` 与 Bald Eagle `430263960` 的发布后目标物种响应没有无效时间、无效坐标、
 不可见事件或重复 event ID。Broad-winged Hawk 的 4,496 条目标物种响应中只有 2,009 条
 有效坐标，且仅 1 只鸟达到 10 周，因此不能降阈值冒充确认集。
+
+## Bald Eagle 原始配对冻结结果
+
+Movebank 下载固定为 `timestamp_start=20260415000000000`，共取得 2,212 条发布后事件；
+按科学名 `Haliaeetus leucocephalus` 精确过滤后排除 399 条非目标物种事件，保留的
+1,813 条目标事件全部具有有效 ID、时间、经纬度和可见性，且没有重复 event ID。
+筛选 manifest 预期的 1,813 条有效事件与 7 只合格鸟均与实际下载逐项一致。
+
+8 只发布后目标鸟中有 7 只达到至少 10 个 ISO 周；这 7 只鸟产生 1,801 条候选事件。
+每只鸟每周选取最接近周四 12:00 的真实观测、不做插值，得到 86 个周目标，覆盖 7 只鸟，
+每鸟 10–14 周。三张 eBird 栅格均为 EPSG:8857、27 km、1,276 × 618、52 bands，网格完全
+一致；2,109,104 个有限栅格单元中 lower ≤ median ≤ upper 的违反数为 0。候选事件
+1,801/1,801、周目标 86/86 均获得 raster support。
+
+因此这批数据已经足以进入 BirdFlow 预处理与重建，但尚不足以宣称模型或论文结果。
+完整哈希、字段质量、周覆盖与 raster QA 见
+`docs/research/M8_BALD_EAGLE_PAIR_AUDIT.json`；可复跑审计 notebook 为
+`notebooks/m8_bald_eagle_pair_quality.ipynb`。
 
 ## BirdFlow 独立性边界
 
@@ -93,17 +115,17 @@ dist_pow=0.2
 
 ## 下一施工门槛
 
-1. 先冻结三个通过 study 的发布后 event/reference/deployment 表和 SHA-256，不下载整个
-   数千万行历史事件库；
-2. 冻结 Bald Eagle、Long-billed Curlew、Turkey Vulture 的 eBird weekly
-   median/lower/upper 与 `config.json`；
-3. 用相同 LOO 参数分别重建 150 km、52 周 BirdFlow prior；
-4. geographic tokenizer 的格网只由冻结 eBird/BirdFlow 支持域定义，不读取测试轨迹，
+1. 以已冻结的 Bald Eagle eBird 2023 产品和 all-species LOO 参数重建 150 km、52 周
+   BirdFlow prior，并完成质量守恒、动态 mask 和周间转移 QA；
+2. geographic tokenizer 的格网只由冻结 eBird/BirdFlow 支持域定义，不读取测试轨迹，
    并保持 encode/decode 误差最多为一个格内误差；
-5. 对训练、校准、测试做 bird/tag/event ID、精确时间坐标和 raster-support 审计；
-6. 在任何 token score 计算前冻结物种、study、个体 ID、周目标、融合权重与停止规则。
+3. 在任何 token score 计算前冻结 7 只鸟、86 个周目标、融合权重、随机种子和停止规则，
+   运行 observation-only 与 observation+BirdFlow 配对实验；
+4. 完成 Bald Eagle 模型验证后，按同一下载与 QA 契约扩展 Long-billed Curlew，再以
+   Turkey Vulture 做生态复制。
 
 机器可读结果见 `docs/research/M8_MOVEBANK_EBIRD_SCREENING.json`；可复跑 notebook 为
-`notebooks/m8_movebank_ebird_screening.ipynb`。
+`notebooks/m8_movebank_ebird_screening.ipynb`。Bald Eagle 实际下载后的机器可读审计见
+`docs/research/M8_BALD_EAGLE_PAIR_AUDIT.json`。
 
 最后更新：2026-07-18。

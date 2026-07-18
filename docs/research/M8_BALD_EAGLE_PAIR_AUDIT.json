@@ -1,0 +1,425 @@
+{
+  "schema_version": 1,
+  "status": "READY_FOR_BIRDFLOW_REBUILD",
+  "paper_eligible": false,
+  "paper_eligibility_note": "The frozen pair can enter BirdFlow preprocessing only after all quality checks pass; paper eligibility still requires a rebuilt tracking-free prior, frozen tokenizer, and paired model evaluation.",
+  "pair": {
+    "study_id": "430263960",
+    "species_code": "baleag",
+    "scientific_name": "Haliaeetus leucocephalus",
+    "movebank_doi": "10.5441/001/1.702",
+    "movebank_license": "CC_BY_NC",
+    "movebank_last_deployed_location": "2026-07-14 14:27:34.000",
+    "ebirdst_doi": "10.2173/WZTW8903",
+    "ebirdst_version_year": 2023,
+    "release_cutoff": "2026-04-15"
+  },
+  "quality_checks": {
+    "movebank_status_downloaded": true,
+    "movebank_post_release_scope_frozen": true,
+    "movebank_download_access_confirmed": true,
+    "movebank_license_is_cc_by_nc": true,
+    "ebird_status_downloaded": true,
+    "credentials_not_serialized": true,
+    "tracking_gate_passed": true,
+    "screening_reconciliation_matches": true,
+    "all_rasters_have_52_bands": true,
+    "all_rasters_have_crs": true,
+    "raster_grids_identical": true,
+    "uncertainty_ordering_valid": true,
+    "all_candidate_events_have_raster_support": true,
+    "all_weekly_targets_have_raster_support": true
+  },
+  "screening_reconciliation": {
+    "expected_valid_event_rows": 1813,
+    "downloaded_valid_unique_rows": 1813,
+    "expected_eligible_birds": 7,
+    "downloaded_eligible_birds": 7,
+    "matches": true
+  },
+  "tracking_scope": {
+    "downloaded_event_rows_all_taxa": 2212,
+    "target_species_event_rows": 1813,
+    "non_target_event_rows_excluded": 399,
+    "taxon_filter": "Haliaeetus leucocephalus"
+  },
+  "tracking": {
+    "eligibility": "ELIGIBLE_POST_RELEASE_CANDIDATE",
+    "independent_test_gate_passed": true,
+    "release_cutoff": "2026-04-15",
+    "release_cutoff_inclusive": true,
+    "thresholds": {
+      "minimum_post_release_birds": 6,
+      "minimum_unique_iso_weeks_per_bird": 10
+    },
+    "missing_required_columns": [],
+    "quality": {
+      "input_rows": 1813,
+      "valid_rows_before_deduplication": 1813,
+      "valid_unique_rows": 1813,
+      "missing_bird_identifier_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_longitude_rows": 0,
+      "invalid_latitude_rows": 0,
+      "not_visible_rows": 0,
+      "duplicate_event_id_extra_rows": 0,
+      "duplicate_bird_timestamp_coordinate_extra_rows": 0
+    },
+    "time": {
+      "minimum": "2026-04-15T00:00:32",
+      "maximum": "2026-07-18T03:00:17",
+      "rows_by_year": {
+        "2026": 1813
+      }
+    },
+    "birds": {
+      "valid_unique": 8,
+      "post_release_unique": 8,
+      "meeting_week_threshold": 7
+    },
+    "post_release": {
+      "valid_unique_rows": 1813,
+      "candidate_rows": 1801
+    },
+    "reference_overlap_counts": {
+      "individual_identifiers": 0,
+      "tag_identifiers": 0,
+      "event_identifiers": 0,
+      "exact_timestamp_coordinates": 0
+    },
+    "weekly_coverage": {
+      "birds": 8,
+      "minimum_weeks": 2,
+      "median_weeks": 11.5,
+      "maximum_weeks": 14
+    }
+  },
+  "rasters": {
+    "profiles": {
+      "lower": {
+        "bands": 52,
+        "width": 1276,
+        "height": 618,
+        "crs": "EPSG:8857",
+        "transform": [
+          27000.0,
+          0.0,
+          -17226000.0,
+          0.0,
+          -27000.0,
+          8343000.0
+        ],
+        "bounds": [
+          -17226000.0,
+          -8343000.0,
+          17226000.0,
+          8343000.0
+        ],
+        "dtype": "float32",
+        "nodata": "nan"
+      },
+      "median": {
+        "bands": 52,
+        "width": 1276,
+        "height": 618,
+        "crs": "EPSG:8857",
+        "transform": [
+          27000.0,
+          0.0,
+          -17226000.0,
+          0.0,
+          -27000.0,
+          8343000.0
+        ],
+        "bounds": [
+          -17226000.0,
+          -8343000.0,
+          17226000.0,
+          8343000.0
+        ],
+        "dtype": "float32",
+        "nodata": "nan"
+      },
+      "upper": {
+        "bands": 52,
+        "width": 1276,
+        "height": 618,
+        "crs": "EPSG:8857",
+        "transform": [
+          27000.0,
+          0.0,
+          -17226000.0,
+          0.0,
+          -27000.0,
+          8343000.0
+        ],
+        "bounds": [
+          -17226000.0,
+          -8343000.0,
+          17226000.0,
+          8343000.0
+        ],
+        "dtype": "float32",
+        "nodata": "nan"
+      }
+    },
+    "checks": {
+      "all_products_have_crs": true,
+      "all_products_have_52_bands": true,
+      "identical_grids": true,
+      "finite_ordered_cells": 2109104,
+      "lower_median_upper_ordering_violations": 0
+    },
+    "candidate_event_support": {
+      "rows": 1801,
+      "supported_rows": 1801,
+      "unsupported_rows": 0,
+      "support_rate": 1.0,
+      "birds": 7,
+      "birds_with_all_rows_supported": 7,
+      "weekly_counts": [
+        {
+          "iso_week": 16,
+          "rows": 112,
+          "supported_rows": 112
+        },
+        {
+          "iso_week": 17,
+          "rows": 149,
+          "supported_rows": 149
+        },
+        {
+          "iso_week": 18,
+          "rows": 146,
+          "supported_rows": 146
+        },
+        {
+          "iso_week": 19,
+          "rows": 150,
+          "supported_rows": 150
+        },
+        {
+          "iso_week": 20,
+          "rows": 119,
+          "supported_rows": 119
+        },
+        {
+          "iso_week": 21,
+          "rows": 145,
+          "supported_rows": 145
+        },
+        {
+          "iso_week": 22,
+          "rows": 146,
+          "supported_rows": 146
+        },
+        {
+          "iso_week": 23,
+          "rows": 152,
+          "supported_rows": 152
+        },
+        {
+          "iso_week": 24,
+          "rows": 172,
+          "supported_rows": 172
+        },
+        {
+          "iso_week": 25,
+          "rows": 157,
+          "supported_rows": 157
+        },
+        {
+          "iso_week": 26,
+          "rows": 132,
+          "supported_rows": 132
+        },
+        {
+          "iso_week": 27,
+          "rows": 101,
+          "supported_rows": 101
+        },
+        {
+          "iso_week": 28,
+          "rows": 95,
+          "supported_rows": 95
+        },
+        {
+          "iso_week": 29,
+          "rows": 25,
+          "supported_rows": 25
+        }
+      ]
+    }
+  },
+  "weekly_target_raster_support": {
+    "rows": 86,
+    "supported_rows": 86,
+    "unsupported_rows": 0,
+    "support_rate": 1.0,
+    "birds": 7,
+    "birds_with_all_rows_supported": 7,
+    "weekly_counts": [
+      {
+        "iso_week": 16,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 17,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 18,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 19,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 20,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 21,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 22,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 23,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 24,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 25,
+        "rows": 7,
+        "supported_rows": 7
+      },
+      {
+        "iso_week": 26,
+        "rows": 6,
+        "supported_rows": 6
+      },
+      {
+        "iso_week": 27,
+        "rows": 4,
+        "supported_rows": 4
+      },
+      {
+        "iso_week": 28,
+        "rows": 3,
+        "supported_rows": 3
+      },
+      {
+        "iso_week": 29,
+        "rows": 3,
+        "supported_rows": 3
+      }
+    ]
+  },
+  "candidate_weekly_artifact": {
+    "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_weekly.parquet",
+    "bytes": 7171,
+    "sha256": "2fa30eb3898d5acebe16c2581042b39f1e81d98b6db8e5cbd19bf6c6ba9f2f76",
+    "rows": 86,
+    "birds": 7,
+    "weeks_per_bird": {
+      "minimum": 10,
+      "median": 12.0,
+      "maximum": 14
+    },
+    "method": "nearest real observation to Thursday 12:00 in each ISO week",
+    "interpolation": false
+  },
+  "inputs": {
+    "movebank_download_manifest": {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/download_manifest.json",
+      "bytes": 8277,
+      "sha256": "b96bd69b3c112e01b1de2158f5a9af9e85c535b65a690993017b6699ab0690ad"
+    },
+    "ebird_download_manifest": {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/ebirdst/2023/baleag/download_manifest.json",
+      "bytes": 2181,
+      "sha256": "2e6940cb77aae475501a56b2f4ce397e7e6959b45a102fd28a37e2b0396dbfc1"
+    },
+    "m8_screening_manifest": {
+      "path": "/home/liuxh/opensource/MigrationGpt/docs/research/M8_MOVEBANK_EBIRD_SCREENING.json",
+      "bytes": 14858,
+      "sha256": "6da00e16836992ace39091e24af66493d79418697ba74212c31d3f8cf168e939"
+    },
+    "movebank_files": {
+      "deployment.csv": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/deployment.csv",
+        "bytes": 12186,
+        "sha256": "f50a845818b7019ad2f25f8b7ad5e5696e496c030418effdbb3330198fc9f769"
+      },
+      "events.csv": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/events.csv",
+        "bytes": 282866,
+        "sha256": "228dac740ec2da56cf4760671d8228b8180fb99c1f1ff0aec435d1c41afeaa40"
+      },
+      "individual.csv": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/individual.csv",
+        "bytes": 6437,
+        "sha256": "49bdc59974b8c98704efc28f5ddefff55c5eb2349b16a5be999f90732568ce3a"
+      },
+      "sensor.csv": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/sensor.csv",
+        "bytes": 1626,
+        "sha256": "b8ae04e279ed7307167564bb2649bb8ecd9df2b35b33ea14d35d0f89abe989c4"
+      },
+      "study.csv": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/study.csv",
+        "bytes": 1621,
+        "sha256": "5ee84c6b82c62c43ac05271156cd37935b62f4870b0b98d9d627520d35152f6a"
+      },
+      "study_attribute.csv": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/study_attribute.csv",
+        "bytes": 1461,
+        "sha256": "028dd4fc124f43b3e90a035ee9a62cb798ee9a071fd76564f51382b8ad2c2b87"
+      },
+      "tag.csv": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/movebank/bald_eagle_430263960/tag.csv",
+        "bytes": 7171,
+        "sha256": "7fe374e85d814ce51d82bc725675db294b0e98575b39d851b9378a6614ee95ae"
+      }
+    },
+    "ebird_files": {
+      "config.json": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/ebirdst/2023/baleag/config.json",
+        "bytes": 17462,
+        "sha256": "3e865f9af45004e028f511a6c4409f5e5c5dab392002136b2d3cb4851c1abf70"
+      },
+      "baleag_abundance_lower_27km_2023.tif": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/ebirdst/2023/baleag/weekly/baleag_abundance_lower_27km_2023.tif",
+        "bytes": 2462920,
+        "sha256": "13a5858bc47c6e91e988b2a45cb493f721a1c3a98d841a189a491975bd96717b"
+      },
+      "baleag_abundance_median_27km_2023.tif": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/ebirdst/2023/baleag/weekly/baleag_abundance_median_27km_2023.tif",
+        "bytes": 2463674,
+        "sha256": "c5a7de1587f11f973a101264cb9ff70e86ad9e5b7cb53db4fd4311f42327f603"
+      },
+      "baleag_abundance_upper_27km_2023.tif": {
+        "path": "/home/liuxh/opensource/MigrationGpt/data/external/ebirdst/2023/baleag/weekly/baleag_abundance_upper_27km_2023.tif",
+        "bytes": 2464769,
+        "sha256": "109612a91997b4158f5e9835989267303d8cc9c04472689626bba7172fc83b13"
+      }
+    }
+  },
+  "authentication_serialized": false
+}

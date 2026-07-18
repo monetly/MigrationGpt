@@ -19,13 +19,14 @@
 | `MB-AMEWOO-EWMRC-351564596` | American Woodcock Migration Ecology in Eastern North America | `data/external/movebank/ewmrc_american_woodcock/`（元数据与空事件响应；原始位置未取得） | Movebank Study ID `351564596`；Clements et al. (2024) 为相关研究 | `CUSTOM`；账户未获 study data download access，未返回可人工接受的许可页面 | 2026-07-17 | `BLOCKED_STUDY_ACCESS` | `NO`，受限扩展源；不再阻塞公开 Dryad Gate B |
 | `EBIRD-ST-FULL` | 完整 eBird Status & Trends 周丰度产品 | `data/external/birdflow/ebird_st/`（待下载） | 需通过 eBird S&T access key 获取并记录产品版本、物种、年份、周和裁剪范围 | 待申请时核验 | 未下载 | `PLANNED` | `NO`，取得并核验后改为 YES |
 | `M8-MATCH-SCREEN` | Movebank × eBird 2023 exact-species 配对与发布后覆盖审计 | `data/external/m8_screening/`；冻结结果 `docs/research/M8_MOVEBANK_EBIRD_SCREENING.json` | Movebank Direct Read、eBird S&T 2023、BirdFlow 2026 validation archive `10.5281/zenodo.19634291` | 元数据与内存审计；不再分发原始事件 | 2026-07-18 | `VERIFIED_METADATA` | `NO`，仅用于选择下载候选 |
-| `MB-BALEAG-430263960` | Bald Eagle in the Pacific Northwest | 尚未冻结原始文件；Movebank study `430263960` | Movebank Data Repository `10.5441/001/1.702` | CC BY-NC | 仅完成 API 审计 | `VERIFIED_METADATA` | `NO`，7只发布后鸟通过配对门槛；待下载、重叠与 raster-support QA |
+| `MB-BALEAG-430263960` | Bald Eagle in the Pacific Northwest | `data/external/movebank/bald_eagle_430263960/`；7 张 CSV 与无凭据 manifest | Movebank Data Repository `10.5441/001/1.702` | CC BY-NC | 2026-07-18 | `VERIFIED` | `NO`，原始冻结与配对 QA 已通过；待 tracking-free prior、tokenizer 与配对模型评估 |
 | `MB-LOBCUR-42451582` | Long-billed Curlew Migration from the Intermountain West | 尚未冻结原始文件；Movebank study `42451582` | study citation 字段为空，须取得推荐引用 | CC BY-NC | 仅完成 API 审计 | `PENDING_CITATION` | `NO`，9只发布后鸟通过配对门槛但引用未闭合 |
 | `MB-LOBCUR-1418296656` | Full annual cycle Long-billed Curlews, Montana | 尚未冻结原始文件；Movebank study `1418296656` | Movebank Data Repository `10.5441/001/1.698` | CC BY-NC | 仅完成 API 审计 | `VERIFIED_METADATA` | `NO`，历史训练/复现候选；待下载与标识重叠 QA |
 | `MB-TURVUL-481458` | Vultures Acopian Center USA GPS | 尚未冻结原始文件；Movebank study `481458` | Movebank Data Repository `10.5441/001/1.f3qt46r2` | CC BY | 仅完成 API 审计 | `VERIFIED_METADATA` | `NO`，6只发布后鸟通过配对门槛；待下载与标识重叠 QA |
 | `MB-TURVUL-1393954358` | Turkey Vulture MPIAB Cuba | 尚未冻结原始文件；Movebank study `1393954358` | study citation 字段为空，须取得推荐引用 | CC BY-NC | 仅完成 API 审计 | `PENDING_CITATION` | `NO`，历史训练/复现候选；待下载与引用闭合 |
 | `MB-BRWHAW-28691134` | Broad-winged Hawk habitat use and movement ecology | 尚未冻结原始文件；Movebank study `28691134` | study citation 要求联系 PI | CC BY | 仅完成 API 审计 | `PENDING_CITATION` | `NO`，仅1只鸟达到10个发布后周，保留为 pilot |
-| `EBIRD-ST-M8-CANDIDATES` | Bald Eagle、Long-billed Curlew、Turkey Vulture、Broad-winged Hawk 2023 周产品 | 文件目录 API 已验证，GeoTIFF 尚未冻结 | eBird Status Data Products 2023 `10.2173/WZTW8903` | eBird S&T 使用条款；access key 不序列化 | 仅完成文件目录审计 | `VERIFIED_METADATA` | `NO`，每物种183个对象且必需 weekly 27 km 文件存在；待下载与哈希 |
+| `EBIRD-ST-M8-CANDIDATES` | Bald Eagle、Long-billed Curlew、Turkey Vulture、Broad-winged Hawk 2023 周产品 | 文件目录 API 已验证；除下列 Bald Eagle 外的候选尚未冻结 GeoTIFF | eBird Status Data Products 2023 `10.2173/WZTW8903` | eBird S&T 使用条款；access key 不序列化 | 2026-07-18 元数据审计 | `VERIFIED_METADATA` | `NO`，其余候选仍待下载与哈希 |
+| `EBIRD-ST-BALEAG-2023` | Bald Eagle 2023 weekly abundance 27 km | `data/external/ebirdst/2023/baleag/`；`config.json` 与 lower/median/upper GeoTIFF | eBird Status Data Products 2023 `10.2173/WZTW8903` | eBird S&T 使用条款；access key 不序列化 | 2026-07-18 | `VERIFIED` | `NO`，52-band、CRS、网格、uncertainty ordering 与全部目标 support QA 已通过；待 prior 重建 |
 
 ### M7 Dryad 独立队列完整性记录
 
@@ -61,6 +62,12 @@ median/lower/upper 27 km GeoTIFF 全部存在。官方归档均给出相同 trac
 继续做 bird/tag/event 标识重叠审计。完整证据与状态边界见
 `docs/research/M8_MOVEBANK_EBIRD_PAIR_REPORT.md`。
 
+Bald Eagle 实际冻结共含 2,212 条发布后 Movebank 事件，精确物种过滤后保留 1,813 条、
+排除 399 条非目标物种事件；7 只鸟产生 1,801 条候选事件和 86 个无插值周目标。三张
+eBird GeoTIFF 均为 52 bands、EPSG:8857、27 km 同网格，候选事件与周目标 raster support
+均为 100%，uncertainty ordering 违反为 0。文件级 SHA-256 和完整检查见
+`docs/research/M8_BALD_EAGLE_PAIR_AUDIT.json`。
+
 ## 环境数据
 
 | ID | 数据集/资源 | 本地路径 | 来源与引用 | 许可/使用要求 | 下载日期 | citation_status | paper_use |
@@ -83,6 +90,7 @@ median/lower/upper 27 km GeoTIFF 全部存在。官方归档均给出相同 trac
 | `DERIVED-BF-S1-PRIOR` | `VERIFIED` | `data/derived/birdflow_s1_prior.npz` | `DERIVED-BF-S1-ABUNDANCE`、`DERIVED-BF-S1-TRANSITIONS` | `scripts/prepare_birdflow_prior.py` | `YES`，M2 网格投影 QA 和 M3 支持空间对照；不作为正式 contextual predictor 输入 |
 | `DERIVED-BF-CONTEXTUAL-S1` | `VERIFIED` | `data/derived/birdflow_tracking_s1_abundance.parquet`、`birdflow_tracking_s1_transitions.parquet`、`birdflow_tracking_s1_prior.npz` 与 provenance | `BF-AMEWOO-LEGACY-MODEL`、`DERIVED-AMEWOO-S1-ENCODED` 中排除 10 只验证鸟后的训练数据 | `scripts/calibrate_birdflow_to_tracking_s1.py`、`scripts/prepare_birdflow_prior.py` | `NO`，历史 M3/M5/M6 诊断；含目标物种 tracking 校准 |
 | `DERIVED-MC-ROLLOUTS` | `VERIFIED` | `results/paper/m3/rollouts/stage_1_heldout_52w.parquet` 至 `stage_3_heldout_52w.parquet` 与相邻 provenance JSON | 已核验追踪数据、冻结 tokenizer/predictor、`DERIVED-BF-CONTEXTUAL-S1` | `scripts/sample_trajectories.py`；逐条记录路径种子并自动写输入/模型/输出 SHA-256 | `YES`，M3 工程与 M4 输入；每阶段 10 鸟×100 路径×52 周，M3 QA 通过 |
+| `DERIVED-M8-BALEAG-WEEKLY` | `VERIFIED` | `data/derived/m8_bald_eagle_weekly.parquet` | `MB-BALEAG-430263960`、`EBIRD-ST-BALEAG-2023` | `scripts/audit_m8_pair_data.py`；每鸟每 ISO 周取最接近周四 12:00 的真实观测，不插值 | `NO`，86 行/7 只鸟、每鸟 10–14 周；待 prior/tokenizer/实验冻结 |
 
 投影固定使用“格点中心、长度 1、`delta_hours=0` 的静止空间原型”；不能使用 raster
 行列号作为 S1。默认 raster 值语义为 `cell_mass`。若输入是密度，只允许在投影等

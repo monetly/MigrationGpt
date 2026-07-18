@@ -5,7 +5,7 @@
     "surface": "report",
     "title": "M8 Movebank × eBird 跨物种配对审计",
     "description": "面向模型施工的可复现数据配对、覆盖与独立性技术报告。",
-    "generatedAt": "2026-07-18T12:00:00+08:00",
+    "generatedAt": "2026-07-18T18:30:00+08:00",
     "filters": [],
     "cards": [
       {
@@ -57,6 +57,58 @@
             "label": "每物种 eBird 对象",
             "field": "ebird_objects_per_species",
             "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "bald_eagle_target_events_card",
+        "description": "精确过滤为 Haliaeetus leucocephalus 且通过字段与重复检查的发布后事件。",
+        "dataset": "bald_eagle_summary",
+        "sourceId": "m8_bald_eagle_audit",
+        "metrics": [
+          {
+            "label": "有效目标事件",
+            "field": "target_species_event_rows",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "bald_eagle_eligible_birds_card",
+        "description": "在 2026-04-15 及以后具有至少 10 个不同 ISO 周的 Bald Eagle 个体。",
+        "dataset": "bald_eagle_summary",
+        "sourceId": "m8_bald_eagle_audit",
+        "metrics": [
+          {
+            "label": "合格 Bald Eagle",
+            "field": "eligible_birds",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "bald_eagle_weekly_targets_card",
+        "description": "每鸟每 ISO 周取最接近周四 12:00 的真实观测，不进行插值。",
+        "dataset": "bald_eagle_summary",
+        "sourceId": "m8_bald_eagle_audit",
+        "metrics": [
+          {
+            "label": "冻结周目标",
+            "field": "weekly_targets",
+            "format": "number"
+          }
+        ]
+      },
+      {
+        "id": "bald_eagle_raster_support_card",
+        "description": "86 个冻结周目标中获得 eBird median raster 有限值支持的比例。",
+        "dataset": "bald_eagle_summary",
+        "sourceId": "m8_bald_eagle_audit",
+        "metrics": [
+          {
+            "label": "周目标 raster support",
+            "field": "raster_support_rate",
+            "format": "percent"
           }
         ]
       }
@@ -139,7 +191,16 @@
         "subtitle": "cutoff=2026-04-15；有效经纬度；每鸟至少 10 个 ISO 周；确认门槛至少 6 只鸟。",
         "dataset": "candidate_details",
         "sourceId": "m8_screening",
+        "defaultSort": {
+          "field": "priority",
+          "direction": "asc"
+        },
         "columns": [
+          {
+            "field": "priority",
+            "label": "优先级",
+            "format": "number"
+          },
           {
             "field": "species",
             "label": "物种",
@@ -188,6 +249,10 @@
         "subtitle": "LOO 参数选择先排除焦点物种；这些计数用于识别仍需完成的标识重叠审计。",
         "dataset": "birdflow_independence",
         "sourceId": "birdflow_validation",
+        "defaultSort": {
+          "field": "train_tracking_intervals",
+          "direction": "asc"
+        },
         "columns": [
           {
             "field": "species",
@@ -210,6 +275,39 @@
             "type": "text"
           }
         ]
+      },
+      {
+        "id": "bald_eagle_quality_table",
+        "title": "Bald Eagle 原始配对质量门槛",
+        "subtitle": "2026年4月15日至7月18日冻结快照；精确物种过滤；周目标不插值。",
+        "dataset": "bald_eagle_quality_checks",
+        "sourceId": "m8_bald_eagle_audit",
+        "defaultSort": {
+          "field": "sort_order",
+          "direction": "asc"
+        },
+        "columns": [
+          {
+            "field": "sort_order",
+            "label": "序号",
+            "format": "number"
+          },
+          {
+            "field": "quality_check",
+            "label": "检查",
+            "type": "text"
+          },
+          {
+            "field": "status",
+            "label": "状态",
+            "type": "text"
+          },
+          {
+            "field": "evidence",
+            "label": "证据",
+            "type": "text"
+          }
+        ]
       }
     ],
     "sources": [
@@ -217,6 +315,12 @@
         "id": "m8_screening",
         "label": "M8 冻结筛选 manifest 与执行 notebook",
         "path": "docs/research/M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql"
+      },
+      {
+        "id": "m8_bald_eagle_audit",
+        "label": "Bald Eagle Movebank × eBird 冻结配对审计",
+        "path": "docs/research/M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql",
+        "href": "https://doi.org/10.5441/001/1.702"
       },
       {
         "id": "birdflow_validation",
@@ -249,8 +353,14 @@
       {
         "id": "technical_summary",
         "type": "markdown",
+        "sourceId": "m8_bald_eagle_audit",
+        "body": "## 技术摘要\n\nBald Eagle `430263960` 的真实 Movebank × eBird 配对数据已经冻结并通过全部 14 个质量门槛：1,813 条有效目标事件、7 只达到至少 10 周的鸟、86 个无插值周目标，候选事件与周目标 raster support 均为 100%。当前状态是 `READY_FOR_BIRDFLOW_REBUILD`，说明可以进入 tracking-free prior 预处理与重建；prior、tokenizer 和配对模型尚未冻结，因此 `paper_eligible=false`。"
+      },
+      {
+        "id": "screening_context",
+        "type": "markdown",
         "sourceId": "m8_screening",
-        "body": "## 技术摘要\n\n不必等待受限的 American Woodcock study。严格筛选得到 100 个 metadata-level 配对；事件级审计确认 Bald Eagle `430263960`、Long-billed Curlew `42451582` 和 Turkey Vulture `481458` 三个 study 通过发布后覆盖门槛，共 22 只合格鸟。Bald Eagle 的 BirdFlow 历史 tracking interval 为 0/0，是首个确认性物种的最佳选择；Broad-winged Hawk 仅 1 只鸟达到 10 周，只能作为 pipeline pilot。"
+        "body": "## 候选背景\n\n不必等待受限的 American Woodcock study。严格筛选得到 100 个 metadata-level 配对；事件级审计确认 Bald Eagle `430263960`、Long-billed Curlew `42451582` 和 Turkey Vulture `481458` 三个 study 通过发布后覆盖门槛，共 22 只合格鸟。Bald Eagle 的 BirdFlow 历史 tracking interval 为 0/0，是首个确认性物种的最佳选择；Broad-winged Hawk 仅 1 只鸟达到 10 周，只能作为 pipeline pilot。"
       },
       {
         "id": "metrics",
@@ -278,15 +388,48 @@
         "tableId": "candidate_table"
       },
       {
+        "id": "bald_eagle_freeze_findings",
+        "type": "markdown",
+        "sourceId": "m8_bald_eagle_audit",
+        "body": "## Bald Eagle 已具备重建输入\n\n发布后下载取得 2,212 条跨物种事件，按 `Haliaeetus leucocephalus` 精确过滤后排除 399 条非目标事件；剩余 1,813 条全部通过字段、坐标、可见性和重复检查，并与筛选 manifest 精确对账。7 只合格鸟贡献 1,801 条候选事件和 86 个周目标。三张 52-band、EPSG:8857、27 km eBird 栅格网格一致，在 2,109,104 个有限单元上没有 lower/median/upper 次序违反。"
+      },
+      {
+        "id": "bald_eagle_metrics",
+        "type": "metric-strip",
+        "cardIds": [
+          "bald_eagle_target_events_card",
+          "bald_eagle_eligible_birds_card",
+          "bald_eagle_weekly_targets_card",
+          "bald_eagle_raster_support_card"
+        ]
+      },
+      {
+        "id": "bald_eagle_quality_intro",
+        "type": "markdown",
+        "sourceId": "m8_bald_eagle_audit",
+        "body": "### 文件、事件与空间支持检查\n\n下表逐项给出原始冻结、物种对账、周目标和栅格支持证据。所有数据质量项均通过；最后一行明确区分“可以重建 prior”和“可以形成论文结论”。"
+      },
+      {
+        "id": "bald_eagle_quality_table_block",
+        "type": "table",
+        "tableId": "bald_eagle_quality_table"
+      },
+      {
         "id": "scope_definitions",
         "type": "markdown",
-        "body": "## 范围与定义\n\n配对要求 canonical scientific name 精确一致、Movebank 账号可见且可下载、位置传感器为 GPS/GNSS/Argos、study 至少 6 个体和 500 个部署位置、eBird 2023 四季质量最小值至少 2，并存在 `config.json` 与 weekly abundance median/lower/upper 27 km GeoTIFF。`PASS_POST_RELEASE_PAIR` 只表示值得冻结数据，不代表论文正式资格。"
+        "body": "## 范围与定义\n\n配对要求 canonical scientific name 精确一致、Movebank 账号可见且可下载、位置传感器为 GPS/GNSS/Argos、study 至少 6 个体和 500 个部署位置、eBird 2023 四季质量最小值至少 2，并存在 `config.json` 与 weekly abundance median/lower/upper 27 km GeoTIFF。`PASS_POST_RELEASE_PAIR` 只表示值得冻结数据；`READY_FOR_BIRDFLOW_REBUILD` 表示真实文件、事件和栅格支持 QA 已通过；两者都不等于论文正式资格。"
       },
       {
         "id": "methodology",
         "type": "markdown",
         "sourceId": "m8_screening",
         "body": "## 方法\n\n筛选起点为 8,651 条 Movebank study 元数据、2,981 个 eBird 2023 物种，以及 152 个含 `LOO_ST098_and_LL` 行的 BirdFlow 验证物种。详细审计只读取 2026-04-15 之后的目标物种事件；剔除无效时间、越界坐标、`visible=false` 和重复 event ID，再按个体统计不同 ISO 周。原始事件只在内存中审计，凭据不写入结果。条形图只用于比较四个候选与 6 只鸟门槛；表格中的 exact counts 才是审计依据。"
+      },
+      {
+        "id": "pair_methodology",
+        "type": "markdown",
+        "sourceId": "m8_bald_eagle_audit",
+        "body": "## Bald Eagle 冻结与 QA 方法\n\nMovebank 查询在服务端固定 `timestamp_start=20260415000000000`，同时冻结 study、individual、deployment、tag、sensor 和 study attribute 表。事件再按科学名精确过滤，并使用 inclusive release cutoff 审计。只有达到至少 10 个 ISO 周的鸟进入候选；周目标取各鸟各周最接近周四 12:00 的真实观测，不插值。eBird lower、median、upper 产品逐 band 检查 CRS、网格一致性、有限值次序，并把 1,801 条候选事件及 86 个周目标投影到对应 ISO 周 band 验证空间支持。所有 manifest 均保存文件大小与 SHA-256，不保存 API 凭据或个体 ID。"
       },
       {
         "id": "independence",
@@ -301,12 +444,12 @@
       {
         "id": "limitations",
         "type": "markdown",
-        "body": "## 限制与稳健性\n\n本轮未冻结 Movebank 原始 event/reference/deployment 文件，也未下载 eBird GeoTIFF，因此尚未完成文件哈希、raster support、52 周质量守恒或 S1 投影 QA。Long-billed Curlew `42451582` 的 study citation 字段为空；Broad-winged Hawk 要求联系 PI。Long-billed Curlew 和 Turkey Vulture 仍需核验候选 bird/tag 与 BirdFlow 历史 tracking 参考是否重叠。任何一项失败都应阻止确认性 token score。"
+        "body": "## 限制与稳健性\n\nBald Eagle 冻结快照只覆盖 2026年4月15日至7月18日的 ISO week 16–29，不能单独代表完整年周期；eBird 2023 产品也不是 2026 同期实况。当前检查证明输入可用且空间相容，不证明 BirdFlow 模型有效。tracking-free 150 km、52 周 prior 尚未重建，geographic tokenizer 尚未按新支持域冻结，配对模型也尚未评估，因此不能计算确认性 token score。Long-billed Curlew 和 Turkey Vulture 仍需原始冻结、引用闭合及历史 tracking 标识重叠审计。"
       },
       {
         "id": "next_steps",
         "type": "markdown",
-        "body": "## 下一步\n\n1. 先冻结 Bald Eagle 的发布后 event/reference/deployment 表和 eBird weekly 27 km 产品，并记录 SHA-256。\n2. 用已冻结的 all-species LOO 参数重建 150 km、52 周 prior，完成质量守恒和 S1 投影 QA。\n3. 冻结 bird/tag/event ID、周目标、tokenizer 支持域和停止规则后运行 observation-only 与 observation+BirdFlow 配对实验。\n4. 按同一契约扩展 Long-billed Curlew，再以 Turkey Vulture 做生态复制。"
+        "body": "## 下一步\n\n1. 用已冻结的 Bald Eagle eBird 产品和 all-species LOO 参数重建 tracking-free 150 km、52 周 prior，完成动态 mask、质量守恒和周间转移 QA。\n2. 只用冻结 eBird/BirdFlow 支持域拟合 geographic tokenizer，验证 encode/decode 最多一个格内误差。\n3. 冻结 7 只鸟、86 个周目标、融合权重、随机种子和停止规则，运行 observation-only 与 observation+BirdFlow 配对实验。\n4. Bald Eagle 验证通过后，按同一契约扩展 Long-billed Curlew，再以 Turkey Vulture 做生态复制。"
       },
       {
         "id": "further_questions",
@@ -317,7 +460,7 @@
   },
   "snapshot": {
     "version": 1,
-    "generatedAt": "2026-07-18T12:00:00+08:00",
+    "generatedAt": "2026-07-18T18:30:00+08:00",
     "status": "ready",
     "datasets": {
       "summary": [
@@ -326,6 +469,81 @@
           "passing_pairs": 3,
           "eligible_birds": 22,
           "ebird_objects_per_species": 183
+        }
+      ],
+      "bald_eagle_summary": [
+        {
+          "downloaded_event_rows_all_taxa": 2212,
+          "target_species_event_rows": 1813,
+          "non_target_event_rows_excluded": 399,
+          "candidate_event_rows": 1801,
+          "eligible_birds": 7,
+          "weekly_targets": 86,
+          "raster_support_rate": 1.0,
+          "raster_bands": 52,
+          "uncertainty_ordering_violations": 0
+        }
+      ],
+      "bald_eagle_quality_checks": [
+        {
+          "sort_order": 1,
+          "quality_check": "Movebank 原始冻结",
+          "status": "PASS",
+          "evidence": "7 张 CSV；跨物种发布后事件 2,212 条"
+        },
+        {
+          "sort_order": 2,
+          "quality_check": "精确物种与筛选对账",
+          "status": "PASS",
+          "evidence": "Bald Eagle 1,813 条；与 screening manifest 完全一致"
+        },
+        {
+          "sort_order": 3,
+          "quality_check": "tracking 资格",
+          "status": "PASS",
+          "evidence": "7 只鸟至少 10 个 ISO 周；候选事件 1,801 条"
+        },
+        {
+          "sort_order": 4,
+          "quality_check": "周目标冻结",
+          "status": "PASS",
+          "evidence": "7 只鸟 86 个真实观测；不插值"
+        },
+        {
+          "sort_order": 5,
+          "quality_check": "栅格结构",
+          "status": "PASS",
+          "evidence": "3 个产品；52 bands；EPSG:8857；27 km 同网格"
+        },
+        {
+          "sort_order": 6,
+          "quality_check": "uncertainty ordering",
+          "status": "PASS",
+          "evidence": "2,109,104 个有限单元；lower/median/upper 违反 0"
+        },
+        {
+          "sort_order": 7,
+          "quality_check": "候选事件 raster support",
+          "status": "PASS",
+          "evidence": "1,801/1,801（100%）"
+        },
+        {
+          "sort_order": 8,
+          "quality_check": "周目标 raster support",
+          "status": "PASS",
+          "evidence": "86/86（100%）"
+        },
+        {
+          "sort_order": 9,
+          "quality_check": "凭据序列化",
+          "status": "PASS",
+          "evidence": "Movebank/eBird manifests 均未写入凭据"
+        },
+        {
+          "sort_order": 10,
+          "quality_check": "科学状态",
+          "status": "READY_FOR_BIRDFLOW_REBUILD",
+          "evidence": "prior、tokenizer 与配对模型评估仍待完成"
         }
       ],
       "candidate_details": [
@@ -479,6 +697,6 @@
       "refresh": false,
       "share": false
     },
-    "notes": "Chart map: Key findings asks which four studies cross the six-bird threshold; horizontalBar uses species and eligible_birds with the full candidate audit as context. Exact lookup remains in the two source-backed tables."
+    "notes": "Chart map: Key findings asks which four studies cross the six-bird threshold; horizontalBar uses species and eligible_birds with the full candidate audit as context, a single blue root, direct labels, and a neutral six-bird reference line. No new chart was added for Bald Eagle freeze QA because the heterogeneous file, event, raster, and status measures do not share a meaningful scale; exact values are more honestly represented by four source-backed cards and an ordered audit table. Exact lookup remains in three source-backed tables."
   }
 }

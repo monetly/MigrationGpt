@@ -28,6 +28,8 @@
   bounded snapshot、图表/表格和来源映射。
 - `M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql`：复现报告 bounded snapshot 的 SQL，并指回
   M8 冻结筛选 manifest 与执行 notebook。
+- `M8_BALD_EAGLE_PAIR_AUDIT.json`：首个确认物种的 Movebank/eBird 原始文件哈希、
+  事件过滤、周目标、raster support、质量门槛和论文资格边界。
 
 ## 强制规则
 

@@ -13,6 +13,7 @@ from scripts.download_movebank_study import (
     Credential,
     LicenseRequired,
     _download_entity,
+    _entities,
     _is_license_response,
     _study_access_block_status,
     _study_access_record,
@@ -96,8 +97,7 @@ def test_pre_release_cohort_needs_provenance_confirmation() -> None:
         _events(start=datetime(2022, 1, 6, 12)), _reference()
     )
     assert (
-        result.report["eligibility"]
-        == "NEEDS_PROVENANCE_CONFIRMATION_PRE_RELEASE_ONLY"
+        result.report["eligibility"] == "NEEDS_PROVENANCE_CONFIRMATION_PRE_RELEASE_ONLY"
     )
     assert result.candidate_events.is_empty()
 
@@ -115,9 +115,7 @@ def test_any_reference_identifier_overlap_rejects_cohort() -> None:
 
 
 def test_invalid_and_duplicate_rows_remain_visible_in_evidence() -> None:
-    valid = _events(birds=1, weeks=2).with_columns(
-        pl.col("timestamp").cast(pl.String)
-    )
+    valid = _events(birds=1, weeks=2).with_columns(pl.col("timestamp").cast(pl.String))
     duplicate = valid.row(0, named=True)
     invalid = {
         **valid.row(1, named=True),
@@ -156,9 +154,7 @@ def test_downloader_saves_license_and_stops(
 ) -> None:
     payload = b"<html><body>License Terms: review me</body></html>"
     response = _FakeResponse(payload, {"accept-license": "true"})
-    monkeypatch.setattr(
-        "urllib.request.urlopen", lambda request, timeout: response
-    )
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: response)
     destination = tmp_path / "events.csv"
     with pytest.raises(LicenseRequired) as caught:
         _download_entity(
@@ -193,6 +189,53 @@ def test_download_manifest_never_serializes_credentials(tmp_path: Path) -> None:
     assert manifest["authentication_serialized"] is False
 
 
+def test_movebank_post_release_event_scope_is_explicit(tmp_path: Path) -> None:
+    entities = dict(
+        _entities(
+            "430263960",
+            "653",
+            event_timestamp_start="20260415000000000",
+        )
+    )
+    assert entities["events"]["timestamp_start"] == "20260415000000000"
+
+    manifest = build_manifest(
+        tmp_path,
+        study_id="430263960",
+        sensor_type_id="653",
+        status="DOWNLOADED",
+        license_md5=None,
+        entity_statuses={},
+        release_cutoff="2026-04-15",
+        event_timestamp_start="20260415000000000",
+    )
+    assert manifest["birdflow_release_cutoff"] == "2026-04-15"
+    assert manifest["event_scope"] == {
+        "post_release_only": True,
+        "timestamp_start": "20260415000000000",
+    }
+
+
+def test_release_cutoff_can_be_inclusive() -> None:
+    event_on_cutoff = _events(birds=6, weeks=10, start=datetime(2023, 7, 20))
+    strict = audit_tracking_events(
+        event_on_cutoff,
+        _reference(),
+        release_cutoff=datetime(2023, 7, 20).date(),
+    )
+    inclusive = audit_tracking_events(
+        event_on_cutoff,
+        _reference(),
+        release_cutoff=datetime(2023, 7, 20).date(),
+        release_cutoff_inclusive=True,
+    )
+    assert (
+        strict.report["post_release"]["valid_unique_rows"]
+        < (inclusive.report["post_release"]["valid_unique_rows"])
+    )
+    assert inclusive.report["release_cutoff_inclusive"] is True
+
+
 def test_movebank_study_id_regression() -> None:
     assert DEFAULT_STUDY_ID == "351564596"
 
@@ -222,10 +265,7 @@ def test_study_access_preflight_rejects_header_only_lookup(
     path.write_text("id,name\n", encoding="utf-8")
     access = _study_access_record(path)
     assert access == {"record_found": False}
-    assert (
-        _study_access_block_status(access)
-        == "STUDY_NOT_FOUND_OR_NOT_VISIBLE"
-    )
+    assert _study_access_block_status(access) == "STUDY_NOT_FOUND_OR_NOT_VISIBLE"
 
 
 def test_study_access_preflight_preserves_license_review_path() -> None:

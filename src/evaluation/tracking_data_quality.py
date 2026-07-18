@@ -94,12 +94,8 @@ def normalize_tracking_events(frame: pl.DataFrame) -> tuple[pl.DataFrame, list[s
     )
     working = working.with_columns(
         *[_empty_string_to_null(column) for column in identifier_columns],
-        pl.col("location-long")
-        .cast(pl.Float64, strict=False)
-        .alias("location-long"),
-        pl.col("location-lat")
-        .cast(pl.Float64, strict=False)
-        .alias("location-lat"),
+        pl.col("location-long").cast(pl.Float64, strict=False).alias("location-long"),
+        pl.col("location-lat").cast(pl.Float64, strict=False).alias("location-lat"),
         pl.col("timestamp")
         .cast(pl.String, strict=False)
         .str.strip_chars()
@@ -147,8 +143,7 @@ def _sample_intersection(left: set[str], right: set[str]) -> dict[str, Any]:
 
 def _identifier_set(frame: pl.DataFrame, column: str) -> set[str]:
     return {
-        str(value)
-        for value in frame.get_column(column).drop_nulls().unique().to_list()
+        str(value) for value in frame.get_column(column).drop_nulls().unique().to_list()
     }
 
 
@@ -203,10 +198,7 @@ def _time_summary(frame: pl.DataFrame) -> dict[str, Any]:
     return {
         "minimum": timestamps.min().isoformat(),
         "maximum": timestamps.max().isoformat(),
-        "rows_by_year": {
-            str(year): int(count)
-            for year, count in yearly.iter_rows()
-        },
+        "rows_by_year": {str(year): int(count) for year, count in yearly.iter_rows()},
     }
 
 
@@ -235,6 +227,7 @@ def audit_tracking_events(
     reference_events: pl.DataFrame,
     *,
     release_cutoff: date = RELEASE_CUTOFF,
+    release_cutoff_inclusive: bool = False,
     minimum_birds: int = MINIMUM_ELIGIBLE_BIRDS,
     minimum_weeks_per_bird: int = MINIMUM_WEEKS_PER_BIRD,
 ) -> TrackingAuditResult:
@@ -247,9 +240,10 @@ def audit_tracking_events(
     valid = _deduplicate_valid_events(normalized)
     valid_reference = _deduplicate_valid_events(reference)
 
-    post_release = valid.filter(
-        pl.col("timestamp").dt.date() > pl.lit(release_cutoff)
-    )
+    release_expression = pl.col("timestamp").dt.date() > pl.lit(release_cutoff)
+    if release_cutoff_inclusive:
+        release_expression = pl.col("timestamp").dt.date() >= pl.lit(release_cutoff)
+    post_release = valid.filter(release_expression)
     weekly_coverage = (
         post_release.with_columns(
             pl.col("timestamp").dt.iso_year().alias("iso_year"),
@@ -265,9 +259,7 @@ def audit_tracking_events(
     eligible_bird_table = weekly_coverage.filter(
         pl.col("weeks") >= minimum_weeks_per_bird
     ).select("individual-local-identifier")
-    eligible_birds = eligible_bird_table.get_column(
-        "individual-local-identifier"
-    )
+    eligible_birds = eligible_bird_table.get_column("individual-local-identifier")
     candidate = post_release.join(
         eligible_bird_table,
         on="individual-local-identifier",
@@ -287,9 +279,7 @@ def audit_tracking_events(
             _identifier_set(normalized, "event-id"),
             _identifier_set(reference, "event-id"),
         ),
-        "exact_timestamp_coordinates": _spatiotemporal_overlap(
-            valid, valid_reference
-        ),
+        "exact_timestamp_coordinates": _spatiotemporal_overlap(valid, valid_reference),
     }
     overlap_count = sum(value["count"] for value in overlaps.values())
 
@@ -310,9 +300,7 @@ def audit_tracking_events(
 
     quality = {
         "input_rows": normalized.height,
-        "valid_rows_before_deduplication": _count_true(
-            normalized, _valid_expression()
-        ),
+        "valid_rows_before_deduplication": _count_true(normalized, _valid_expression()),
         "valid_unique_rows": valid.height,
         "missing_bird_identifier_rows": _count_true(
             normalized, pl.col("individual-local-identifier").is_null()
@@ -323,9 +311,7 @@ def audit_tracking_events(
         "invalid_longitude_rows": _count_true(
             normalized,
             pl.col("location-long").is_null()
-            | ~pl.col("location-long").is_between(
-                -180.0, 180.0, closed="both"
-            ),
+            | ~pl.col("location-long").is_between(-180.0, 180.0, closed="both"),
         ),
         "invalid_latitude_rows": _count_true(
             normalized,
@@ -364,6 +350,7 @@ def audit_tracking_events(
             "American Woodcock tracking data."
         ),
         "release_cutoff": release_cutoff.isoformat(),
+        "release_cutoff_inclusive": release_cutoff_inclusive,
         "thresholds": {
             "minimum_post_release_birds": minimum_birds,
             "minimum_unique_iso_weeks_per_bird": minimum_weeks_per_bird,

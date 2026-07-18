@@ -17,7 +17,7 @@ import urllib.parse
 import urllib.request
 from collections.abc import Mapping
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any
 
@@ -146,14 +146,10 @@ def _study_access_record(path: Path) -> dict[str, Any]:
         "there_are_data_which_i_cannot_see": _movebank_boolean(
             row.get("there_are_data_which_i_cannot_see")
         ),
-        "i_have_download_access": _movebank_boolean(
-            row.get("i_have_download_access")
-        ),
+        "i_have_download_access": _movebank_boolean(row.get("i_have_download_access")),
         "study_permission": row.get("study_permission") or None,
         "license_type": row.get("license_type") or None,
-        "suspend_license_terms": _movebank_boolean(
-            row.get("suspend_license_terms")
-        ),
+        "suspend_license_terms": _movebank_boolean(row.get("suspend_license_terms")),
         "number_of_individuals": row.get("number_of_individuals") or None,
         "number_of_deployments": row.get("number_of_deployments") or None,
         "number_of_deployed_locations": (
@@ -260,6 +256,8 @@ def build_manifest(
     license_md5: str | None,
     entity_statuses: Mapping[str, str],
     study_access: Mapping[str, Any] | None = None,
+    release_cutoff: str = RELEASE_CUTOFF,
+    event_timestamp_start: str | None = None,
 ) -> dict[str, Any]:
     """Build provenance without accepting or exposing authentication material."""
     files = {
@@ -284,7 +282,11 @@ def build_manifest(
         "endpoint": API_ENDPOINT,
         "study_id": study_id,
         "sensor_type_id": sensor_type_id,
-        "birdflow_release_cutoff": RELEASE_CUTOFF,
+        "birdflow_release_cutoff": release_cutoff,
+        "event_scope": {
+            "post_release_only": event_timestamp_start is not None,
+            "timestamp_start": event_timestamp_start,
+        },
         "license_md5_supplied": license_md5,
         "license_terms": license_record,
         "study_access": dict(study_access) if study_access is not None else None,
@@ -294,7 +296,20 @@ def build_manifest(
     }
 
 
-def _entities(study_id: str, sensor_type_id: str) -> list[tuple[str, dict[str, str]]]:
+def _entities(
+    study_id: str,
+    sensor_type_id: str,
+    *,
+    event_timestamp_start: str | None = None,
+) -> list[tuple[str, dict[str, str]]]:
+    event_parameters = {
+        "entity_type": "event",
+        "study_id": study_id,
+        "sensor_type_id": sensor_type_id,
+        "attributes": ",".join(EVENT_ATTRIBUTES),
+    }
+    if event_timestamp_start is not None:
+        event_parameters["timestamp_start"] = event_timestamp_start
     return [
         ("study", {"entity_type": "study", "study_id": study_id}),
         ("individual", {"entity_type": "individual", "study_id": study_id}),
@@ -311,12 +326,7 @@ def _entities(study_id: str, sensor_type_id: str) -> list[tuple[str, dict[str, s
         ),
         (
             "events",
-            {
-                "entity_type": "event",
-                "study_id": study_id,
-                "sensor_type_id": sensor_type_id,
-                "attributes": ",".join(EVENT_ATTRIBUTES),
-            },
+            event_parameters,
         ),
     ]
 
@@ -333,6 +343,16 @@ def main() -> None:
     parser.add_argument("--sensor-type-id", default=DEFAULT_SENSOR_TYPE_ID)
     parser.add_argument("--output-dir", default=DEFAULT_OUTPUT_DIR)
     parser.add_argument("--license-md5", type=_validate_license_md5)
+    parser.add_argument(
+        "--release-cutoff",
+        type=date.fromisoformat,
+        default=date.fromisoformat(RELEASE_CUTOFF),
+    )
+    parser.add_argument(
+        "--post-release-only",
+        action="store_true",
+        help="Request only events on or after --release-cutoff.",
+    )
     parser.add_argument("--timeout", type=float, default=120.0)
     parser.add_argument("--retries", type=int, default=3)
     parser.add_argument("--force", action="store_true")
@@ -341,11 +361,19 @@ def main() -> None:
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     credential = _credential_from_environment()
+    release_cutoff = args.release_cutoff.isoformat()
+    event_timestamp_start = None
+    if args.post_release_only:
+        event_timestamp_start = args.release_cutoff.strftime("%Y%m%d") + ("000000000")
     statuses: dict[str, str] = {}
     blocked: LicenseRequired | None = None
     study_access: dict[str, Any] | None = None
     access_block_status: str | None = None
-    for name, parameters in _entities(args.study_id, args.sensor_type_id):
+    for name, parameters in _entities(
+        args.study_id,
+        args.sensor_type_id,
+        event_timestamp_start=event_timestamp_start,
+    ):
         try:
             statuses[name] = _download_entity(
                 parameters,
@@ -382,6 +410,8 @@ def main() -> None:
         license_md5=args.license_md5,
         entity_statuses=statuses,
         study_access=study_access,
+        release_cutoff=release_cutoff,
+        event_timestamp_start=event_timestamp_start,
     )
     manifest_path = output_dir / "download_manifest.json"
     manifest_path.write_text(

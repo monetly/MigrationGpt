@@ -143,15 +143,23 @@ M7 的两个门槛必须同时通过。`ELIGIBLE_POST_RELEASE_CANDIDATE` 只说�
 | `DONE` | `notebooks/m8_movebank_ebird_screening.ipynb` | 复现候选排序、覆盖、许可、引用与 BirdFlow 历史 tracking 泄漏表 | 从头执行；6 个 code cells 全部成功 |
 | `DONE` | `docs/research/M8_MOVEBANK_EBIRD_SCREENING.json` | 冻结 100 个元数据级配对、4 个事件级候选及源文件 SHA-256 | 生成结果与 manifest 自动核验 |
 | `DONE` | `docs/research/M8_MOVEBANK_EBIRD_PAIR_REPORT.md` | 记录配对结论、审计定义、数据质量、限制和下一步 | 数值与 notebook/manifest 交叉核验 |
-| `DONE` | `docs/research/M8_MOVEBANK_EBIRD_REPORT_ARTIFACT.json` | 冻结技术报告叙事、指标、原生图表、审计表与来源映射 | portable artifact validation/package 通过；16 blocks、1 chart、2 tables |
+| `DONE` | `docs/research/M8_MOVEBANK_EBIRD_REPORT_ARTIFACT.json` | 冻结技术报告叙事、指标、原生图表、审计表与来源映射 | portable artifact validation/package 通过；19 blocks、1 chart、3 tables |
 | `DONE` | `docs/research/M8_MOVEBANK_EBIRD_REPORT_SOURCE.sql` | 用可执行 `VALUES` 查询复现报告 bounded snapshot，并指回冻结 manifest/notebook | SQL 语法与 artifact source contract 校验 |
 | `DONE_STRUCTURAL_QA` | `results/paper/m8/movebank_ebird_pair_report.html` | 自包含可移植技术报告 | package/structural verification 通过；WSL 无 Chromium，交互/viewport QA 未自动执行 |
 | `DONE` | `tests/test_m8_movebank_ebird_screening.py` | 物种交集、候选排名、覆盖阈值与凭据不落盘回归测试 | 3/3 通过 |
-| `READY_NEXT` | Bald Eagle `430263960` | 7 只发布后鸟达到至少 10 个 ISO 周；eBird 2023 周产品与 BirdFlow 支持均存在 | DOI/许可已核验；优先作为确认性物种 |
+| `DONE` | `scripts/download_movebank_study.py` | 新增显式发布日与 `--post-release-only` 查询范围，保留可恢复下载和无凭据 manifest | 默认 M7 行为不变；查询范围与 inclusive cutoff 回归测试 |
+| `DONE` | `scripts/download_ebirdst_products.py` | 通过官方 eBird S&T list/fetch API 冻结 `config.json` 和 weekly lower/median/upper 27 km 产品 | 原子下载、大小/魔数/哈希、可恢复与凭据不落盘测试 |
+| `DONE` | `scripts/audit_m8_pair_data.py` | 精确物种过滤、筛选对账、周目标构造、52-band/CRS/同网格/uncertainty/raster-support QA | 所有 14 个质量门槛通过；严格 JSON；个体 ID 不写入审计报告 |
+| `DONE` | `docs/research/M8_BALD_EAGLE_PAIR_AUDIT.json` | 冻结 Movebank/eBird 文件哈希、1,813 条目标事件、7 只鸟、86 个周目标和 raster QA | `READY_FOR_BIRDFLOW_REBUILD`；`paper_eligible=false` |
+| `DONE` | `scripts/build_m8_pair_download_notebook.py` | 生成 Bald Eagle 下载与配对质量 notebook | builder 输出可重复、审计与文件哈希复核 |
+| `DONE` | `notebooks/m8_bald_eagle_pair_quality.ipynb` | 展示来源冻结、事件过滤、周覆盖、栅格结构与科学边界 | 从头执行；7 个 code cells 无错误，未显示凭据或个体 ID |
+| `DONE` | `tests/test_m8_pair_download.py`、`tests/test_m8_pair_audit.py` | eBird 下载契约、Movebank 范围、严格 JSON 与失败门槛回归测试 | Ruff 全量通过；完整项目 85/85 tests 通过 |
+| `READY_REBUILD` | Bald Eagle `430263960` | Movebank 7 张 CSV、eBird 4 个产品与 86 个周目标已冻结并通过 QA | 1,801/1,801 候选事件、86/86 周目标有 raster support；下一步重建 prior |
 | `READY_NEXT` | Long-billed Curlew `42451582` | 9 只发布后鸟通过覆盖门槛，为当前最大合格队列 | study citation 字段为空；正式下载前补推荐引用 |
 | `READY_NEXT` | Turkey Vulture `481458` | 6 只发布后鸟通过覆盖门槛，可作为生态复制 | DOI/许可已核验；仍需个体标识重叠审计 |
 | `PILOT_ONLY` | Broad-winged Hawk `28691134` | 仅 1 只发布后鸟达到 10 周 | 发布后覆盖不足，不能进入确认性比较 |
-| `PLANNED` | M8 原始输入冻结与 LOO prior 重建 | 下载选定 Movebank 事件/reference tables、eBird 27 km GeoTIFF，并为每物种重建 tracking-free prior | 哈希、引用、个体/时间重叠、52 周、质量守恒、raster support 与 S1 投影 QA |
+| `PLANNED` | Bald Eagle LOO prior 重建 | 用已冻结的 2023 eBird weekly 产品与 all-species LOO 参数重建 tracking-free 150 km、52 周 prior | 动态 mask、质量守恒、周间转移、tokenizer 单格误差与投影 QA |
+| `PLANNED` | 其余 M8 原始输入冻结 | 按 Bald Eagle 契约下载 Long-billed Curlew 与 Turkey Vulture | 哈希、引用、个体/时间重叠、52 周、raster support 与 S1 投影 QA |
 
 M8 的 `PASS_POST_RELEASE_PAIR` 是数据获取优先级，不是论文资格。正式训练/评估前仍须
 冻结原始文件、闭合推荐引用，并证明测试个体和测试时间未进入 BirdFlow tracking 参考或
@@ -205,9 +213,10 @@ M8 的 `PASS_POST_RELEASE_PAIR` 是数据获取优先级，不是论文资格。
   all-species LOO 组合核验为 `obs1.0/ent0.001443/dist0.008658/pow0.2`。公开 Dryad 队列已
   通过 Gate B；当前正式实验的唯一资格阻塞是重建/取得对应 LOO 模型并完成 52 周、质量
   守恒和 S1 投影 QA。Movebank `351564596` 无权限只影响可选扩展。
-- M8 已找到三个可操作的跨物种配对：Bald Eagle、Long-billed Curlew 和 Turkey Vulture。
-  它们解除“没有可下载候选”的阻塞，但尚未解除原始文件冻结、引用闭合、BirdFlow 历史
-  tracking 标识重叠和每物种 LOO prior 重建的论文资格阻塞。Broad-winged Hawk 仅保留为 pilot。
+- M8 已找到三个可操作的跨物种配对。Bald Eagle 的 Movebank/eBird 原始输入、86 个周目标
+  与 raster support 已冻结并通过 QA，解除首个确认物种的原始数据阻塞；当前阻塞转为
+  tracking-free BirdFlow prior 重建、tokenizer 冻结和配对模型评估。Long-billed Curlew 与
+  Turkey Vulture 仍待原始文件冻结及历史 tracking 标识审计；Broad-winged Hawk 仅保留为 pilot。
 - 历史 `data/*.csv` 尚未补齐 DOI、许可和推荐引用，暂不能进入正式论文实验。
 
 最后更新：2026-07-18。
