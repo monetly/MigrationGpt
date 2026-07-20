@@ -1,0 +1,273 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "created_at": "2026-07-20T16:49:29.715720+00:00",
+  "status": "FROZEN_BEFORE_TRAINING",
+  "paper_eligible": false,
+  "source_commit": "4ae6c01c3f2ed2a76e789d51064fb1c98bc0d090",
+  "source_branch": "kronos-birdflow",
+  "sealed_file_count": 50,
+  "sealed_files": [
+    {
+      "path": "configs/m8_bald_eagle_birdflow_rebuild.json",
+      "bytes": 5466,
+      "sha256": "68630535eaa2777ee4f65bab43ad930063995c609cf07fe14e9517c1e56218ff"
+    },
+    {
+      "path": "configs/m8_bald_eagle_paper_protocol.json",
+      "bytes": 13934,
+      "sha256": "79c723c582a9a75b5c3b1ef728add0921ef1779b15af3fa17469a60f5318ba7b"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_BIRDFLOW_PORTABLE_EXPORT.json",
+      "bytes": 4204,
+      "sha256": "f026c5435ca08f3d15571cb56f570ac62f52fa47f02718719f8ee743975178f0"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_BIRDFLOW_REBUILD.json",
+      "bytes": 2966,
+      "sha256": "c74fda22cdb0d703002e45be5cb319482432314d9c9e27b0614e0dcc1d995d23"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_COHORT_AUDIT.json",
+      "bytes": 16754,
+      "sha256": "b63268369d75b958898039f592462bee338b5d986f035b80b67f2ebb19a51534"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_GEOGRAPHIC_TOKENIZER_CONTRACT.json",
+      "bytes": 3732,
+      "sha256": "4c931eaa8245cfdc338ce2152fc8c255b1bc14b32218c326d89b0f893f4dc1a4"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_METHOD_PREFLIGHT.json",
+      "bytes": 5782,
+      "sha256": "ca8ec2a44ad116dd9626b772ad0b2f5e907868d8b8610b4d81d9d1c114ffeb9e"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_PAIR_AUDIT.json",
+      "bytes": 12075,
+      "sha256": "2504dc2527147a74a764ea2caab38d924c38b4ca6038adfe45620b595b208f6c"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_PAPER_PROTOCOL.md",
+      "bytes": 9267,
+      "sha256": "3c8a7404b2f981d2cdaf9a4881400033da30f8bc5ccefad4f9a34d7056afdfbe"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_PRIOR_PROJECTION_AUDIT.json",
+      "bytes": 3889,
+      "sha256": "51e672027e0f45888e6a0dff4c68e3fc09870ba12d7701980b5c75b99bd56561"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_SEMANTIC_PREPROCESS_AUDIT.json",
+      "bytes": 58084,
+      "sha256": "cf1e5320fe7a4d52cf98d93d6ebc906deeb1431b4788baa9c2d7070d0a3321f2"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_STRICT_PRIOR_AUDIT.json",
+      "bytes": 2199,
+      "sha256": "2cbdc21753afc26273425f999f52c9ac6ee2766732d056ffd50fc5135bfdd17e"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_TOKEN_BENCHMARK.json",
+      "bytes": 22585,
+      "sha256": "7fc81485e077751b63ee88f5624222fd44824f03d3e90e1605b317878e3aff16"
+    },
+    {
+      "path": "scripts/analyze_m8_token_results.py",
+      "bytes": 22622,
+      "sha256": "0a418cab0cf39cb6dac2a4851ee509c0f3320c587fad350fe6dd8fa3aecf4382"
+    },
+    {
+      "path": "scripts/audit_m8_method_preflight.py",
+      "bytes": 16841,
+      "sha256": "1d20c8da6f63f8e995380a9a99d7ad705094424994bee3dd09bd8b524cd747d2"
+    },
+    {
+      "path": "scripts/build_geographic_grid_tokenizer.py",
+      "bytes": 13721,
+      "sha256": "3ddb31e5418ee4902720e70f7d399865be588c842d4af4e6e9bc6edf94b91bf1"
+    },
+    {
+      "path": "scripts/build_m8_bald_eagle_cohort.py",
+      "bytes": 55737,
+      "sha256": "5253c84607c30d2c71686d745c13e17e2a10bbceb7f7f66f7dba33baf0946518"
+    },
+    {
+      "path": "scripts/calibrate_trajectory_predictor.py",
+      "bytes": 12270,
+      "sha256": "91cfc8cdc69c4a130fface45feec164a7f31019bf7db172924eb0a3227fcf1e0"
+    },
+    {
+      "path": "scripts/encode_kronos_spatial.py",
+      "bytes": 7760,
+      "sha256": "7c1e53fa399b9980d94ac863128a2b85be74391a5003de15167e0062c97999c4"
+    },
+    {
+      "path": "scripts/evaluate_m8_token_prediction.py",
+      "bytes": 26189,
+      "sha256": "a0b26f4225e71ecd401dc5c22a1e24f2f0f9bdc19961fc7ccd1c051991c1b8b2"
+    },
+    {
+      "path": "scripts/export_birdflow_rds.py",
+      "bytes": 11975,
+      "sha256": "80ce169a7855fc96332d9b1a5cb6a4aceb840d6029783f78c446e256ef4fb8e3"
+    },
+    {
+      "path": "scripts/export_m8_bald_eagle_birdflow.py",
+      "bytes": 7258,
+      "sha256": "64c35b96500a27bc1614d92d86840694cea73b245acbe1a7177c906622b37f41"
+    },
+    {
+      "path": "scripts/export_m8_bald_eagle_birdflow_rds.R",
+      "bytes": 1526,
+      "sha256": "468ed7b88e8336c323cba6f980df753b045da7d9238610de03954b57b40dcfeb"
+    },
+    {
+      "path": "scripts/freeze_m8_method.py",
+      "bytes": 11177,
+      "sha256": "79a791a5e860e9d0e849f491e3671019746128341817a77189c19368359cc176"
+    },
+    {
+      "path": "scripts/freeze_m8_token_benchmark.py",
+      "bytes": 7935,
+      "sha256": "2b6349ffe34df2db2b105d3eadbc7546c6690967e8a6184752616d748cba288d"
+    },
+    {
+      "path": "scripts/prepare_birdflow_prior.py",
+      "bytes": 13777,
+      "sha256": "496f0767ac9b141185efc07bd757017f1b8f15d735d041a70f7ec18b205cc9fb"
+    },
+    {
+      "path": "scripts/preprocess_m8_bald_eagle_birdflow.R",
+      "bytes": 1757,
+      "sha256": "101960eb7b0241597c7930778328efc9261c544a944464c6f19d8e71007a9476"
+    },
+    {
+      "path": "scripts/project_birdflow_to_s1.py",
+      "bytes": 38882,
+      "sha256": "543dd444ae2858a71cd61116a1fe1ee473126c993c495ab4bfbfb8ec30bda02c"
+    },
+    {
+      "path": "scripts/reproduce_m8_birdflow_preprocess.py",
+      "bytes": 16440,
+      "sha256": "e4fe2873ccb351183231bec75d53703e07d8c63ecb529df974907563f036c6c7"
+    },
+    {
+      "path": "scripts/run_m8_token_experiment.py",
+      "bytes": 45850,
+      "sha256": "c197c9de19cf702894a6023c89d6d7066deb305c78bec342c2b21f4b94f0b816"
+    },
+    {
+      "path": "scripts/train_trajectory_predictor.py",
+      "bytes": 30390,
+      "sha256": "55171dcde728bf001be0df3859922951b56cf0dc708946a6120f306aefdd2fa7"
+    },
+    {
+      "path": "scripts/validate_m8_birdflow_hdf.py",
+      "bytes": 4830,
+      "sha256": "60a0ea7bfc398eeb5345da603ad74b5a2eb2837242c59f3eea1b90f101ad13c0"
+    },
+    {
+      "path": "src/evaluation/token_metrics.py",
+      "bytes": 4667,
+      "sha256": "178bd755c3eed6aca6f4c90bd9a1841d8beeb1ca2ace62a4fe3d6e65be9bc4b4"
+    },
+    {
+      "path": "src/models/birdflow.py",
+      "bytes": 9703,
+      "sha256": "c9b50c3489352a2aeebdec0bf76029f014d72e704911f67fa7df8db3e7e508cc"
+    },
+    {
+      "path": "src/models/kronos_spatial.py",
+      "bytes": 53064,
+      "sha256": "dfa5f0acf4ed9124a3876a02596af1d08024c3cdd4238f44f5363b3a66d1d04a"
+    },
+    {
+      "path": "src/models/kronos_spatial_data.py",
+      "bytes": 13189,
+      "sha256": "5aa058ce64dcf9bdeede41bc2c7ea86d939df9dd9f2453737cb2a8852bb4a602"
+    },
+    {
+      "path": "src/models/sparse_observation.py",
+      "bytes": 5678,
+      "sha256": "bdf7402e98372e8137108557462b79521d68c01f1e7e38680c121db4b6a3dca0"
+    },
+    {
+      "path": "src/models/trajectory_prediction_data.py",
+      "bytes": 20203,
+      "sha256": "2b6e3333f655ece4e61dbd72018966e067dc7f01c012bef25900926c6c497b83"
+    },
+    {
+      "path": "src/models/trajectory_predictor.py",
+      "bytes": 25416,
+      "sha256": "174b757a348b3827085e98f324738467c4441b06880156e2630ee6326349b608"
+    },
+    {
+      "path": "tests/test_birdflow_export.py",
+      "bytes": 1269,
+      "sha256": "22475dc6575cfeedf82fbc77a498b2dcd38b222228941dfbfdf82783bb7d7295"
+    },
+    {
+      "path": "tests/test_birdflow_projection.py",
+      "bytes": 8031,
+      "sha256": "11aaf91a7ce2632c44f737cf8121985a0d8cf947c92287ae4bd21ced713cf709"
+    },
+    {
+      "path": "tests/test_kronos_spatial.py",
+      "bytes": 18809,
+      "sha256": "c97d9203f0af1962c13891688c072088d61e30c01e681bd1d0936abb4857b926"
+    },
+    {
+      "path": "tests/test_m8_analysis.py",
+      "bytes": 4737,
+      "sha256": "c27139db3f7af3ae16d13b6be75d2337907a8704818f9a54ff92016c77499201"
+    },
+    {
+      "path": "tests/test_m8_bald_eagle_cohort.py",
+      "bytes": 8045,
+      "sha256": "038ee8c4f9e48edd4e943e6cdceeb377be8825501831a66e0bc90dc824839089"
+    },
+    {
+      "path": "tests/test_m8_evaluator.py",
+      "bytes": 4958,
+      "sha256": "ff84e720f2830f542ef7eb6dfd0e473e0deb0f6d6df4705ae83d895280dcb025"
+    },
+    {
+      "path": "tests/test_m8_method_freeze.py",
+      "bytes": 3192,
+      "sha256": "39d2692414cbc24da45d7d31885b918267aaeba772e3a7025d59de5a114a6228"
+    },
+    {
+      "path": "tests/test_m8_runner.py",
+      "bytes": 6373,
+      "sha256": "779b00b6918523b929a12274e404c37aa27258aae3fd1eccdf27558b78cc8a6e"
+    },
+    {
+      "path": "tests/test_m8_semantic_reproduction.py",
+      "bytes": 2803,
+      "sha256": "810d85d8255cbaee04b121a0a293b45d24c160f7bd4038057a8cba4f8b2e214a"
+    },
+    {
+      "path": "tests/test_tracking_data_quality.py",
+      "bytes": 12886,
+      "sha256": "241e797329678ac99cd6a9c78bdd1f80fd4698983f12593a2923789492e672be"
+    },
+    {
+      "path": "tests/test_trajectory_predictor.py",
+      "bytes": 14576,
+      "sha256": "5f782f5fb9fd814705bde44642a848640ae9b2401e69fbb0e86f07a824bfbb60"
+    }
+  ],
+  "hard_gates": {
+    "source_commit_A_clean_before_generation": true,
+    "all_sealed_files_tracked_in_A": true,
+    "all_working_files_match_A": true,
+    "semantic_preprocess_reproduction_passed": true,
+    "method_preflight_passed": true,
+    "exact_forty_checkpoint_design_frozen": true,
+    "external_performance_labels_scored": false,
+    "formal_training_started": false
+  },
+  "next_commit_contract": "Commit B must contain only this manifest. Formal training validates that B is the current clean HEAD and that its parent is source_commit."
+}
