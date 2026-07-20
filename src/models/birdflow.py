@@ -16,7 +16,23 @@ import torch
 from torch import Tensor
 
 
-def _normalize(values: Tensor, dim: int) -> Tensor:
+def _normalize(
+    values: Tensor,
+    dim: int,
+    *,
+    strict: bool = False,
+    name: str = "probability tensor",
+) -> Tensor:
+    if strict:
+        if not torch.isfinite(values).all():
+            raise ValueError(f"{name} contains non-finite values")
+        if torch.any(values < 0.0):
+            raise ValueError(f"{name} contains negative values")
+        values = values.float()
+        total = values.sum(dim=dim, keepdim=True)
+        if torch.any(total <= 0.0):
+            raise ValueError(f"{name} contains an all-zero categorical row")
+        return values / total
     values = torch.nan_to_num(values.float(), nan=0.0, posinf=0.0, neginf=0.0)
     values = values.clamp_min(0.0)
     total = values.sum(dim=dim, keepdim=True)
@@ -46,6 +62,9 @@ class BirdFlowPrior:
         species: list[str] | tuple[str, ...],
         abundance: Tensor,
         transitions: Tensor | None = None,
+        *,
+        strict: bool = False,
+        transition_weight: float = 0.5,
     ) -> None:
         if abundance.ndim == 2:
             abundance = abundance.unsqueeze(0)
@@ -59,7 +78,16 @@ class BirdFlowPrior:
         self._species_to_index = {
             name: index for index, name in enumerate(self.species)
         }
-        self.abundance = _normalize(abundance, dim=-1).cpu()
+        if not 0.0 <= transition_weight <= 1.0:
+            raise ValueError("transition_weight must be in [0, 1]")
+        self.strict = bool(strict)
+        self.transition_weight = float(transition_weight)
+        self.abundance = _normalize(
+            abundance,
+            dim=-1,
+            strict=self.strict,
+            name="abundance",
+        ).cpu()
 
         if transitions is not None:
             if transitions.ndim == 3:
@@ -75,7 +103,12 @@ class BirdFlowPrior:
                     "transitions must have shape "
                     f"{expected}, got {tuple(transitions.shape)}"
                 )
-            transitions = _normalize(transitions, dim=-1).cpu()
+            transitions = _normalize(
+                transitions,
+                dim=-1,
+                strict=self.strict,
+                name="transitions",
+            ).cpu()
         self.transitions = transitions
 
     @property
@@ -101,7 +134,13 @@ class BirdFlowPrior:
             ) from error
 
     @classmethod
-    def from_npz(cls, path: str | Path) -> BirdFlowPrior:
+    def from_npz(
+        cls,
+        path: str | Path,
+        *,
+        strict: bool = False,
+        transition_weight: float = 0.5,
+    ) -> BirdFlowPrior:
         """Load ``species``, ``abundance`` and optional ``transitions`` arrays."""
         with np.load(Path(path), allow_pickle=False) as data:
             required = {"species", "abundance"}
@@ -117,7 +156,13 @@ class BirdFlowPrior:
                 transitions = torch.from_numpy(
                     np.asarray(data["transitions"], dtype=np.float32)
                 )
-        return cls(species, abundance, transitions)
+        return cls(
+            species,
+            abundance,
+            transitions,
+            strict=strict,
+            transition_weight=transition_weight,
+        )
 
     def sequence_context(
         self,
@@ -135,6 +180,18 @@ class BirdFlowPrior:
             source_coarse_ids >= self.vocabulary_size
         ):
             raise ValueError("source S1 code is outside the BirdFlow vocabulary")
+
+        if self.strict:
+            for label, weeks in (
+                ("source_weeks", source_weeks),
+                ("target_weeks", target_weeks),
+            ):
+                if not torch.isfinite(weeks).all():
+                    raise ValueError(f"{label} contains non-finite values")
+                if torch.any(weeks != weeks.long()):
+                    raise ValueError(f"{label} must contain integer week numbers")
+                if torch.any((weeks < 1) | (weeks > self.week_count)):
+                    raise ValueError(f"{label} must be within [1, {self.week_count}]")
 
         species_id = self.species_index(species)
         source_index = (source_weeks.long() - 1).remainder(self.week_count)
@@ -168,13 +225,20 @@ class BirdFlowPrior:
             entropy = entropy / np.log(self.vocabulary_size)
             stay_probability = transition_rows[row_index, coarse]
             flow_mask = consecutive
-            mixture = 0.5 * target_abundance + 0.5 * transition_rows
+            mixture = (
+                1.0 - self.transition_weight
+            ) * target_abundance + self.transition_weight * transition_rows
             coarse_prior = torch.where(
                 consecutive.unsqueeze(-1),
                 mixture,
                 target_abundance,
             )
-            coarse_prior = _normalize(coarse_prior, dim=-1)
+            coarse_prior = _normalize(
+                coarse_prior,
+                dim=-1,
+                strict=self.strict,
+                name="coarse prior",
+            )
 
         continuous = torch.stack(
             (

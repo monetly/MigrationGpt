@@ -331,9 +331,7 @@ class KronosTokenizerTests(unittest.TestCase):
         longitude = torch.tensor([[-120.0, -101.75, -79.25, -60.0]])
 
         coarse_ids, fine_ids = model.encode_latlon(latitude, longitude)
-        decoded_latitude, decoded_longitude = model.decode_latlon(
-            coarse_ids, fine_ids
-        )
+        decoded_latitude, decoded_longitude = model.decode_latlon(coarse_ids, fine_ids)
         recovered = model.encode_latlon(decoded_latitude, decoded_longitude)
         self.assertTrue(torch.equal(recovered[0], coarse_ids))
         self.assertTrue(torch.equal(recovered[1], fine_ids))
@@ -348,16 +346,12 @@ class KronosTokenizerTests(unittest.TestCase):
             self.assertTrue(torch.all(values >= lon_lo - 1e-5))
             self.assertTrue(torch.all(values <= lon_hi + 1e-5))
 
-        source_sphere = latlon_to_unit_sphere(
-            latitude.double(), longitude.double()
-        )
+        source_sphere = latlon_to_unit_sphere(latitude.double(), longitude.double())
         decoded_sphere = latlon_to_unit_sphere(
             decoded_latitude.double(), decoded_longitude.double()
         )
         error_km = (
-            torch.acos(
-                (source_sphere * decoded_sphere).sum(dim=-1).clamp(-1.0, 1.0)
-            )
+            torch.acos((source_sphere * decoded_sphere).sum(dim=-1).clamp(-1.0, 1.0))
             * EARTH_RADIUS_KM
         )
         center_error_bound_km = model.geographic_cell_center_error_bound_km(
@@ -383,6 +377,46 @@ class KronosTokenizerTests(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "refuses to clip"):
             model.encode(features)
+
+    def test_hierarchical_grid_global_boundaries_and_dtypes_are_exact(self) -> None:
+        model = self._grid_model()
+        expected: tuple[torch.Tensor, torch.Tensor] | None = None
+        for dtype in (torch.float32, torch.float64):
+            coarse, fine = model.encode_latlon(
+                torch.tensor([20.0, 60.0, 31.25], dtype=dtype),
+                torch.tensor([-120.0, -60.0, -101.75], dtype=dtype),
+            )
+            self.assertEqual((int(coarse[0]), int(fine[0])), (0, 0))
+            self.assertEqual((int(coarse[1]), int(fine[1])), (255, 255))
+            if expected is None:
+                expected = (coarse, fine)
+            else:
+                self.assertTrue(torch.equal(coarse, expected[0]))
+                self.assertTrue(torch.equal(fine, expected[1]))
+
+        if torch.cuda.is_available():
+            cuda_ids = model.cuda().encode_latlon(
+                torch.tensor([20.0, 60.0, 31.25], device="cuda"),
+                torch.tensor([-120.0, -60.0, -101.75], device="cuda"),
+            )
+            assert expected is not None
+            self.assertTrue(torch.equal(cuda_ids[0].cpu(), expected[0]))
+            self.assertTrue(torch.equal(cuda_ids[1].cpu(), expected[1]))
+
+    def test_hierarchical_grid_internal_boundary_is_lower_inclusive(self) -> None:
+        model = self._grid_model()
+        boundary = torch.tensor(-90.0, dtype=torch.float64)
+        below = torch.nextafter(boundary, torch.tensor(float("-inf")))
+        above = torch.nextafter(boundary, torch.tensor(float("inf")))
+        coarse, fine = model.encode_latlon(
+            torch.tensor([30.0, 30.0, 30.0], dtype=torch.float64),
+            torch.stack((below, boundary, above)),
+        )
+
+        self.assertNotEqual(
+            (int(coarse[0]), int(fine[0])), (int(coarse[1]), int(fine[1]))
+        )
+        self.assertEqual((int(coarse[1]), int(fine[1])), (int(coarse[2]), int(fine[2])))
 
     def test_hierarchical_grid_ignores_invalid_padded_coordinates(self) -> None:
         model = self._grid_model()

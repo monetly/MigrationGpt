@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "created_at": "2026-07-18T17:34:15.063358+00:00",
+  "status": "PASS_TRACKING_FREE_BALD_EAGLE_MODEL_REBUILT",
+  "paper_eligible": false,
+  "config": {
+    "path": "/home/liuxh/opensource/MigrationGpt/configs/m8_bald_eagle_birdflow_rebuild.json",
+    "bytes": 5353,
+    "sha256": "d7dd27635b7431df067d2f7ed75c698bbf936eeddc26a98c78916701ac630881"
+  },
+  "artifact": {
+    "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "bytes": 97624221,
+    "sha256": "ec5531384be2684de6570a61c06987dd1d43d2c9de241c8b874a12f625c26f4d"
+  },
+  "tracking_free_selection": {
+    "method": "LOO_ST098_and_LL",
+    "parameter_source_model": "baleag_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "training_n_intervals": 1089,
+    "train_n_tracking": 0,
+    "test_n_tracking": 0,
+    "train_n_banding": 1089,
+    "test_n_banding": 467,
+    "source": {
+      "path": "data/external/m8_screening/metadata/validation_final_summary_filtered.csv",
+      "bytes": 643437,
+      "sha256": "efa98bbe1f70e9f5ae769a9bbe3dadc658b29c11fac7c3638484d90170491823"
+    },
+    "external_test_labels_used": false
+  },
+  "qa": {
+    "active_cells": 896,
+    "unique_weeks": 52,
+    "circular_distribution_columns": 53,
+    "marginal_count": 52,
+    "marginal_sum_range": [
+      0.9999997572923902,
+      0.9999999262240259
+    ],
+    "marginal_minimum": 1.5031430961043313e-12,
+    "noncircular_flow_continuity_l1_max": 1.3296656318833797e-07,
+    "circular_endpoint_l1": 0.19695665084247638,
+    "observation_row_l1_range": [
+      0.09092534321125186,
+      0.18712170158565627
+    ],
+    "observation_column_l1_range": [
+      0.09092535652534307,
+      0.18712171147609502
+    ],
+    "hyperparameters": {
+      "dist_pow": 0.2,
+      "dist_weight": 0.008658,
+      "ent_weight": 0.001443,
+      "learning_rate": 0.1,
+      "normalized": true,
+      "obs_weight": 1.0,
+      "rng_seed": 17,
+      "training_steps": 600
+    },
+    "loss_steps": 600,
+    "loss_initial": {
+      "dist": 95.84939575195312,
+      "ent": 305.81353759765625,
+      "obs": 0.2792568504810333,
+      "total": 0.6678320169448853
+    },
+    "loss_final": {
+      "dist": 5.775629997253418,
+      "ent": 22.674667358398438,
+      "obs": 0.003559183795005083,
+      "total": 0.020845044404268265
+    },
+    "loss_total_decreased": true
+  },
+  "hard_gates": {
+    "parameter_selection_tracking_intervals_zero": true,
+    "external_test_labels_used": false,
+    "frozen_input_hashes_match": true,
+    "weeks_52": true,
+    "active_cells_match": true,
+    "noncircular_flow_continuity_passed": true,
+    "loss_finite_and_decreased": true
+  },
+  "note": "This gate validates only the tracking-free population model. Paper eligibility additionally requires portable export, strict geographic tokenizer/prior QA, frozen predictor design, and external scoring."
+}

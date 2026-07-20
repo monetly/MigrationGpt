@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-18T18:09:06.645533+00:00",
+  "status": "PASS_STRICT_BIRDFLOW_PRIOR_PREPARATION",
+  "strict": true,
+  "source_species": [
+    "Bald Eagle"
+  ],
+  "output_species": [
+    "baleag"
+  ],
+  "week_count": 52,
+  "vocabulary_size": 256,
+  "uniform_background_mixture": 0.05,
+  "minimum_probability_floor": 0.0001953125,
+  "transition_fallback": {
+    "policy": "For a structurally absent source S1/week row only, use the next-week abundance before applying the frozen uniform mixture.",
+    "silent": false,
+    "rows": 11046,
+    "rows_by_week": [
+      218,
+      217,
+      216,
+      216,
+      216,
+      217,
+      217,
+      217,
+      217,
+      217,
+      216,
+      215,
+      215,
+      215,
+      215,
+      215,
+      214,
+      213,
+      212,
+      211,
+      208,
+      206,
+      205,
+      204,
+      204,
+      202,
+      205,
+      207,
+      208,
+      209,
+      208,
+      208,
+      210,
+      210,
+      211,
+      211,
+      211,
+      212,
+      211,
+      211,
+      213,
+      213,
+      213,
+      213,
+      212,
+      215,
+      214,
+      215,
+      216,
+      217,
+      218,
+      217
+    ],
+    "mask_serialized_in_prior": true
+  },
+  "hard_gates": {
+    "strict_mode": true,
+    "single_expected_species": true,
+    "output_species_matches": true,
+    "fallback_count_matches": true,
+    "final_abundance_finite_positive": true,
+    "final_transition_finite_positive": true,
+    "external_test_labels_used": false
+  },
+  "inputs": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_birdflow_abundance_s1.parquet",
+      "bytes": 19515,
+      "sha256": "4e43cd9fbfadaf35c30ba0dd6c3739da6e782ea73d5505bc35addff361e00bf3"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_birdflow_transitions_s1.parquet",
+      "bytes": 655501,
+      "sha256": "25a8ff58721c880525885f2e35d477fccd0f0cad46f50b26eddae927c64def74"
+    }
+  ],
+  "artifact": {
+    "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_birdflow_s1_prior.npz",
+    "bytes": 564759,
+    "sha256": "9eeee33015181cb0515e839c0d8690640b381b06626ce035aee086e6a44807b2"
+  }
+}

@@ -1,0 +1,504 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "status": "READY_FOR_BIRDFLOW_REBUILD_AND_METHOD_FREEZE",
+  "paper_eligible": false,
+  "created_at": "2026-07-18T18:21:11.601680+00:00",
+  "protocol": {
+    "study_id": "430263960",
+    "species_code": "baleag",
+    "scientific_name": "Haliaeetus leucocephalus",
+    "development_cutoff": "2026-04-15T00:00:00Z",
+    "external_test_start": "2026-04-16T00:00:00Z",
+    "weekly_rule": "nearest real observation to Thursday 12:00 UTC; stable timestamp/event/coordinate tie break; no interpolation",
+    "sequence_segmentation": "new trajectory segment at every non-consecutive ISO week",
+    "primary_estimand": "At the frozen 4-training-bird budget, per-bird mean S1 NLL improvement, observation-only minus tracking-free BirdFlow; positive favors BirdFlow.",
+    "claim_scope": "Cohort-specific prospective external validation for the tracked Pacific Northwest study cohort.",
+    "general_wild_claim_allowed": false
+  },
+  "provenance_checks": {
+    "full": {
+      "status_downloaded": true,
+      "event_scope_matches": true,
+      "study_id_matches": true,
+      "sensor_type_matches": true,
+      "license_is_cc_by_nc": true,
+      "authentication_not_serialized": true,
+      "manifest_file_keys_exact": true,
+      "manifest_file_bytes_match": true,
+      "manifest_file_hashes_match": true,
+      "full_scope_start_matches": true,
+      "full_scope_end_matches": true,
+      "full_scope_chunk_days_match": true,
+      "full_scope_chunk_count_matches": true,
+      "full_scope_chunk_names_match": true,
+      "full_scope_chunk_hashes_match": true
+    },
+    "frozen_test": {
+      "status_downloaded": true,
+      "event_scope_matches": true,
+      "study_id_matches": true,
+      "sensor_type_matches": true,
+      "license_is_cc_by_nc": true,
+      "authentication_not_serialized": true,
+      "manifest_file_keys_exact": true,
+      "manifest_file_bytes_match": true,
+      "manifest_file_hashes_match": true,
+      "frozen_scope_start_matches": true,
+      "release_cutoff_matches": true
+    }
+  },
+  "protocol_binding_checks": {
+    "status_frozen_before_score": true,
+    "study_id_matches": true,
+    "species_code_matches": true,
+    "scientific_name_matches": true,
+    "development_cutoff_matches": true,
+    "quarantine_interval_matches": true,
+    "external_test_start_matches": true,
+    "minimum_week_gate_matches": true,
+    "minimum_training_birds_matches": true,
+    "minimum_calibration_birds_matches": true,
+    "calibration_fraction_matches": true,
+    "explicit_sequence_segmentation": true,
+    "training_test_file_access_forbidden": true,
+    "calibration_test_file_access_forbidden": true,
+    "nested_budgets_match": true,
+    "nested_subset_seed_matches": true,
+    "primary_scarcity_budget_matches": true
+  },
+  "pair_audit_checks": {
+    "status_ready_for_rebuild": true,
+    "quality_check_keys_exact": true,
+    "all_quality_checks_passed": true,
+    "study_id_matches": true,
+    "species_code_matches": true,
+    "scientific_name_matches": true,
+    "ebird_year_matches": true,
+    "release_cutoff_matches": true,
+    "license_matches": true,
+    "movebank_manifest_hash_matches": true,
+    "weekly_rows_match": true,
+    "weekly_birds_match": true,
+    "weekly_raster_support_complete": true
+  },
+  "source_profiles": {
+    "full_history": {
+      "input_rows_all_taxa": 156038,
+      "target_species_rows": 122693,
+      "valid_rows_before_deduplication": 122683,
+      "valid_unique_rows": 122649,
+      "valid_unique_birds": 35,
+      "exact_duplicate_rows_removed": 34,
+      "missing_identifier_coordinate_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_longitude_rows": 0,
+      "invalid_latitude_rows": 0,
+      "not_visible_rows": 10,
+      "wrong_study_rows": 0,
+      "wrong_sensor_rows": 0,
+      "event_id_conflicts": 0,
+      "bird_timestamp_coordinate_conflicts": 0,
+      "minimum_timestamp": "2018-01-19T18:00:00",
+      "maximum_timestamp": "2026-07-18T03:00:17"
+    },
+    "frozen_post_release": {
+      "input_rows_all_taxa": 2212,
+      "target_species_rows": 1813,
+      "valid_rows_before_deduplication": 1813,
+      "valid_unique_rows": 1813,
+      "valid_unique_birds": 8,
+      "exact_duplicate_rows_removed": 0,
+      "missing_identifier_coordinate_rows": 0,
+      "invalid_timestamp_rows": 0,
+      "invalid_longitude_rows": 0,
+      "invalid_latitude_rows": 0,
+      "not_visible_rows": 0,
+      "wrong_study_rows": 0,
+      "wrong_sensor_rows": 0,
+      "event_id_conflicts": 0,
+      "bird_timestamp_coordinate_conflicts": 0,
+      "minimum_timestamp": "2026-04-15T00:00:32",
+      "maximum_timestamp": "2026-07-18T03:00:17"
+    }
+  },
+  "test_lock": {
+    "active_birds_excluded_from_development": 8,
+    "eligible_external_test_birds": 7,
+    "bird_set_digest": "a0f0790af560daf970fc45703963f5c462503d43a53432c1b2bc30464fa09976",
+    "weekly": {
+      "rows": 86,
+      "birds": 7,
+      "weeks_per_bird": {
+        "minimum": 10,
+        "median": 12.0,
+        "maximum": 14
+      },
+      "adjacent_week_pairs": 79,
+      "consecutive_week_pairs": 79,
+      "nonconsecutive_week_pairs": 0,
+      "interpolation": false
+    },
+    "manipulation_groups": {
+      "none": 4,
+      "reintroduction": 3
+    },
+    "frozen_recomputation_exact": true,
+    "performance_labels_scored": false
+  },
+  "development_firewall": {
+    "events_before_weekly_selection": 66405,
+    "birds_before_weekly_gate": 27,
+    "post_release_active_birds_excluded": 8,
+    "tag_contaminated_birds_excluded": 8,
+    "overlap_counts": {
+      "bird_ids": 0,
+      "tag_ids": 0,
+      "event_ids": 0,
+      "exact_timestamp_coordinates": 0,
+      "deployment_ids": 0,
+      "development_rows_at_or_after_cutoff": 0
+    }
+  },
+  "weekly_profile": {
+    "development": {
+      "rows": 2662,
+      "birds": 26,
+      "weeks_per_bird": {
+        "minimum": 13,
+        "median": 85.5,
+        "maximum": 237
+      },
+      "adjacent_week_pairs": 2636,
+      "consecutive_week_pairs": 2563,
+      "nonconsecutive_week_pairs": 73,
+      "interpolation": false
+    },
+    "external_test": {
+      "rows": 86,
+      "birds": 7,
+      "weeks_per_bird": {
+        "minimum": 10,
+        "median": 12.0,
+        "maximum": 14
+      },
+      "adjacent_week_pairs": 79,
+      "consecutive_week_pairs": 79,
+      "nonconsecutive_week_pairs": 0,
+      "interpolation": false
+    },
+    "development_week_53_rows_removed": 4,
+    "development_segments": 99,
+    "external_test_segments": 7,
+    "development_segment_contract": {
+      "actual_segments": 99,
+      "expected_segments": 99,
+      "invalid_within_segment_pairs": 0,
+      "passed": true
+    },
+    "external_test_segment_contract": {
+      "actual_segments": 7,
+      "expected_segments": 7,
+      "invalid_within_segment_pairs": 0,
+      "passed": true
+    }
+  },
+  "split": {
+    "seed": 20260718,
+    "selection_features": [
+      "raw individual identifier"
+    ],
+    "coordinates_used": false,
+    "manipulation_used": false,
+    "token_labels_used": false,
+    "training_birds": 20,
+    "calibration_birds": 6,
+    "external_test_birds": 7,
+    "training_set_digest": "50323ea7b312f1f58777a9ab808111cc7b65b0318ee0aff888d77c214fcb6195",
+    "calibration_set_digest": "52a167e843ec65571792f123e961ac5be10287692b9d618ad919dc26de6ab97a",
+    "external_test_set_digest": "35475cd4260292399680cef4f35d21c490421b3a62710e939b429d943072608b",
+    "nested_training_subsets": {
+      "4": {
+        "birds": 4,
+        "pseudonymous_bird_ids": [
+          "m8-1cb9bbaa17cdcad5",
+          "m8-7529d8f3bc060ee4",
+          "m8-a1386b24881f3e71",
+          "m8-f27ecfa020eb70dd"
+        ],
+        "pseudonymous_set_digest": "f0a747e6dfcd5f5cb72e3dd71eb43b49b2e2db963524370465b36c4eaebaca38"
+      },
+      "8": {
+        "birds": 8,
+        "pseudonymous_bird_ids": [
+          "m8-02568b244a327392",
+          "m8-1cb9bbaa17cdcad5",
+          "m8-6af3d8e43edad445",
+          "m8-7529d8f3bc060ee4",
+          "m8-a1386b24881f3e71",
+          "m8-e722b1570945acb0",
+          "m8-f27ecfa020eb70dd",
+          "m8-ffe03452f25b77ed"
+        ],
+        "pseudonymous_set_digest": "aebe51a334a233a00b8235510a79e75aa3a5a6ac2cfc591d4e9160f8057c0844"
+      },
+      "12": {
+        "birds": 12,
+        "pseudonymous_bird_ids": [
+          "m8-02568b244a327392",
+          "m8-1cb9bbaa17cdcad5",
+          "m8-692d28a20207366e",
+          "m8-6af3d8e43edad445",
+          "m8-7529d8f3bc060ee4",
+          "m8-782656355ccc8b81",
+          "m8-a1386b24881f3e71",
+          "m8-bbfed8a49d099ffe",
+          "m8-e722b1570945acb0",
+          "m8-f27ecfa020eb70dd",
+          "m8-f7863db04f2373dc",
+          "m8-ffe03452f25b77ed"
+        ],
+        "pseudonymous_set_digest": "48ec3bff818fbec6b558d3a4ad0cfc0b126f62e59826ae4dec39dd9704eeed86"
+      },
+      "20": {
+        "birds": 20,
+        "pseudonymous_bird_ids": [
+          "m8-02568b244a327392",
+          "m8-13bf2fe18c90c8ca",
+          "m8-1cb9bbaa17cdcad5",
+          "m8-3ec282c52b22dd4b",
+          "m8-692d28a20207366e",
+          "m8-6af3d8e43edad445",
+          "m8-6cc347b77443402a",
+          "m8-7529d8f3bc060ee4",
+          "m8-782656355ccc8b81",
+          "m8-79a48f3f73af7e8f",
+          "m8-a1386b24881f3e71",
+          "m8-b2e09aca2634b444",
+          "m8-bbfed8a49d099ffe",
+          "m8-e36632fb515e46e1",
+          "m8-e722b1570945acb0",
+          "m8-eb2985822a657f58",
+          "m8-f27ecfa020eb70dd",
+          "m8-f7863db04f2373dc",
+          "m8-fb18c24fa2be1fb0",
+          "m8-ffe03452f25b77ed"
+        ],
+        "pseudonymous_set_digest": "50323ea7b312f1f58777a9ab808111cc7b65b0318ee0aff888d77c214fcb6195"
+      }
+    },
+    "training_budget_profiles": {
+      "4": {
+        "birds": 4,
+        "rows": 337,
+        "segments": 7,
+        "usable_segments": 7,
+        "birds_with_usable_windows": 4,
+        "predictor_windows": 14
+      },
+      "8": {
+        "birds": 8,
+        "rows": 763,
+        "segments": 24,
+        "usable_segments": 15,
+        "birds_with_usable_windows": 8,
+        "predictor_windows": 32
+      },
+      "12": {
+        "birds": 12,
+        "rows": 1249,
+        "segments": 42,
+        "usable_segments": 25,
+        "birds_with_usable_windows": 12,
+        "predictor_windows": 53
+      },
+      "20": {
+        "birds": 20,
+        "rows": 1980,
+        "segments": 81,
+        "usable_segments": 41,
+        "birds_with_usable_windows": 20,
+        "predictor_windows": 86
+      }
+    }
+  },
+  "manipulation": {
+    "counts_by_role_and_group": [
+      {
+        "cohort_role": "calibration",
+        "manipulation_group": "none",
+        "len": 3
+      },
+      {
+        "cohort_role": "calibration",
+        "manipulation_group": "reintroduction",
+        "len": 3
+      },
+      {
+        "cohort_role": "external_test",
+        "manipulation_group": "none",
+        "len": 4
+      },
+      {
+        "cohort_role": "external_test",
+        "manipulation_group": "reintroduction",
+        "len": 3
+      },
+      {
+        "cohort_role": "training",
+        "manipulation_group": "none",
+        "len": 10
+      },
+      {
+        "cohort_role": "training",
+        "manipulation_group": "reintroduction",
+        "len": 10
+      }
+    ],
+    "primary_population": "all frozen eligible study birds",
+    "metadata_recorded_non_manipulated_test_birds": 4,
+    "sensitivity_only": true,
+    "wild_population_confirmatory_claim_allowed": false
+  },
+  "hard_gates": {
+    "download_provenance_passed": true,
+    "frozen_weekly_hash_matches": true,
+    "test_weekly_recomputation_exact": true,
+    "test_golden_regression_matches": true,
+    "whole_bird_tag_event_spatiotemporal_deployment_overlap_zero": true,
+    "development_week_53_removed": true,
+    "external_test_week_53_zero": true,
+    "training_windows_have_explicit_consecutive_week_segments": true,
+    "minimum_training_birds_met": true,
+    "minimum_calibration_birds_met": true,
+    "tracking_scarcity_budgets_are_nested": true,
+    "every_nominal_training_bird_has_usable_windows": true,
+    "training_budget_profiles_match_frozen_golden": true,
+    "raw_identifiers_removed_from_outputs": true,
+    "output_schema_exact": true,
+    "observation_ids_globally_unique": true,
+    "identifier_prefixes_and_event_alias_valid": true,
+    "performance_labels_scored": false
+  },
+  "generation": {
+    "cohort_script": {
+      "path": "scripts/build_m8_bald_eagle_cohort.py",
+      "bytes": 55737,
+      "sha256": "5253c84607c30d2c71686d745c13e17e2a10bbceb7f7f66f7dba33baf0946518"
+    },
+    "tracking_quality_module": {
+      "path": "src/evaluation/tracking_data_quality.py",
+      "bytes": 13951,
+      "sha256": "e901f347681debdd371a50eb3d7cdfad4b50aa3859e71dbe88ed5c68ab25ba86"
+    },
+    "protocol": {
+      "path": "configs/m8_bald_eagle_paper_protocol.json",
+      "bytes": 12689,
+      "sha256": "ec3b9a1d2fca5055c9d0f8f3172c20e26bb60a9f1df4b30bd66e1497b80e714e"
+    },
+    "python": "3.13.2",
+    "polars": "1.35.2"
+  },
+  "inputs": [
+    {
+      "path": "data/external/movebank/bald_eagle_430263960_full/events.csv",
+      "bytes": 18234331,
+      "sha256": "20a834714708245c5d6a01a989e87863e14b744ebe54f3fbe8ba498819ed57bd"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960_full/deployment.csv",
+      "bytes": 12186,
+      "sha256": "f50a845818b7019ad2f25f8b7ad5e5696e496c030418effdbb3330198fc9f769"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960_full/individual.csv",
+      "bytes": 6437,
+      "sha256": "49bdc59974b8c98704efc28f5ddefff55c5eb2349b16a5be999f90732568ce3a"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960_full/tag.csv",
+      "bytes": 7171,
+      "sha256": "7fe374e85d814ce51d82bc725675db294b0e98575b39d851b9378a6614ee95ae"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960_full/study.csv",
+      "bytes": 1621,
+      "sha256": "5ee84c6b82c62c43ac05271156cd37935b62f4870b0b98d9d627520d35152f6a"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960_full/download_manifest.json",
+      "bytes": 18644,
+      "sha256": "cd4691dae85f1b1e6be9665b986af03912b5d530e4bdc798f968f7fc903a429e"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960/events.csv",
+      "bytes": 282866,
+      "sha256": "228dac740ec2da56cf4760671d8228b8180fb99c1f1ff0aec435d1c41afeaa40"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960/deployment.csv",
+      "bytes": 12186,
+      "sha256": "f50a845818b7019ad2f25f8b7ad5e5696e496c030418effdbb3330198fc9f769"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960/individual.csv",
+      "bytes": 6437,
+      "sha256": "49bdc59974b8c98704efc28f5ddefff55c5eb2349b16a5be999f90732568ce3a"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960/tag.csv",
+      "bytes": 7171,
+      "sha256": "7fe374e85d814ce51d82bc725675db294b0e98575b39d851b9378a6614ee95ae"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960/study.csv",
+      "bytes": 1621,
+      "sha256": "5ee84c6b82c62c43ac05271156cd37935b62f4870b0b98d9d627520d35152f6a"
+    },
+    {
+      "path": "data/external/movebank/bald_eagle_430263960/download_manifest.json",
+      "bytes": 8277,
+      "sha256": "b96bd69b3c112e01b1de2158f5a9af9e85c535b65a690993017b6699ab0690ad"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_weekly.parquet",
+      "bytes": 7171,
+      "sha256": "2fa30eb3898d5acebe16c2581042b39f1e81d98b6db8e5cbd19bf6c6ba9f2f76"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_PAIR_AUDIT.json",
+      "bytes": 12075,
+      "sha256": "2504dc2527147a74a764ea2caab38d924c38b4ca6038adfe45620b595b208f6c"
+    },
+    {
+      "path": "configs/m8_bald_eagle_paper_protocol.json",
+      "bytes": 12689,
+      "sha256": "ec3b9a1d2fca5055c9d0f8f3172c20e26bb60a9f1df4b30bd66e1497b80e714e"
+    }
+  ],
+  "artifacts": {
+    "development": {
+      "path": "data/derived/m8_bald_eagle_development_weekly.parquet",
+      "bytes": 127336,
+      "sha256": "ccd1cc766116ef693e59bf888a32e37a58966022be2ac8989b936258d88bd05b",
+      "rows": 2662,
+      "birds": 26,
+      "contains_external_test": false
+    },
+    "external_test": {
+      "path": "data/derived/m8_bald_eagle_external_test_weekly.parquet",
+      "bytes": 9906,
+      "sha256": "ce170a726bbfc965302378a83585fd6bd9d8c244722b70e18e8981ef47efb7cf",
+      "rows": 86,
+      "birds": 7,
+      "training_process_access_allowed": false
+    }
+  },
+  "privacy": {
+    "deterministic_pseudonyms": true,
+    "raw_to_pseudonym_mapping_serialized": false,
+    "raw_bird_tag_event_identifiers_in_outputs": false,
+    "credentials_serialized": false
+  },
+  "content_identity_sha256_excluding_created_at": "4abce6219258696d3ce4c91582afa09389c1b829bd6db772016a4e5c4657b480"
+}

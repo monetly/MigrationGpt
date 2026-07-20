@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "created_at": "2026-07-20T16:44:30.060298+00:00",
+  "status": "PASS_READY_FOR_METHOD_FREEZE_COMMIT",
+  "paper_eligible": false,
+  "cross_path_tokenizer": {
+    "development": {
+      "rows": 2662,
+      "direct_s1_mismatches": 0,
+      "direct_s2_mismatches": 0,
+      "birdflow_projection_s1_mismatches": 0,
+      "out_of_domain_rows": 0
+    },
+    "external_test": {
+      "rows": 86,
+      "direct_s1_mismatches": 0,
+      "direct_s2_mismatches": 0,
+      "birdflow_projection_s1_mismatches": 0,
+      "out_of_domain_rows": 0
+    }
+  },
+  "segmented_training_budgets": {
+    "4": {
+      "rows": 337,
+      "birds": 4,
+      "windows": 14
+    },
+    "8": {
+      "rows": 763,
+      "birds": 8,
+      "windows": 32
+    },
+    "12": {
+      "rows": 1249,
+      "birds": 12,
+      "windows": 53
+    },
+    "20": {
+      "rows": 1980,
+      "birds": 20,
+      "windows": 86
+    }
+  },
+  "calibration_profile": {
+    "rows": 682,
+    "birds": 6,
+    "windows": 32
+  },
+  "prior": {
+    "species": [
+      "baleag"
+    ],
+    "weeks": 52,
+    "vocabulary_size": 256,
+    "transition_weight": 0.5,
+    "uniform_background_mixture": 0.05,
+    "structural_fallback_rows": 11046,
+    "minimum_abundance_probability": 0.0001953124738065526,
+    "minimum_transition_probability": 0.0001953124301508069
+  },
+  "test_seal": {
+    "artifact": {
+      "path": "data/derived/m8_bald_eagle_external_test_tokens.parquet",
+      "bytes": 11870,
+      "sha256": "4fbf0220b4c23c9fb20df2072fa4e47bc9e535bba257e07349676c20ecf4404a"
+    },
+    "training_process_access_allowed": false,
+    "performance_labels_scored": false
+  },
+  "hard_gates": {
+    "protocol_frozen_before_score": true,
+    "cohort_performance_labels_unscored": true,
+    "portable_export_passed": true,
+    "tokenizer_contract_passed": true,
+    "tokenizer_domain_mismatches_zero": true,
+    "tokenizer_full_vocabulary_mismatches_zero": true,
+    "projection_is_52_week_archive": true,
+    "portable_tokenizer_projection_prior_chain_matches": true,
+    "strict_prior_audit_passed": true,
+    "semantic_preprocess_reproduction_passed": true,
+    "prior_species_weeks_vocabulary_match": true,
+    "prior_mixture_matches": true,
+    "prior_fallback_count_and_mask_match": true,
+    "prior_full_support": true,
+    "week_52_to_1_is_consecutive": true,
+    "encoded_inputs_match_cohort_artifacts": true,
+    "encoded_artifact_hashes_match": true,
+    "development_roles_only": true,
+    "external_test_role_only": true,
+    "development_external_birds_disjoint": true,
+    "all_tracking_cross_path_mismatches_zero": true,
+    "segmented_budget_windows_match": true,
+    "calibration_profile_matches": true,
+    "external_test_file_training_access_allowed": false,
+    "performance_labels_scored": false
+  },
+  "inputs": [
+    {
+      "path": "configs/m8_bald_eagle_paper_protocol.json",
+      "bytes": 13934,
+      "sha256": "79c723c582a9a75b5c3b1ef728add0921ef1779b15af3fa17469a60f5318ba7b"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_COHORT_AUDIT.json",
+      "bytes": 16754,
+      "sha256": "b63268369d75b958898039f592462bee338b5d986f035b80b67f2ebb19a51534"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_BIRDFLOW_PORTABLE_EXPORT.json",
+      "bytes": 4204,
+      "sha256": "f026c5435ca08f3d15571cb56f570ac62f52fa47f02718719f8ee743975178f0"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_GEOGRAPHIC_TOKENIZER_CONTRACT.json",
+      "bytes": 3732,
+      "sha256": "4c931eaa8245cfdc338ce2152fc8c255b1bc14b32218c326d89b0f893f4dc1a4"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_PRIOR_PROJECTION_AUDIT.json",
+      "bytes": 3889,
+      "sha256": "51e672027e0f45888e6a0dff4c68e3fc09870ba12d7701980b5c75b99bd56561"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_STRICT_PRIOR_AUDIT.json",
+      "bytes": 2199,
+      "sha256": "2cbdc21753afc26273425f999f52c9ac6ee2766732d056ffd50fc5135bfdd17e"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_SEMANTIC_PREPROCESS_AUDIT.json",
+      "bytes": 58084,
+      "sha256": "cf1e5320fe7a4d52cf98d93d6ebc906deeb1431b4788baa9c2d7070d0a3321f2"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_development_tokens.parquet.stats.json",
+      "bytes": 2281,
+      "sha256": "1d3eac8bc212f049d2cc829ccc420b6207a46aadb351fcde4977a2f9893774e5"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_external_test_tokens.parquet.stats.json",
+      "bytes": 2280,
+      "sha256": "94558320bb55b7863463b3f1fecaf825b97eebc02ba44bfeb5a81e6051b6ba71"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_development_tokens.parquet",
+      "bytes": 145663,
+      "sha256": "61dc6c29eaa514e83f2a689762cbd853871fee03ee8e20130a407aa1f57ffbb5"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_birdflow_s1_prior.npz",
+      "bytes": 564759,
+      "sha256": "9eeee33015181cb0515e839c0d8690640b381b06626ce035aee086e6a44807b2"
+    },
+    {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  ],
+  "development_training_input": {
+    "path": "data/derived/m8_bald_eagle_development_tokens.parquet",
+    "bytes": 145663,
+    "sha256": "61dc6c29eaa514e83f2a689762cbd853871fee03ee8e20130a407aa1f57ffbb5"
+  },
+  "note": "This preflight computes no predictor performance metric. Training may start only after protocol, code, and this audit are committed and a method-freeze manifest seals that commit."
+}

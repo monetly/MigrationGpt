@@ -150,12 +150,16 @@ def main() -> None:
         "input_null_counts": null_counts,
         "records": encoded.height,
         "birds": encoded["individual-local-identifier"].n_unique(),
-        "species": sorted(
-            str(value)
-            for value in encoded["individual-taxon-canonical-name"]
-            .drop_nulls()
-            .unique()
-            .to_list()
+        "species": (
+            sorted(
+                str(value)
+                for value in encoded["individual-taxon-canonical-name"]
+                .drop_nulls()
+                .unique()
+                .to_list()
+            )
+            if "individual-taxon-canonical-name" in encoded.columns
+            else []
         ),
         "birdflow_species": (
             sorted(

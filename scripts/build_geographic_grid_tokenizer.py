@@ -91,9 +91,7 @@ def _contract_metrics(
     recovered_coarse, recovered_fine = model.encode_latlon(
         decoded_latitude, decoded_longitude
     )
-    lat_lo, lat_hi, lon_lo, lon_hi = model.geographic_cell_bounds(
-        coarse_ids, fine_ids
-    )
+    lat_lo, lat_hi, lon_lo, lon_hi = model.geographic_cell_bounds(coarse_ids, fine_ids)
     tolerance = 1e-5
     source_in_cell = (
         (source_latitude >= lat_lo - tolerance)
@@ -114,9 +112,7 @@ def _contract_metrics(
         decoded_latitude.double(), decoded_longitude.double()
     )
     error_km = (
-        torch.acos(
-            (source_sphere * decoded_sphere).sum(dim=-1).clamp(-1.0, 1.0)
-        )
+        torch.acos((source_sphere * decoded_sphere).sum(dim=-1).clamp(-1.0, 1.0))
         * EARTH_RADIUS_KM
     )
     center_error_bound_km = model.geographic_cell_center_error_bound_km(
@@ -159,9 +155,7 @@ def _full_vocabulary_metrics(model: KronosSpatialTokenizer) -> dict[str, Any]:
     fine_ids = torch.arange(vocabulary_size).repeat(vocabulary_size)
     latitude, longitude = model.decode_latlon(coarse_ids, fine_ids)
     recovered_coarse, recovered_fine = model.encode_latlon(latitude, longitude)
-    lat_lo, lat_hi, lon_lo, lon_hi = model.geographic_cell_bounds(
-        coarse_ids, fine_ids
-    )
+    lat_lo, lat_hi, lon_lo, lon_hi = model.geographic_cell_bounds(coarse_ids, fine_ids)
     center_in_cell = (
         (latitude >= lat_lo)
         & (latitude <= lat_hi)
@@ -173,12 +167,10 @@ def _full_vocabulary_metrics(model: KronosSpatialTokenizer) -> dict[str, Any]:
     )
     diameter_km = model.geographic_cell_diameter_km(coarse_ids, fine_ids)
     total_bins = (
-        model.config.grid_coarse_bins_per_axis
-        * model.config.grid_fine_bins_per_axis
+        model.config.grid_coarse_bins_per_axis * model.config.grid_fine_bins_per_axis
     )
     longitude_step_radians = math.radians(
-        (model.config.grid_longitude_max - model.config.grid_longitude_min)
-        / total_bins
+        (model.config.grid_longitude_max - model.config.grid_longitude_min) / total_bins
     )
     latitude_coordinate_span = math.sin(
         math.radians(model.config.grid_latitude_max)
@@ -192,9 +184,7 @@ def _full_vocabulary_metrics(model: KronosSpatialTokenizer) -> dict[str, Any]:
     return {
         "represented_s1_s2_cells": int(coarse_ids.numel()),
         "round_trip_mismatches": int(
-            (
-                (recovered_coarse != coarse_ids) | (recovered_fine != fine_ids)
-            ).sum()
+            ((recovered_coarse != coarse_ids) | (recovered_fine != fine_ids)).sum()
         ),
         "decoded_centers_outside_cell": int((~center_in_cell).sum()),
         "fine_cell_area_km2": fine_cell_area_km2,
@@ -220,9 +210,23 @@ def main() -> None:
     parser.add_argument("--latitude-array", default="latitude")
     parser.add_argument("--longitude-array", default="longitude")
     parser.add_argument("--padding-fraction", type=float, default=0.05)
+    parser.add_argument("--domain-provenance-path", type=Path, default=None)
+    parser.add_argument("--report-path", type=Path, default=None)
     args = parser.parse_args()
     if args.padding_fraction < 0.0:
         raise ValueError("padding-fraction cannot be negative")
+
+    provenance_record: dict[str, Any] | None = None
+    if args.domain_provenance_path is not None:
+        provenance = json.loads(args.domain_provenance_path.read_text(encoding="utf-8"))
+        artifact = provenance.get("artifact") or {}
+        if artifact.get(
+            "bytes"
+        ) != args.domain_archive_path.stat().st_size or artifact.get(
+            "sha256"
+        ) != _sha256(args.domain_archive_path):
+            raise RuntimeError("Domain archive does not match its upstream provenance")
+        provenance_record = _record(args.domain_provenance_path)
 
     with np.load(args.domain_archive_path, allow_pickle=False) as archive:
         required = {args.latitude_array, args.longitude_array}
@@ -313,6 +317,7 @@ def main() -> None:
         "domain_contract_metrics": contract,
         "full_vocabulary_contract_metrics": full_vocabulary,
         "input": _record(args.domain_archive_path),
+        "input_provenance": provenance_record,
         "artifacts": [
             _record(best_dir / model.config_name),
             _record(best_dir / model.weights_name),
@@ -327,6 +332,12 @@ def main() -> None:
         json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
         encoding="utf-8",
     )
+    if args.report_path is not None:
+        args.report_path.parent.mkdir(parents=True, exist_ok=True)
+        args.report_path.write_text(
+            json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
     print(json.dumps(payload, ensure_ascii=False, indent=2))
     print(f"Saved strict geographic tokenizer to {best_dir}")
 

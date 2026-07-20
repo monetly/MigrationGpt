@@ -106,7 +106,7 @@ def grouped_trajectory_split(
 
 
 class TrajectoryPredictionDataset(Dataset):
-    """Fixed-size next-state windows, each belonging to exactly one bird."""
+    """Fixed-size next-state windows, each within one sequence and one bird."""
 
     def __init__(
         self,
@@ -120,6 +120,7 @@ class TrajectoryPredictionDataset(Dataset):
         context_scale: Tensor | None = None,
         birdflow_prior: BirdFlowPrior | None = None,
         columns: PredictionColumns | None = None,
+        sequence_group_column: str | None = None,
     ) -> None:
         if sequence_length <= 0 or stride <= 0:
             raise ValueError("sequence_length and stride must be positive")
@@ -129,6 +130,7 @@ class TrajectoryPredictionDataset(Dataset):
         self.context_columns = tuple(context_columns)
         self.columns = columns or PredictionColumns()
         self.birdflow_prior = birdflow_prior
+        self.sequence_group_column = sequence_group_column
         trajectory_columns = self.columns.trajectory
         required = {
             trajectory_columns.coarse_id,
@@ -136,6 +138,8 @@ class TrajectoryPredictionDataset(Dataset):
         }
         if birdflow_prior is not None:
             required.add(self.columns.species)
+        if sequence_group_column is not None:
+            required.add(sequence_group_column)
         missing = required.difference(frame.columns)
         if missing:
             raise ValueError(f"Missing prediction columns: {sorted(missing)}")
@@ -160,16 +164,51 @@ class TrajectoryPredictionDataset(Dataset):
             self.context_scale = torch.empty(0)
 
         prepared = prepare_trajectory_frame(frame, trajectory_columns)
+        group_column = trajectory_columns.bird_id
+        if sequence_group_column is not None:
+            if prepared[sequence_group_column].null_count():
+                raise ValueError("sequence group column cannot contain null values")
+            mixed_groups = (
+                prepared.group_by(sequence_group_column)
+                .agg(pl.col(trajectory_columns.bird_id).n_unique().alias("bird_count"))
+                .filter(pl.col("bird_count") != 1)
+            )
+            if mixed_groups.height:
+                raise ValueError("Each sequence group must belong to exactly one bird")
+            group_column = sequence_group_column
+            timestamp_ms = pl.col(trajectory_columns.timestamp).dt.epoch("ms")
+            prepared = prepared.sort(
+                [group_column, trajectory_columns.timestamp]
+            ).with_columns(
+                (
+                    (timestamp_ms - timestamp_ms.shift(1).over(group_column))
+                    / 3_600_000.0
+                )
+                .fill_null(0.0)
+                .alias(trajectory_columns.delta_hours)
+            )
+        bird_ids = sorted(
+            str(value)
+            for value in prepared[trajectory_columns.bird_id]
+            .drop_nulls()
+            .unique()
+            .to_list()
+        )
+        bird_to_index = {bird_id: index for index, bird_id in enumerate(bird_ids)}
         self._trajectories: list[dict[str, Tensor | str]] = []
         self._windows: list[tuple[int, int, int]] = []
         self._window_primary_groups: list[int] = []
         self._window_trajectory_indices: list[int] = []
         for group in prepared.partition_by(
-            trajectory_columns.bird_id,
+            group_column,
             maintain_order=True,
         ):
             if group.height < min_sequence_length + 1:
                 continue
+            group_bird_ids = group[trajectory_columns.bird_id].unique().to_list()
+            if len(group_bird_ids) != 1:
+                raise ValueError("Each prediction sequence must contain one bird")
+            bird_id = str(group_bird_ids[0])
             coarse = torch.tensor(
                 group[trajectory_columns.coarse_id].cast(pl.Int64).to_numpy(),
                 dtype=torch.long,
@@ -181,7 +220,7 @@ class TrajectoryPredictionDataset(Dataset):
             trajectory: dict[str, Tensor | str] = {
                 "coarse": coarse,
                 "fine": fine,
-                "bird_id": str(group[trajectory_columns.bird_id][0]),
+                "bird_id": bird_id,
             }
             if self.context_columns:
                 context_array = group.select(
@@ -222,7 +261,7 @@ class TrajectoryPredictionDataset(Dataset):
                 end = min(start + sequence_length + 1, point_count)
                 if end - start - 1 >= min_sequence_length:
                     self._windows.append((trajectory_index, start, end))
-                    self._window_trajectory_indices.append(trajectory_index)
+                    self._window_trajectory_indices.append(bird_to_index[bird_id])
                     if birdflow_prior is not None:
                         midpoint = start + (end - start - 1) // 2
                         weeks = trajectory["weeks"]

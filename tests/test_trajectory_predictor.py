@@ -48,6 +48,78 @@ def _prior() -> BirdFlowPrior:
     return BirdFlowPrior(["Species alpha"], abundance, transitions)
 
 
+class BirdFlowPriorStrictTests(unittest.TestCase):
+    def test_strict_prior_rejects_invalid_or_zero_probability_rows(self) -> None:
+        abundance = torch.full((1, 52, 8), 1.0 / 8.0)
+        invalid = abundance.clone()
+        invalid[0, 0, 0] = torch.nan
+        with self.assertRaisesRegex(ValueError, "non-finite"):
+            BirdFlowPrior(["Species alpha"], invalid, strict=True)
+
+        invalid = abundance.clone()
+        invalid[0, 0, 0] = -1.0
+        with self.assertRaisesRegex(ValueError, "negative"):
+            BirdFlowPrior(["Species alpha"], invalid, strict=True)
+
+        invalid = abundance.clone()
+        invalid[0, 0] = 0.0
+        with self.assertRaisesRegex(ValueError, "all-zero"):
+            BirdFlowPrior(["Species alpha"], invalid, strict=True)
+
+        transitions = torch.full((1, 52, 8, 8), 1.0 / 8.0)
+        transitions[0, 0, 0] = 0.0
+        with self.assertRaisesRegex(ValueError, "all-zero"):
+            BirdFlowPrior(["Species alpha"], abundance, transitions, strict=True)
+
+    def test_strict_prior_rejects_week_wrapping_but_accepts_52_to_1(self) -> None:
+        abundance = torch.full((1, 52, 8), 1.0 / 8.0)
+        transitions = torch.full((1, 52, 8, 8), 1.0 / 8.0)
+        prior = BirdFlowPrior(["Species alpha"], abundance, transitions, strict=True)
+        with self.assertRaisesRegex(ValueError, r"within \[1, 52\]"):
+            prior.sequence_context(
+                "Species alpha",
+                torch.tensor([0]),
+                torch.tensor([1]),
+                torch.tensor([0]),
+            )
+        with self.assertRaisesRegex(ValueError, r"within \[1, 52\]"):
+            prior.sequence_context(
+                "Species alpha",
+                torch.tensor([52]),
+                torch.tensor([53]),
+                torch.tensor([0]),
+            )
+
+        context = prior.sequence_context(
+            "Species alpha",
+            torch.tensor([52]),
+            torch.tensor([1]),
+            torch.tensor([0]),
+        )
+        self.assertTrue(bool(context.flow_mask[0]))
+
+    def test_transition_weight_is_explicit_and_validated(self) -> None:
+        abundance = torch.full((1, 52, 8), 1.0 / 8.0)
+        transitions = torch.full((1, 52, 8, 8), 1.0 / 8.0)
+        with self.assertRaisesRegex(ValueError, "transition_weight"):
+            BirdFlowPrior(
+                ["Species alpha"],
+                abundance,
+                transitions,
+                strict=True,
+                transition_weight=1.1,
+            )
+
+        prior = BirdFlowPrior(
+            ["Species alpha"],
+            abundance,
+            transitions,
+            strict=True,
+            transition_weight=0.5,
+        )
+        self.assertEqual(prior.transition_weight, 0.5)
+
+
 class TrajectoryPredictionTests(unittest.TestCase):
     def _model(self, *, birdflow: bool) -> HierarchicalTrajectoryPredictor:
         return HierarchicalTrajectoryPredictor(
@@ -125,6 +197,68 @@ class TrajectoryPredictionTests(unittest.TestCase):
             dataset.window_trajectory_indices[index] for index in first_batch
         }
         self.assertEqual(len(bird_indices), 2)
+
+    def test_sequence_groups_prevent_cross_gap_windows_and_keep_bird_identity(
+        self,
+    ) -> None:
+        frame = (
+            _encoded_frame()
+            .filter(pl.col("individual-local-identifier") == "bird-a")
+            .with_columns(
+                pl.Series(
+                    "trajectory-segment-id",
+                    ["bird-a-seg0"] * 4 + ["bird-a-seg1"] * 4,
+                    dtype=pl.String,
+                )
+            )
+        )
+        unsegmented = TrajectoryPredictionDataset(
+            frame,
+            sequence_length=64,
+            stride=32,
+            min_sequence_length=4,
+        )
+        segmented = TrajectoryPredictionDataset(
+            frame,
+            sequence_length=64,
+            stride=32,
+            min_sequence_length=4,
+            sequence_group_column="trajectory-segment-id",
+        )
+
+        self.assertEqual(len(unsegmented), 1)
+        self.assertEqual(len(segmented), 0)
+
+        usable = frame.with_columns(
+            pl.Series(
+                "trajectory-segment-id",
+                ["bird-a-seg0"] * 3 + ["bird-a-seg1"] * 5,
+                dtype=pl.String,
+            )
+        )
+        segmented = TrajectoryPredictionDataset(
+            usable,
+            sequence_length=64,
+            stride=32,
+            min_sequence_length=4,
+            sequence_group_column="trajectory-segment-id",
+        )
+        self.assertEqual(len(segmented), 1)
+        self.assertEqual(segmented[0]["bird_id"], "bird-a")
+        self.assertEqual(set(segmented.window_trajectory_indices), {0})
+
+    def test_sequence_group_cannot_mix_birds(self) -> None:
+        frame = _encoded_frame().with_columns(
+            pl.lit("shared-segment").alias("trajectory-segment-id")
+        )
+        with self.assertRaisesRegex(ValueError, "exactly one bird"):
+            TrajectoryPredictionDataset(
+                frame,
+                sequence_length=4,
+                stride=4,
+                min_sequence_length=2,
+                sequence_group_column="trajectory-segment-id",
+            )
 
     def test_stage_three_population_and_flow_losses(self) -> None:
         model = self._model(birdflow=True)

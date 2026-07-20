@@ -1,0 +1,776 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "created_at": "2026-07-20T16:44:33.294199+00:00",
+  "status": "FROZEN_BEFORE_TRAINING_AND_EXTERNAL_SCORING",
+  "paper_eligible": false,
+  "primary_endpoint": "At the frozen 4-training-bird budget, per-bird mean S1 NLL improvement, observation-only minus tracking-free BirdFlow; positive favors BirdFlow.",
+  "training_seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "nested_training_subsets": {
+    "4": {
+      "birds": 4,
+      "pseudonymous_bird_ids": [
+        "m8-1cb9bbaa17cdcad5",
+        "m8-7529d8f3bc060ee4",
+        "m8-a1386b24881f3e71",
+        "m8-f27ecfa020eb70dd"
+      ],
+      "pseudonymous_set_digest": "f0a747e6dfcd5f5cb72e3dd71eb43b49b2e2db963524370465b36c4eaebaca38"
+    },
+    "8": {
+      "birds": 8,
+      "pseudonymous_bird_ids": [
+        "m8-02568b244a327392",
+        "m8-1cb9bbaa17cdcad5",
+        "m8-6af3d8e43edad445",
+        "m8-7529d8f3bc060ee4",
+        "m8-a1386b24881f3e71",
+        "m8-e722b1570945acb0",
+        "m8-f27ecfa020eb70dd",
+        "m8-ffe03452f25b77ed"
+      ],
+      "pseudonymous_set_digest": "aebe51a334a233a00b8235510a79e75aa3a5a6ac2cfc591d4e9160f8057c0844"
+    },
+    "12": {
+      "birds": 12,
+      "pseudonymous_bird_ids": [
+        "m8-02568b244a327392",
+        "m8-1cb9bbaa17cdcad5",
+        "m8-692d28a20207366e",
+        "m8-6af3d8e43edad445",
+        "m8-7529d8f3bc060ee4",
+        "m8-782656355ccc8b81",
+        "m8-a1386b24881f3e71",
+        "m8-bbfed8a49d099ffe",
+        "m8-e722b1570945acb0",
+        "m8-f27ecfa020eb70dd",
+        "m8-f7863db04f2373dc",
+        "m8-ffe03452f25b77ed"
+      ],
+      "pseudonymous_set_digest": "48ec3bff818fbec6b558d3a4ad0cfc0b126f62e59826ae4dec39dd9704eeed86"
+    },
+    "20": {
+      "birds": 20,
+      "pseudonymous_bird_ids": [
+        "m8-02568b244a327392",
+        "m8-13bf2fe18c90c8ca",
+        "m8-1cb9bbaa17cdcad5",
+        "m8-3ec282c52b22dd4b",
+        "m8-692d28a20207366e",
+        "m8-6af3d8e43edad445",
+        "m8-6cc347b77443402a",
+        "m8-7529d8f3bc060ee4",
+        "m8-782656355ccc8b81",
+        "m8-79a48f3f73af7e8f",
+        "m8-a1386b24881f3e71",
+        "m8-b2e09aca2634b444",
+        "m8-bbfed8a49d099ffe",
+        "m8-e36632fb515e46e1",
+        "m8-e722b1570945acb0",
+        "m8-eb2985822a657f58",
+        "m8-f27ecfa020eb70dd",
+        "m8-f7863db04f2373dc",
+        "m8-fb18c24fa2be1fb0",
+        "m8-ffe03452f25b77ed"
+      ],
+      "pseudonymous_set_digest": "50323ea7b312f1f58777a9ab808111cc7b65b0318ee0aff888d77c214fcb6195"
+    }
+  },
+  "calibration_profile": {
+    "rows": 682,
+    "birds": 6,
+    "windows": 32
+  },
+  "experiment_matrix": [
+    {
+      "budget_birds": 4,
+      "training_seed": 42,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 43,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 44,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 45,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 46,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 42,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 43,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 44,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 45,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 46,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 42,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 43,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 44,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 45,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 46,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 42,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 43,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 44,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 45,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 46,
+      "model": "observation_only"
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow"
+    }
+  ],
+  "expected_checkpoint_count": 40,
+  "paired_initialization_rule": "All shape-compatible control parameters are copied exactly into treatment initialization for each seed.",
+  "checkpoint_selection_metric": "calibration predictive_loss (S1 cross-entropy plus S2 cross-entropy)",
+  "checkpoint_tie_break": "Earliest epoch; update only on strict improvement (<), never on equality.",
+  "temperature_calibration": {
+    "partition": "All six development calibration birds only",
+    "objective": "Fit one global S1 temperature and one global S2 temperature by minimizing token-level cross-entropy over every valid calibration-window token, including deterministic overlap implied by the frozen windowing scheme.",
+    "optimizer": "LBFGS with strong-Wolfe line search, learning rate 0.25, at most 100 iterations",
+    "temperature_bounds_inclusive": [
+      0.05,
+      20.0
+    ],
+    "fitted_separately_per_budget_seed_arm": true,
+    "external_test_labels_used": false
+  },
+  "gap_design": {
+    "gap_steps": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "gaps_per_bird_per_horizon": 1,
+    "mask_seed": 20260719,
+    "gap_algorithm": "src.models.sparse_observation.build_fixed_gaps",
+    "right_anchor_excluded_from_scoring_prefix": true,
+    "teacher_forcing": "Only earlier hidden tokens required by the autoregressive factorization are supplied when scoring a multi-step gap.",
+    "expected_s1_scores_per_bird_per_seed": 15,
+    "partial_result_review_allowed": false,
+    "birds": 7,
+    "gaps": 28,
+    "hidden_scores_per_bird_per_seed": 15
+  },
+  "continuous_gap_masks": [
+    {
+      "bird_id": "m8-06f08dc1bfc14c7a",
+      "gap_steps": 1,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 1,
+      "right_anchor_index": 2,
+      "hidden_event_ids": [
+        "m8o-f1c5df8c45cb7b41b601ffbf"
+      ]
+    },
+    {
+      "bird_id": "m8-06f08dc1bfc14c7a",
+      "gap_steps": 2,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 2,
+      "right_anchor_index": 3,
+      "hidden_event_ids": [
+        "m8o-f1c5df8c45cb7b41b601ffbf",
+        "m8o-2b9b6210e00e57197134b82e"
+      ]
+    },
+    {
+      "bird_id": "m8-06f08dc1bfc14c7a",
+      "gap_steps": 4,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "m8o-f1c5df8c45cb7b41b601ffbf",
+        "m8o-2b9b6210e00e57197134b82e",
+        "m8o-03b5d0a03e6ea2a0cd42e249",
+        "m8o-6effc54fcef9d0e8a6a391c5"
+      ]
+    },
+    {
+      "bird_id": "m8-06f08dc1bfc14c7a",
+      "gap_steps": 8,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "m8o-2b9b6210e00e57197134b82e",
+        "m8o-03b5d0a03e6ea2a0cd42e249",
+        "m8o-6effc54fcef9d0e8a6a391c5",
+        "m8o-1da908958ea0f0d40aab222b",
+        "m8o-d5fb67cb9d9f50e2f0dc87d6",
+        "m8o-aa59463e165a17dd74266634",
+        "m8o-d96019c1d9aab6d56136fc58",
+        "m8o-170cc383a9aa943968996619"
+      ]
+    },
+    {
+      "bird_id": "m8-12e027f11891e117",
+      "gap_steps": 1,
+      "left_anchor_index": 11,
+      "first_hidden_index": 12,
+      "last_hidden_index": 12,
+      "right_anchor_index": 13,
+      "hidden_event_ids": [
+        "m8o-20a522c4d9036475a94901f6"
+      ]
+    },
+    {
+      "bird_id": "m8-12e027f11891e117",
+      "gap_steps": 2,
+      "left_anchor_index": 8,
+      "first_hidden_index": 9,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "m8o-89deba429ac36c4b331d1117",
+        "m8o-58c9a5379e0e38c9ac1b24e2"
+      ]
+    },
+    {
+      "bird_id": "m8-12e027f11891e117",
+      "gap_steps": 4,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "m8o-95bcbba7d86b3e0db38a25f0",
+        "m8o-2c601d72e83681c36fa67842",
+        "m8o-89deba429ac36c4b331d1117",
+        "m8o-58c9a5379e0e38c9ac1b24e2"
+      ]
+    },
+    {
+      "bird_id": "m8-12e027f11891e117",
+      "gap_steps": 8,
+      "left_anchor_index": 4,
+      "first_hidden_index": 5,
+      "last_hidden_index": 12,
+      "right_anchor_index": 13,
+      "hidden_event_ids": [
+        "m8o-88b66c26b540bcb6865b2be7",
+        "m8o-24a7c55019d4b1de98e23fc2",
+        "m8o-95bcbba7d86b3e0db38a25f0",
+        "m8o-2c601d72e83681c36fa67842",
+        "m8o-89deba429ac36c4b331d1117",
+        "m8o-58c9a5379e0e38c9ac1b24e2",
+        "m8o-91170cfa336fcf35594f74bb",
+        "m8o-20a522c4d9036475a94901f6"
+      ]
+    },
+    {
+      "bird_id": "m8-3cfe6c28a1f04fec",
+      "gap_steps": 1,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 1,
+      "right_anchor_index": 2,
+      "hidden_event_ids": [
+        "m8o-230c67153edc3de204427ed8"
+      ]
+    },
+    {
+      "bird_id": "m8-3cfe6c28a1f04fec",
+      "gap_steps": 2,
+      "left_anchor_index": 4,
+      "first_hidden_index": 5,
+      "last_hidden_index": 6,
+      "right_anchor_index": 7,
+      "hidden_event_ids": [
+        "m8o-7b77346db731ea9b4b9871e4",
+        "m8o-41c84f3f3b0d6f831a520ceb"
+      ]
+    },
+    {
+      "bird_id": "m8-3cfe6c28a1f04fec",
+      "gap_steps": 4,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "m8o-230c67153edc3de204427ed8",
+        "m8o-e8d864830105081d48d806f5",
+        "m8o-f28732909563326490dedd56",
+        "m8o-b691b78e772377814fb5e852"
+      ]
+    },
+    {
+      "bird_id": "m8-3cfe6c28a1f04fec",
+      "gap_steps": 8,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "m8o-230c67153edc3de204427ed8",
+        "m8o-e8d864830105081d48d806f5",
+        "m8o-f28732909563326490dedd56",
+        "m8o-b691b78e772377814fb5e852",
+        "m8o-7b77346db731ea9b4b9871e4",
+        "m8o-41c84f3f3b0d6f831a520ceb",
+        "m8o-793107a3c0f12baf06e434f5",
+        "m8o-9f63fcfebf6bceda07ba1abe"
+      ]
+    },
+    {
+      "bird_id": "m8-4252f3d4fa929ba2",
+      "gap_steps": 1,
+      "left_anchor_index": 2,
+      "first_hidden_index": 3,
+      "last_hidden_index": 3,
+      "right_anchor_index": 4,
+      "hidden_event_ids": [
+        "m8o-0b2db015f3c5157360e58075"
+      ]
+    },
+    {
+      "bird_id": "m8-4252f3d4fa929ba2",
+      "gap_steps": 2,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 2,
+      "right_anchor_index": 3,
+      "hidden_event_ids": [
+        "m8o-8b9209e2132a5ed54d6e4ca4",
+        "m8o-eca4cef5fd100170ff127cbf"
+      ]
+    },
+    {
+      "bird_id": "m8-4252f3d4fa929ba2",
+      "gap_steps": 4,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "m8o-8b9209e2132a5ed54d6e4ca4",
+        "m8o-eca4cef5fd100170ff127cbf",
+        "m8o-0b2db015f3c5157360e58075",
+        "m8o-9ec8397cdea38246f8c000e4"
+      ]
+    },
+    {
+      "bird_id": "m8-4252f3d4fa929ba2",
+      "gap_steps": 8,
+      "left_anchor_index": 3,
+      "first_hidden_index": 4,
+      "last_hidden_index": 11,
+      "right_anchor_index": 12,
+      "hidden_event_ids": [
+        "m8o-9ec8397cdea38246f8c000e4",
+        "m8o-dacd2f593730f9780bd5bacd",
+        "m8o-be3b896a9b723b70814781c7",
+        "m8o-650e5ba8aaeb824787d8a898",
+        "m8o-e7893041e87b3df619e9995e",
+        "m8o-48f69812b5c291d07c9cc778",
+        "m8o-f062bd9bbeaee5123f650252",
+        "m8o-84e766c05f7142c6c6bf9eb9"
+      ]
+    },
+    {
+      "bird_id": "m8-5ddf1d85211a01d3",
+      "gap_steps": 1,
+      "left_anchor_index": 9,
+      "first_hidden_index": 10,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "m8o-2aa71d90dbf6e8b5df0a49b2"
+      ]
+    },
+    {
+      "bird_id": "m8-5ddf1d85211a01d3",
+      "gap_steps": 2,
+      "left_anchor_index": 10,
+      "first_hidden_index": 11,
+      "last_hidden_index": 12,
+      "right_anchor_index": 13,
+      "hidden_event_ids": [
+        "m8o-f8f07e04bc55f31126d5de6f",
+        "m8o-0fa154de1c9b15b7fabc4f11"
+      ]
+    },
+    {
+      "bird_id": "m8-5ddf1d85211a01d3",
+      "gap_steps": 4,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 4,
+      "right_anchor_index": 5,
+      "hidden_event_ids": [
+        "m8o-d49081826954e1b0329058fd",
+        "m8o-abdf8d8c15102cdb840b719d",
+        "m8o-10031fea91a5dd37b3508bf2",
+        "m8o-55ba28cde404e7b7719ffbce"
+      ]
+    },
+    {
+      "bird_id": "m8-5ddf1d85211a01d3",
+      "gap_steps": 8,
+      "left_anchor_index": 4,
+      "first_hidden_index": 5,
+      "last_hidden_index": 12,
+      "right_anchor_index": 13,
+      "hidden_event_ids": [
+        "m8o-4d2ec3c5d81cc29329d58913",
+        "m8o-8b1f302de3e2257b9e050d1c",
+        "m8o-d6a7a2793d88c2ed5dfb240b",
+        "m8o-9d0af0ad9e94fe6184b1323f",
+        "m8o-489dc7f300ea886bf5a1112b",
+        "m8o-2aa71d90dbf6e8b5df0a49b2",
+        "m8o-f8f07e04bc55f31126d5de6f",
+        "m8o-0fa154de1c9b15b7fabc4f11"
+      ]
+    },
+    {
+      "bird_id": "m8-a30a906dca5430d3",
+      "gap_steps": 1,
+      "left_anchor_index": 8,
+      "first_hidden_index": 9,
+      "last_hidden_index": 9,
+      "right_anchor_index": 10,
+      "hidden_event_ids": [
+        "m8o-1d23b389ec67191b639b89e4"
+      ]
+    },
+    {
+      "bird_id": "m8-a30a906dca5430d3",
+      "gap_steps": 2,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 3,
+      "right_anchor_index": 4,
+      "hidden_event_ids": [
+        "m8o-71ea9c5f904f5857f2bc3c31",
+        "m8o-16696f33e6469823dae7f887"
+      ]
+    },
+    {
+      "bird_id": "m8-a30a906dca5430d3",
+      "gap_steps": 4,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 5,
+      "right_anchor_index": 6,
+      "hidden_event_ids": [
+        "m8o-71ea9c5f904f5857f2bc3c31",
+        "m8o-16696f33e6469823dae7f887",
+        "m8o-663ad53b8150dcecd2ecde20",
+        "m8o-7ccc32ba01c174c018705831"
+      ]
+    },
+    {
+      "bird_id": "m8-a30a906dca5430d3",
+      "gap_steps": 8,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 8,
+      "right_anchor_index": 9,
+      "hidden_event_ids": [
+        "m8o-b689715323b2a615206b8e72",
+        "m8o-71ea9c5f904f5857f2bc3c31",
+        "m8o-16696f33e6469823dae7f887",
+        "m8o-663ad53b8150dcecd2ecde20",
+        "m8o-7ccc32ba01c174c018705831",
+        "m8o-389ffbed5ad515f19873edbb",
+        "m8o-76cf3707e5119cb04a7427c3",
+        "m8o-0a3bb8a2abdcab3eaf7e024c"
+      ]
+    },
+    {
+      "bird_id": "m8-c9969bb9cb009569",
+      "gap_steps": 1,
+      "left_anchor_index": 6,
+      "first_hidden_index": 7,
+      "last_hidden_index": 7,
+      "right_anchor_index": 8,
+      "hidden_event_ids": [
+        "m8o-964d5ce48eacfc30cd8c9358"
+      ]
+    },
+    {
+      "bird_id": "m8-c9969bb9cb009569",
+      "gap_steps": 2,
+      "left_anchor_index": 0,
+      "first_hidden_index": 1,
+      "last_hidden_index": 2,
+      "right_anchor_index": 3,
+      "hidden_event_ids": [
+        "m8o-b99864b3588ae54f9f977f56",
+        "m8o-04a756f5d46abbf80226bd8b"
+      ]
+    },
+    {
+      "bird_id": "m8-c9969bb9cb009569",
+      "gap_steps": 4,
+      "left_anchor_index": 1,
+      "first_hidden_index": 2,
+      "last_hidden_index": 5,
+      "right_anchor_index": 6,
+      "hidden_event_ids": [
+        "m8o-04a756f5d46abbf80226bd8b",
+        "m8o-ba6ad3598b0b21520238ecaf",
+        "m8o-19b40be727da7ddd9d463232",
+        "m8o-63c8f1abd75d96a8666f19cb"
+      ]
+    },
+    {
+      "bird_id": "m8-c9969bb9cb009569",
+      "gap_steps": 8,
+      "left_anchor_index": 2,
+      "first_hidden_index": 3,
+      "last_hidden_index": 10,
+      "right_anchor_index": 11,
+      "hidden_event_ids": [
+        "m8o-ba6ad3598b0b21520238ecaf",
+        "m8o-19b40be727da7ddd9d463232",
+        "m8o-63c8f1abd75d96a8666f19cb",
+        "m8o-e73c0daf0d5fe9ee330ebee4",
+        "m8o-964d5ce48eacfc30cd8c9358",
+        "m8o-fda592f5896d87f567ad7591",
+        "m8o-1c4f2f8c1d4dae5cc4d52dc4",
+        "m8o-044050717a6d2470dbf26cf4"
+      ]
+    }
+  ],
+  "analysis": {
+    "primary_endpoint": "At the frozen 4-training-bird budget, per-bird mean S1 NLL improvement, observation-only minus tracking-free BirdFlow; positive favors BirdFlow.",
+    "bird_weighting": "Equal weight per bird after averaging the five frozen seeds and all 15 frozen hidden tokens.",
+    "secondary_endpoints": [
+      "S1 Top-1 accuracy",
+      "S1 Brier score",
+      "S1 ECE-15",
+      "effects by 1/2/4/8-step horizon",
+      "paired effects at 8/12/20 training-bird budgets",
+      "descriptive effect trend over the four nested budgets"
+    ],
+    "confidence_level": 0.95,
+    "cluster_bootstrap_replicates": 10000,
+    "bootstrap_seed": 20260718,
+    "bootstrap_interval": "Equal-tailed percentile interval using the 2.5th and 97.5th percentiles of 10,000 seven-bird cluster resamples with replacement; recompute the complete equal-bird estimand in every replicate.",
+    "exact_sign_flip_test": "Statistic is the arithmetic mean of the seven paired bird-level NLL improvements. Enumerate all 2^7 sign assignments. One-sided p = count(permuted mean >= observed mean) / 128, including equality; two-sided p = count(abs(permuted mean) >= abs(observed mean)) / 128, including equality. No plus-one correction is added because enumeration is exhaustive.",
+    "paired_bird_effects_reported": true,
+    "material_guardrail": 0.02,
+    "success_rule": {
+      "primary": "At the 4-bird budget, mean paired NLL improvement is positive and the exact one-sided 2^7 sign-flip p-value is at most 0.05.",
+      "top1_noninferiority": "At the 4-bird budget, the equal-bird paired-bootstrap treatment-minus-control lower bound is at least -0.02.",
+      "brier_noninferiority": "At the 4-bird budget, the equal-bird paired-bootstrap treatment-minus-control upper bound is at most 0.02.",
+      "ece_noninferiority": "At the 4-bird budget, recompute ECE within every bird-resampled replicate and require the treatment-minus-control upper bound at most 0.02."
+    },
+    "all_outcomes_reported_regardless_of_direction": true,
+    "multiplicity": "Only the overall S1 NLL endpoint at the frozen four-training-bird budget is confirmatory; the 8/12/20-bird budgets, horizons, and manipulation subgroup effects are secondary or descriptive."
+  },
+  "test_seal": {
+    "artifact": {
+      "path": "data/derived/m8_bald_eagle_external_test_tokens.parquet",
+      "bytes": 11870,
+      "sha256": "4fbf0220b4c23c9fb20df2072fa4e47bc9e535bba257e07349676c20ecf4404a"
+    },
+    "performance_labels_scored": false,
+    "training_process_access_allowed": false,
+    "coordinates_serialized_in_benchmark": false,
+    "token_values_serialized_in_benchmark": false
+  },
+  "inputs": [
+    {
+      "path": "configs/m8_bald_eagle_paper_protocol.json",
+      "bytes": 13934,
+      "sha256": "79c723c582a9a75b5c3b1ef728add0921ef1779b15af3fa17469a60f5318ba7b"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_COHORT_AUDIT.json",
+      "bytes": 16754,
+      "sha256": "b63268369d75b958898039f592462bee338b5d986f035b80b67f2ebb19a51534"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_METHOD_PREFLIGHT.json",
+      "bytes": 5782,
+      "sha256": "ca8ec2a44ad116dd9626b772ad0b2f5e907868d8b8610b4d81d9d1c114ffeb9e"
+    }
+  ],
+  "hard_gates": {
+    "seven_external_birds": true,
+    "one_consecutive_segment_per_bird": true,
+    "four_horizons_per_bird": true,
+    "twenty_eight_gaps": true,
+    "fifteen_hidden_scores_per_bird_seed": true,
+    "forty_paired_checkpoints": true,
+    "external_performance_labels_scored": false
+  }
+}

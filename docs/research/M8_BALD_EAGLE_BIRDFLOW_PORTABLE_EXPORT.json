@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "created_at": "2026-07-18T18:00:51.163454+00:00",
+  "status": "PASS_TRACKING_FREE_BALD_EAGLE_PORTABLE_EXPORT",
+  "paper_eligible": false,
+  "format": "birdflow-rds-portable-v1",
+  "source_chain": {
+    "fitted_hdf": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+      "bytes": 97624221,
+      "sha256": "ec5531384be2684de6570a61c06987dd1d43d2c9de241c8b874a12f625c26f4d"
+    },
+    "rebuild_report": {
+      "path": "docs/research/M8_BALD_EAGLE_BIRDFLOW_REBUILD.json",
+      "bytes": 2966,
+      "sha256": "c74fda22cdb0d703002e45be5cb319482432314d9c9e27b0614e0dcc1d995d23"
+    },
+    "rebuild_config": {
+      "path": "configs/m8_bald_eagle_birdflow_rebuild.json",
+      "bytes": 5353,
+      "sha256": "d7dd27635b7431df067d2f7ed75c698bbf936eeddc26a98c78916701ac630881"
+    },
+    "rds_conversion_script": {
+      "path": "scripts/export_m8_bald_eagle_birdflow_rds.R",
+      "bytes": 1526,
+      "sha256": "468ed7b88e8336c323cba6f980df753b045da7d9238610de03954b57b40dcfeb"
+    },
+    "rds_interchange": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.rds",
+      "bytes": 103463080,
+      "sha256": "5b9c4ef90f53efc54648403c037decf14347118840b8d064a9cc4b3cc4be54e5"
+    },
+    "generic_exporter": {
+      "path": "scripts/export_birdflow_rds.py",
+      "bytes": 11975,
+      "sha256": "80ce169a7855fc96332d9b1a5cb6a4aceb840d6029783f78c446e256ef4fb8e3"
+    }
+  },
+  "artifact": {
+    "path": "data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_portable.npz",
+    "bytes": 101577608,
+    "sha256": "a7a1d53b7c48229f144414a22dddbdd7670d1e83b7092127afe8396159cbef73"
+  },
+  "archive_metadata": {
+    "format": "birdflow-rds-portable-v1",
+    "week_count": 52,
+    "n_active": 896,
+    "grid_shape": [
+      40,
+      54
+    ],
+    "ebird_version_year": 2023,
+    "birdflow_version": 3.0,
+    "birdflowr_version": "0.1.0.9076",
+    "abundance_semantics": "normalized eBird-derived stored distribution",
+    "transition_semantics": "BirdFlow forward joint marginal",
+    "cell_order": "top-left, row-major over static mask",
+    "source_crs_wkt": "PROJCRS[\"Custom_Lambert_Azimuthal\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]],\n            ID[\"EPSG\",6326]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"Degree\",0.0174532925199433]]],\n    CONVERSION[\"unnamed\",\n        METHOD[\"Lambert Azimuthal Equal Area\",\n            ID[\"EPSG\",9820]],\n        PARAMETER[\"Latitude of natural origin\",30,\n            ANGLEUNIT[\"Degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-95,\n            ANGLEUNIT[\"Degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"False easting\",5500000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",9500000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"(E)\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"(N)\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]"
+  },
+  "week_abundance_mass_range": [
+    0.9999999999999999,
+    1.0000000000000002
+  ],
+  "week_joint_mass_range": [
+    0.9999997572923899,
+    0.9999999262240258
+  ],
+  "hard_gates": {
+    "species_code_baleag": true,
+    "scientific_name_matches": true,
+    "active_cells_896": true,
+    "weeks_52": true,
+    "dynamic_mask_matches": true,
+    "transition_marginals_52": true,
+    "finite_nonnegative_abundance": true,
+    "weekly_abundance_normalized": true,
+    "external_test_labels_used": false,
+    "american_woodcock_provenance_absent": true
+  },
+  "note": "The RDS is an interchange generated from the validated fitted HDF5; it is not an official hosted American Woodcock model."
+}

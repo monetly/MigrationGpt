@@ -1,0 +1,72 @@
+{
+  "created_at": "2026-07-18T18:05:22.485949+00:00",
+  "script": "/home/liuxh/opensource/MigrationGpt/scripts/project_birdflow_to_s1.py",
+  "encoding_assumption": "Each coordinate is encoded by the strict deterministic geographic grid; S1 is a pure function of latitude/longitude and out-of-domain coordinates are rejected.",
+  "input_mode": "birdflow_archive",
+  "raster_value_semantics": "cell_mass",
+  "week_count": 52,
+  "allow_missing_weeks": false,
+  "s1_vocabulary_size": 256,
+  "device": "cpu",
+  "inputs": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_portable.npz",
+      "bytes": 101577608,
+      "sha256": "a7a1d53b7c48229f144414a22dddbdd7670d1e83b7092127afe8396159cbef73"
+    }
+  ],
+  "tokenizer": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_birdflow_abundance_s1.parquet",
+      "bytes": 19515,
+      "sha256": "4e43cd9fbfadaf35c30ba0dd6c3739da6e782ea73d5505bc35addff361e00bf3"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_birdflow_transitions_s1.parquet",
+      "bytes": 655501,
+      "sha256": "25a8ff58721c880525885f2e35d477fccd0f0cad46f50b26eddae927c64def74"
+    }
+  ],
+  "abundance_rows": 2266,
+  "transition_rows": 99602,
+  "archive_qa": {
+    "source_cells": 896,
+    "s1_codes_used": 56,
+    "abundance_week_mass_range": [
+      0.9999999999999998,
+      1.0000000000000002
+    ],
+    "transition_week_mass_range": [
+      0.9999997572923902,
+      0.9999999262240258
+    ],
+    "archive_metadata": {
+      "abundance_semantics": "normalized eBird-derived stored distribution",
+      "birdflow_version": 3.0,
+      "birdflowr_version": "0.1.0.9076",
+      "cell_order": "top-left, row-major over static mask",
+      "ebird_version_year": 2023,
+      "format": "birdflow-rds-portable-v1",
+      "grid_shape": [
+        40,
+        54
+      ],
+      "n_active": 896,
+      "source_crs_wkt": "PROJCRS[\"Custom_Lambert_Azimuthal\",\n    BASEGEOGCRS[\"WGS 84\",\n        DATUM[\"World Geodetic System 1984\",\n            ELLIPSOID[\"WGS 84\",6378137,298.257223563,\n                LENGTHUNIT[\"metre\",1]],\n            ID[\"EPSG\",6326]],\n        PRIMEM[\"Greenwich\",0,\n            ANGLEUNIT[\"Degree\",0.0174532925199433]]],\n    CONVERSION[\"unnamed\",\n        METHOD[\"Lambert Azimuthal Equal Area\",\n            ID[\"EPSG\",9820]],\n        PARAMETER[\"Latitude of natural origin\",30,\n            ANGLEUNIT[\"Degree\",0.0174532925199433],\n            ID[\"EPSG\",8801]],\n        PARAMETER[\"Longitude of natural origin\",-95,\n            ANGLEUNIT[\"Degree\",0.0174532925199433],\n            ID[\"EPSG\",8802]],\n        PARAMETER[\"False easting\",5500000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8806]],\n        PARAMETER[\"False northing\",9500000,\n            LENGTHUNIT[\"metre\",1],\n            ID[\"EPSG\",8807]]],\n    CS[Cartesian,2],\n        AXIS[\"(E)\",east,\n            ORDER[1],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]],\n        AXIS[\"(N)\",north,\n            ORDER[2],\n            LENGTHUNIT[\"metre\",1,\n                ID[\"EPSG\",9001]]]]",
+      "transition_semantics": "BirdFlow forward joint marginal",
+      "week_count": 52
+    }
+  }
+}

@@ -171,6 +171,13 @@ def main() -> None:
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--num-workers", type=int, default=2)
     parser.add_argument("--device", default="auto")
+    parser.add_argument(
+        "--development-only",
+        action="store_true",
+        help=(
+            "Require the exact physically isolated development input used in training."
+        ),
+    )
     args = parser.parse_args()
 
     device_name = args.device
@@ -187,9 +194,25 @@ def main() -> None:
     overlap = set(calibration_ids).intersection(test_ids)
     if overlap:
         raise RuntimeError(f"Calibration/test bird overlap: {sorted(overlap)}")
+    if args.development_only:
+        if training_metrics.get("development_only") is not True or test_ids:
+            raise RuntimeError("Training metrics do not prove development-only input")
 
     data_path = Path(args.data_path)
     frame = _read_frame(data_path)
+    if args.development_only:
+        expected_data = training_metrics["inputs"][0]
+        actual_data = _path_record(data_path)
+        if (
+            expected_data.get("bytes") != actual_data["bytes"]
+            or expected_data.get("sha256") != actual_data["sha256"]
+        ):
+            raise RuntimeError("Calibration input differs from the training input")
+        if "cohort_role" not in frame.columns:
+            raise RuntimeError("Development-only calibration input lacks cohort_role")
+        roles = set(frame["cohort_role"].drop_nulls().to_list())
+        if not roles or not roles.issubset({"training", "calibration"}):
+            raise RuntimeError(f"Calibration input contains forbidden roles: {roles}")
     bird_column = "individual-local-identifier"
     calibration_frame = frame.filter(
         pl.col(bird_column).cast(pl.String).is_in(calibration_ids)
@@ -203,7 +226,13 @@ def main() -> None:
 
     prior = None
     if args.birdflow_prior is not None:
-        prior = BirdFlowPrior.from_npz(args.birdflow_prior)
+        prior = BirdFlowPrior.from_npz(
+            args.birdflow_prior,
+            strict=bool(training_metrics.get("strict_birdflow_prior", False)),
+            transition_weight=float(
+                training_metrics.get("birdflow_transition_weight", 0.5)
+            ),
+        )
     context_columns = training_metrics.get("context_columns", [])
     context_mean = torch.tensor(training_metrics.get("context_mean", []))
     context_scale = torch.tensor(training_metrics.get("context_scale", []))
@@ -218,6 +247,7 @@ def main() -> None:
         context_scale=context_scale,
         birdflow_prior=prior,
         columns=PredictionColumns(species=args.species_column),
+        sequence_group_column=training_metrics.get("sequence_group_column"),
     )
     loader = DataLoader(
         dataset,
@@ -253,6 +283,11 @@ def main() -> None:
         "created_at": datetime.now(timezone.utc).isoformat(),
         "script": str(Path(__file__).resolve()),
         "calibration_partition": "internal held-out birds",
+        "temperature_objective": (
+            "Separate global S1 and S2 token-level cross-entropy minima on all "
+            "valid calibration-window tokens."
+        ),
+        "temperature_constraints": [0.05, 20.0],
         "calibration_bird_ids": calibration_ids,
         "test_bird_ids_excluded": test_ids,
         "bird_overlap": sorted(overlap),

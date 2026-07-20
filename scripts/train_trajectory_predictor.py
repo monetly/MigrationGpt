@@ -376,10 +376,44 @@ def main() -> None:
         help="Optional explicit calibration/checkpoint-selection bird IDs.",
     )
     parser.add_argument(
+        "--training-bird-ids",
+        nargs="*",
+        default=None,
+        help=(
+            "Optional explicit training subset; all other non-validation birds "
+            "are excluded."
+        ),
+    )
+    parser.add_argument(
         "--test-bird-ids",
         nargs="*",
         default=None,
         help="Bird IDs excluded from all training and checkpoint selection.",
+    )
+    parser.add_argument(
+        "--development-only",
+        action="store_true",
+        help="Require a physically isolated training/calibration-only input file.",
+    )
+    parser.add_argument(
+        "--sequence-group-column",
+        default=None,
+        help=(
+            "Optional segment column; prediction windows never cross group boundaries."
+        ),
+    )
+    parser.add_argument(
+        "--strict-birdflow-prior",
+        action="store_true",
+        help=(
+            "Reject invalid prior rows and week numbers instead of repairing/wrapping."
+        ),
+    )
+    parser.add_argument(
+        "--birdflow-transition-weight",
+        type=float,
+        default=0.5,
+        help="Weight on transition rows versus target-week abundance.",
     )
     parser.add_argument("--split-unit", choices=("bird", "bird_year"), default="bird")
     parser.add_argument("--population-loss-weight", type=float, default=0.25)
@@ -437,6 +471,20 @@ def main() -> None:
     columns = PredictionColumns(species=args.species_column)
     bird_column = columns.trajectory.bird_id
     frame = frame.with_columns(pl.col(bird_column).cast(pl.String))
+    if args.development_only:
+        if args.sparse_benchmark is not None or args.test_bird_ids:
+            raise ValueError(
+                "--development-only cannot receive a benchmark or test bird IDs"
+            )
+        if "cohort_role" not in frame.columns:
+            raise ValueError("Development-only input must contain cohort_role")
+        observed_roles = set(frame["cohort_role"].drop_nulls().to_list())
+        if not observed_roles or not observed_roles.issubset(
+            {"training", "calibration"}
+        ):
+            raise RuntimeError(
+                f"Development-only input contains forbidden roles: {observed_roles}"
+            )
     available_birds = set(frame[bird_column].drop_nulls().unique().to_list())
     test_bird_ids = sorted(set(args.test_bird_ids or []))
     unknown_test = set(test_bird_ids).difference(available_birds)
@@ -476,6 +524,30 @@ def main() -> None:
             if test_bird_ids
             else "random-train-validation"
         )
+    if args.training_bird_ids is not None:
+        explicit_training = sorted(set(args.training_bird_ids))
+        if not explicit_training:
+            raise ValueError("--training-bird-ids cannot be empty")
+        overlap_with_validation = set(explicit_training).intersection(
+            set(args.validation_bird_ids or [])
+        )
+        if overlap_with_validation:
+            raise ValueError(
+                "Training and validation birds overlap: "
+                f"{sorted(overlap_with_validation)}"
+            )
+        overlap_with_test = set(explicit_training).intersection(test_bird_ids)
+        if overlap_with_test:
+            raise ValueError(
+                f"Training and test birds overlap: {sorted(overlap_with_test)}"
+            )
+        unknown_training = set(explicit_training).difference(available_birds)
+        if unknown_training:
+            raise ValueError(f"Unknown training bird IDs: {sorted(unknown_training)}")
+        training_frame = training_frame.filter(
+            pl.col(bird_column).is_in(explicit_training)
+        )
+        split_strategy = "explicit-development-only-training-subset-and-calibration"
     training_bird_ids = sorted(
         str(value)
         for value in training_frame[bird_column].drop_nulls().unique().to_list()
@@ -522,7 +594,11 @@ def main() -> None:
     if args.stage >= 2:
         if args.birdflow_prior is None:
             raise ValueError("--birdflow-prior is required for stages 2 and 3")
-        prior = BirdFlowPrior.from_npz(args.birdflow_prior)
+        prior = BirdFlowPrior.from_npz(
+            args.birdflow_prior,
+            strict=args.strict_birdflow_prior,
+            transition_weight=args.birdflow_transition_weight,
+        )
         if prior.vocabulary_size != 256:
             raise ValueError(
                 "BirdFlow prior must be projected to the 256-code S1 space"
@@ -539,6 +615,7 @@ def main() -> None:
         "context_scale": context_scale,
         "birdflow_prior": prior,
         "columns": columns,
+        "sequence_group_column": args.sequence_group_column,
     }
     training_set = TrajectoryPredictionDataset(training_frame, **dataset_kwargs)
     validation_set = TrajectoryPredictionDataset(validation_frame, **dataset_kwargs)
@@ -679,6 +756,8 @@ def main() -> None:
         "best_validation_predictive_loss": best_validation_metrics["predictive_loss"],
         "checkpoint_selection_metric": selection_metric,
         "split_strategy": split_strategy,
+        "development_only": args.development_only,
+        "sequence_group_column": args.sequence_group_column,
         "best_epoch": best_epoch,
         "context_columns": args.context_columns,
         "context_mean": context_mean.tolist(),
@@ -686,6 +765,8 @@ def main() -> None:
         "split_unit": args.split_unit,
         "seed": args.seed,
         "birdflow_prior": args.birdflow_prior,
+        "strict_birdflow_prior": args.strict_birdflow_prior,
+        "birdflow_transition_weight": args.birdflow_transition_weight,
         "birdflow_prior_scale_initial": args.birdflow_prior_scale,
         "birdflow_prior_scale_final": float(
             torch.nn.functional.softplus(model.birdflow_logit_scale_raw.detach().cpu())

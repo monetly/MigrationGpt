@@ -1,7 +1,9 @@
 from __future__ import annotations
 
+import http.client
 import io
 import json
+import urllib.error
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -12,8 +14,10 @@ from scripts.download_movebank_study import (
     DEFAULT_STUDY_ID,
     Credential,
     LicenseRequired,
+    _combine_event_chunks,
     _download_entity,
     _entities,
+    _event_windows,
     _is_license_response,
     _study_access_block_status,
     _study_access_record,
@@ -149,6 +153,18 @@ class _FakeResponse:
         return self._stream.read(size)
 
 
+class _InterruptedResponse(_FakeResponse):
+    def __init__(self, payload: bytes, headers: dict[str, str]) -> None:
+        super().__init__(payload, headers)
+        self._reads = 0
+
+    def read(self, size: int = -1) -> bytes:
+        self._reads += 1
+        if self._reads > 1:
+            raise http.client.IncompleteRead(b"")
+        return super().read(size)
+
+
 def test_downloader_saves_license_and_stops(
     monkeypatch: pytest.MonkeyPatch, tmp_path: Path
 ) -> None:
@@ -170,6 +186,113 @@ def test_downloader_saves_license_and_stops(
     assert len(caught.value.md5) == 32
     assert not destination.exists()
     assert _is_license_response({}, payload)
+
+
+def test_downloader_retries_incomplete_chunked_response(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    payload = b"id,name\n1,test\n"
+    responses = iter(
+        (
+            _InterruptedResponse(payload, {}),
+            _FakeResponse(payload, {}),
+        )
+    )
+    calls = 0
+
+    def urlopen(request: object, timeout: float) -> _FakeResponse:
+        nonlocal calls
+        calls += 1
+        return next(responses)
+
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    destination = tmp_path / "events.csv"
+    status = _download_entity(
+        {"entity_type": "event", "study_id": "1"},
+        destination,
+        Credential(api_token="never-serialize-this-token"),
+        license_md5=None,
+        timeout=1,
+        retries=1,
+        force=False,
+    )
+
+    assert status == "downloaded"
+    assert calls == 2
+    assert destination.read_bytes() == payload
+    assert list(tmp_path.iterdir()) == [destination]
+
+
+def test_downloader_honors_retry_after_for_rate_limit(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    payload = b"id,name\n1,test\n"
+    responses: list[object] = [
+        urllib.error.HTTPError(
+            "https://example.test",
+            429,
+            "rate limited",
+            {"Retry-After": "7"},
+            None,
+        ),
+        _FakeResponse(payload, {}),
+    ]
+    delays: list[float] = []
+
+    def urlopen(request: object, timeout: float) -> _FakeResponse:
+        response = responses.pop(0)
+        if isinstance(response, Exception):
+            raise response
+        assert isinstance(response, _FakeResponse)
+        return response
+
+    monkeypatch.setattr("urllib.request.urlopen", urlopen)
+    monkeypatch.setattr("time.sleep", delays.append)
+    destination = tmp_path / "events.csv"
+
+    assert (
+        _download_entity(
+            {"entity_type": "event", "study_id": "1"},
+            destination,
+            Credential(api_token="never-serialize-this-token"),
+            license_md5=None,
+            timeout=1,
+            retries=1,
+            force=False,
+        )
+        == "downloaded"
+    )
+    assert delays == [7.0]
+    assert destination.read_bytes() == payload
+
+
+def test_event_windows_are_contiguous_without_boundary_overlap() -> None:
+    windows = _event_windows(
+        datetime(2024, 1, 1).date(),
+        datetime(2024, 1, 4).date(),
+        chunk_days=2,
+    )
+    assert windows == [
+        ("20240101000000000", "20240102235959999"),
+        ("20240103000000000", "20240103235959999"),
+    ]
+
+
+def test_event_chunk_combination_rejects_duplicate_event_ids(tmp_path: Path) -> None:
+    first = tmp_path / "first.csv"
+    second = tmp_path / "second.csv"
+    destination = tmp_path / "events.csv"
+    first.write_text("event_id,timestamp\n1,2024-01-01\n", encoding="utf-8")
+    second.write_text("event_id,timestamp\n2,2024-01-02\n", encoding="utf-8")
+
+    _combine_event_chunks([first, second], destination)
+    assert destination.read_text(encoding="utf-8") == (
+        "event_id,timestamp\n1,2024-01-01\n2,2024-01-02\n"
+    )
+
+    second.write_text("event_id,timestamp\n1,2024-01-02\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="Duplicate Movebank event_id"):
+        _combine_event_chunks([first, second], destination)
 
 
 def test_download_manifest_never_serializes_credentials(tmp_path: Path) -> None:

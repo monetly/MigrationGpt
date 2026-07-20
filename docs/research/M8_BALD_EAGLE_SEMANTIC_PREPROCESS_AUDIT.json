@@ -1,0 +1,1965 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "created_at": "2026-07-20T16:44:02.261941+00:00",
+  "status": "PASS_SEMANTIC_BIRDFLOW_PREPROCESS_REPRODUCTION",
+  "paper_eligible": false,
+  "credential_source": "EBIRDST_KEY",
+  "credentials_serialized": false,
+  "comparison": {
+    "byte_identical": false,
+    "semantic_match": true,
+    "difference_count": 0,
+    "differences": [],
+    "volatile_metadata_exception": {
+      "path": "/metadata/birdflow_preprocess_date",
+      "policy": "The run-date value may differ; path, kind, shape, dtype, attributes, ISO-8601 date validity, and nondecreasing chronology must match.",
+      "frozen_value": "2026-07-19",
+      "candidate_value": "2026-07-21",
+      "frozen_value_sha256": "654180ef1bcad905a3f1e40cc23dbc2ba0fb9f8ad5ef3d0de3bc67a4244079ba",
+      "candidate_value_sha256": "ce2662e1c77c9098442420e10006f48385830d7d6ad77b1fbbd8fd5f793c35cd",
+      "passed": true
+    },
+    "frozen_manifest": {
+      "object_count": 50,
+      "dataset_count": 46,
+      "group_count": 4,
+      "semantic_sha256": "93cdc5cffd0d3f696dabdf344f54546cb7f593a5f736c945c41962a3333cbde8",
+      "objects": [
+        {
+          "path": "/",
+          "kind": "group",
+          "attributes": []
+        },
+        {
+          "path": "/dates",
+          "attributes": [],
+          "kind": "dataset",
+          "shape": [
+            53
+          ],
+          "dtype": "[('timestep', '<f8'), ('date', 'S10'), ('label', 'S12'), ('julian', '<f8'), ('week', '<i4')]",
+          "value_sha256": "70c99a1383c588e9864b5cabfff4f582d2f388f08c13ecf1808df3eac24d8765"
+        },
+        {
+          "path": "/distances",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            400960
+          ],
+          "dtype": "float64",
+          "value_sha256": "063d1e7a014ccb566c85837f08542d497768a2d5dc7bf855ccaeb229693b047f"
+        },
+        {
+          "path": "/distr",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "float64",
+          "value_sha256": "5b1a2de2443248f27e9bfab02069a4fa4e8b03dab5b221877420bb96fe9eeac5"
+        },
+        {
+          "path": "/geom",
+          "attributes": [],
+          "kind": "group"
+        },
+        {
+          "path": "/geom/crs",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1156",
+          "value_sha256": "179a9c27147196408814c34a3c5a6f2080593cef722ae3f74c0b4554451b6ec3"
+        },
+        {
+          "path": "/geom/dynamic_mask",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "int8",
+          "value_sha256": "223417e66ddf042171c9ab252242ad272393080aa129fcec40f7eabe429bb5db"
+        },
+        {
+          "path": "/geom/ext",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "value_sha256": "c98edd080860264e46a4f483be69fabd7e94e2b90d55e50e04bd2b987ee148c3"
+        },
+        {
+          "path": "/geom/mask",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            40,
+            54
+          ],
+          "dtype": "int8",
+          "value_sha256": "8d6487081b422db6198809a726742c2243c00615753604507fdcb03e63d82ce3"
+        },
+        {
+          "path": "/geom/ncol",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "00bd3c55d1d5085ea95307d6b749c58a433e047ebea218bb772450c5bfae2306"
+        },
+        {
+          "path": "/geom/nrow",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "d3cba40a613b40b97376de070baec3748c1fd3819724a4ef50ae5e9adb77a96c"
+        },
+        {
+          "path": "/geom/res",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "value_sha256": "231aebf7f09a286c3ff9875055c9a4e95d9d6639c598235df33520a4c0148ffb"
+        },
+        {
+          "path": "/lci",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "float64",
+          "value_sha256": "ce61f7eaf0b3c61edbe1445e4941f0aeef4fba061b984502d202f8d740cfa2ad"
+        },
+        {
+          "path": "/metadata",
+          "attributes": [],
+          "kind": "group"
+        },
+        {
+          "path": "/metadata/birdflow_model_date",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1",
+          "value_sha256": "3b55acec1f121f17bd5430d30741d4b87b53be0ddff749cbc745f5bd64a5ad5a"
+        },
+        {
+          "path": "/metadata/birdflow_preprocess_date",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "654180ef1bcad905a3f1e40cc23dbc2ba0fb9f8ad5ef3d0de3bc67a4244079ba",
+          "volatile_value": "2026-07-19"
+        },
+        {
+          "path": "/metadata/birdflow_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/metadata/birdflowr_preprocess_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "23455a61a47dcf20a5d3bd209d5ca1ba98e39bfebc146dded8f83d5606d8554b"
+        },
+        {
+          "path": "/metadata/birdflowr_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "23455a61a47dcf20a5d3bd209d5ca1ba98e39bfebc146dded8f83d5606d8554b"
+        },
+        {
+          "path": "/metadata/ebird_access_end_date",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1",
+          "value_sha256": "3b55acec1f121f17bd5430d30741d4b87b53be0ddff749cbc745f5bd64a5ad5a"
+        },
+        {
+          "path": "/metadata/ebird_release_year",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "ab27f40e18ffe7a249d4e36cbe093711bbfb5b760b6ac5973a79547786d43b7a"
+        },
+        {
+          "path": "/metadata/ebird_version_year",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "d2ab686dba9e9b0d09e56732630d3432934e81831f5ae94357a303b605b3f88e"
+        },
+        {
+          "path": "/metadata/ebirdst_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S8",
+          "value_sha256": "372186770a4413004d7a579baebcd1208c617ebdc70b35a0f093f38053bd57b0"
+        },
+        {
+          "path": "/metadata/has_distr",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "7a68354d090199ca6e48f2d5376851c788f8c332dc7f5b2309c4be6c0d91602f"
+        },
+        {
+          "path": "/metadata/has_marginals",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "77a31c72995bad025d41e67609ce48b7786017035120dc70889c9dfdc22d7fc5"
+        },
+        {
+          "path": "/metadata/has_transitions",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "77a31c72995bad025d41e67609ce48b7786017035120dc70889c9dfdc22d7fc5"
+        },
+        {
+          "path": "/metadata/is_sparse",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "77a31c72995bad025d41e67609ce48b7786017035120dc70889c9dfdc22d7fc5"
+        },
+        {
+          "path": "/metadata/n_active",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "9e6c314ea2b6a6b3322bddaf9c8208725ab69e319f7f2e56260f847d9e02a32c"
+        },
+        {
+          "path": "/metadata/n_timesteps",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "4f64c9220b82fd004a64a3e3c004f4a95ce86ab73f8c7f8fe085177f3f144285"
+        },
+        {
+          "path": "/metadata/n_transitions",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "4f64c9220b82fd004a64a3e3c004f4a95ce86ab73f8c7f8fe085177f3f144285"
+        },
+        {
+          "path": "/metadata/sparse",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1",
+          "value_sha256": "3b55acec1f121f17bd5430d30741d4b87b53be0ddff749cbc745f5bd64a5ad5a"
+        },
+        {
+          "path": "/metadata/timestep_padding",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "e80939fbd1653e5ea6bdda7b13bd07b1beb107d6b45dad17ed67bfbac1473003"
+        },
+        {
+          "path": "/species",
+          "attributes": [],
+          "kind": "group"
+        },
+        {
+          "path": "/species/breeding_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "e2938868109b304cadf723d7b25c4df250ee5de70e3d0fe4975299f46b37c585"
+        },
+        {
+          "path": "/species/breeding_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/breeding_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "bd579d2063d19e015265925cb90a5c7d0ba28cbfeb256ef459df3d72d86db5ff"
+        },
+        {
+          "path": "/species/common_name",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "27e599087a18d454b0e124f5c8ad2106b9c8c879ef1347fe097d23e85deb6a47"
+        },
+        {
+          "path": "/species/nonbreeding_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "6a2dcd227bb8e83f3b8909f751f7760acd92d3b064f71c890bf8be5bf5e44263"
+        },
+        {
+          "path": "/species/nonbreeding_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/nonbreeding_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "5260a5fced898bddee6931185b3c3498b9c5c327cdbe63cb68974b646d0d2e41"
+        },
+        {
+          "path": "/species/postbreeding_migration_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "95ef52f86a2abf5d03d8841b5311f720de7d580045164f6dd4c8adcb97059ffb"
+        },
+        {
+          "path": "/species/postbreeding_migration_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/postbreeding_migration_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "837238574c2b183fb48700d3eb406f0b5bfeda0e79bd5be22380b0eed250d00c"
+        },
+        {
+          "path": "/species/prebreeding_migration_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "43358523610f3b9f11c4a02c10ffa76c3b052f73b4589a920542b58a9818e670"
+        },
+        {
+          "path": "/species/prebreeding_migration_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/prebreeding_migration_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "f48d24c7b60be04df6b4b29d1d6a65c4969758a8f25e1f4272d7a860c73d55ea"
+        },
+        {
+          "path": "/species/scientific_name",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S24",
+          "value_sha256": "51149fa91ead416518a1d2a19e7b2c76e0787790a2f3079ba35ee8808e6da3e3"
+        },
+        {
+          "path": "/species/species_code",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S6",
+          "value_sha256": "f076a372e302f3088768af86de1b0343230b1af6e9128d8e7290efd403276c56"
+        },
+        {
+          "path": "/transitions",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "26fd84be459dcda539e8609158704adf5e473bfd75f00bc4ca33446a6e2acb0c"
+        },
+        {
+          "path": "/uci",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "float64",
+          "value_sha256": "5653553d3cff8881e4ba77fe16480276f2a8cb560d4e9c38c806479c1cbb751b"
+        }
+      ]
+    },
+    "candidate_manifest": {
+      "object_count": 50,
+      "dataset_count": 46,
+      "group_count": 4,
+      "semantic_sha256": "f470e0f94f90bd1f31d8518c3a71148c248e040dabfe5cd102bb8936c09221ea",
+      "objects": [
+        {
+          "path": "/",
+          "kind": "group",
+          "attributes": []
+        },
+        {
+          "path": "/dates",
+          "attributes": [],
+          "kind": "dataset",
+          "shape": [
+            53
+          ],
+          "dtype": "[('timestep', '<f8'), ('date', 'S10'), ('label', 'S12'), ('julian', '<f8'), ('week', '<i4')]",
+          "value_sha256": "70c99a1383c588e9864b5cabfff4f582d2f388f08c13ecf1808df3eac24d8765"
+        },
+        {
+          "path": "/distances",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            400960
+          ],
+          "dtype": "float64",
+          "value_sha256": "063d1e7a014ccb566c85837f08542d497768a2d5dc7bf855ccaeb229693b047f"
+        },
+        {
+          "path": "/distr",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "float64",
+          "value_sha256": "5b1a2de2443248f27e9bfab02069a4fa4e8b03dab5b221877420bb96fe9eeac5"
+        },
+        {
+          "path": "/geom",
+          "attributes": [],
+          "kind": "group"
+        },
+        {
+          "path": "/geom/crs",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1156",
+          "value_sha256": "179a9c27147196408814c34a3c5a6f2080593cef722ae3f74c0b4554451b6ec3"
+        },
+        {
+          "path": "/geom/dynamic_mask",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "int8",
+          "value_sha256": "223417e66ddf042171c9ab252242ad272393080aa129fcec40f7eabe429bb5db"
+        },
+        {
+          "path": "/geom/ext",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            4
+          ],
+          "dtype": "float64",
+          "value_sha256": "c98edd080860264e46a4f483be69fabd7e94e2b90d55e50e04bd2b987ee148c3"
+        },
+        {
+          "path": "/geom/mask",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            40,
+            54
+          ],
+          "dtype": "int8",
+          "value_sha256": "8d6487081b422db6198809a726742c2243c00615753604507fdcb03e63d82ce3"
+        },
+        {
+          "path": "/geom/ncol",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "00bd3c55d1d5085ea95307d6b749c58a433e047ebea218bb772450c5bfae2306"
+        },
+        {
+          "path": "/geom/nrow",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "d3cba40a613b40b97376de070baec3748c1fd3819724a4ef50ae5e9adb77a96c"
+        },
+        {
+          "path": "/geom/res",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            2
+          ],
+          "dtype": "float64",
+          "value_sha256": "231aebf7f09a286c3ff9875055c9a4e95d9d6639c598235df33520a4c0148ffb"
+        },
+        {
+          "path": "/lci",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "float64",
+          "value_sha256": "ce61f7eaf0b3c61edbe1445e4941f0aeef4fba061b984502d202f8d740cfa2ad"
+        },
+        {
+          "path": "/metadata",
+          "attributes": [],
+          "kind": "group"
+        },
+        {
+          "path": "/metadata/birdflow_model_date",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1",
+          "value_sha256": "3b55acec1f121f17bd5430d30741d4b87b53be0ddff749cbc745f5bd64a5ad5a"
+        },
+        {
+          "path": "/metadata/birdflow_preprocess_date",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "ce2662e1c77c9098442420e10006f48385830d7d6ad77b1fbbd8fd5f793c35cd",
+          "volatile_value": "2026-07-21"
+        },
+        {
+          "path": "/metadata/birdflow_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/metadata/birdflowr_preprocess_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "23455a61a47dcf20a5d3bd209d5ca1ba98e39bfebc146dded8f83d5606d8554b"
+        },
+        {
+          "path": "/metadata/birdflowr_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "23455a61a47dcf20a5d3bd209d5ca1ba98e39bfebc146dded8f83d5606d8554b"
+        },
+        {
+          "path": "/metadata/ebird_access_end_date",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1",
+          "value_sha256": "3b55acec1f121f17bd5430d30741d4b87b53be0ddff749cbc745f5bd64a5ad5a"
+        },
+        {
+          "path": "/metadata/ebird_release_year",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "ab27f40e18ffe7a249d4e36cbe093711bbfb5b760b6ac5973a79547786d43b7a"
+        },
+        {
+          "path": "/metadata/ebird_version_year",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "d2ab686dba9e9b0d09e56732630d3432934e81831f5ae94357a303b605b3f88e"
+        },
+        {
+          "path": "/metadata/ebirdst_version",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S8",
+          "value_sha256": "372186770a4413004d7a579baebcd1208c617ebdc70b35a0f093f38053bd57b0"
+        },
+        {
+          "path": "/metadata/has_distr",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "7a68354d090199ca6e48f2d5376851c788f8c332dc7f5b2309c4be6c0d91602f"
+        },
+        {
+          "path": "/metadata/has_marginals",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "77a31c72995bad025d41e67609ce48b7786017035120dc70889c9dfdc22d7fc5"
+        },
+        {
+          "path": "/metadata/has_transitions",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "77a31c72995bad025d41e67609ce48b7786017035120dc70889c9dfdc22d7fc5"
+        },
+        {
+          "path": "/metadata/is_sparse",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "77a31c72995bad025d41e67609ce48b7786017035120dc70889c9dfdc22d7fc5"
+        },
+        {
+          "path": "/metadata/n_active",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "9e6c314ea2b6a6b3322bddaf9c8208725ab69e319f7f2e56260f847d9e02a32c"
+        },
+        {
+          "path": "/metadata/n_timesteps",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "4f64c9220b82fd004a64a3e3c004f4a95ce86ab73f8c7f8fe085177f3f144285"
+        },
+        {
+          "path": "/metadata/n_transitions",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "4f64c9220b82fd004a64a3e3c004f4a95ce86ab73f8c7f8fe085177f3f144285"
+        },
+        {
+          "path": "/metadata/sparse",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S1",
+          "value_sha256": "3b55acec1f121f17bd5430d30741d4b87b53be0ddff749cbc745f5bd64a5ad5a"
+        },
+        {
+          "path": "/metadata/timestep_padding",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int32",
+          "value_sha256": "e80939fbd1653e5ea6bdda7b13bd07b1beb107d6b45dad17ed67bfbac1473003"
+        },
+        {
+          "path": "/species",
+          "attributes": [],
+          "kind": "group"
+        },
+        {
+          "path": "/species/breeding_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "e2938868109b304cadf723d7b25c4df250ee5de70e3d0fe4975299f46b37c585"
+        },
+        {
+          "path": "/species/breeding_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/breeding_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "bd579d2063d19e015265925cb90a5c7d0ba28cbfeb256ef459df3d72d86db5ff"
+        },
+        {
+          "path": "/species/common_name",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "27e599087a18d454b0e124f5c8ad2106b9c8c879ef1347fe097d23e85deb6a47"
+        },
+        {
+          "path": "/species/nonbreeding_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "6a2dcd227bb8e83f3b8909f751f7760acd92d3b064f71c890bf8be5bf5e44263"
+        },
+        {
+          "path": "/species/nonbreeding_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/nonbreeding_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "5260a5fced898bddee6931185b3c3498b9c5c327cdbe63cb68974b646d0d2e41"
+        },
+        {
+          "path": "/species/postbreeding_migration_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "95ef52f86a2abf5d03d8841b5311f720de7d580045164f6dd4c8adcb97059ffb"
+        },
+        {
+          "path": "/species/postbreeding_migration_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/postbreeding_migration_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "837238574c2b183fb48700d3eb406f0b5bfeda0e79bd5be22380b0eed250d00c"
+        },
+        {
+          "path": "/species/prebreeding_migration_end",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "43358523610f3b9f11c4a02c10ffa76c3b052f73b4589a920542b58a9818e670"
+        },
+        {
+          "path": "/species/prebreeding_migration_quality",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "float64",
+          "value_sha256": "86025d6fb6299bbc106fc104c8048ef18f5abcc2fad5691c794ffa790114d184"
+        },
+        {
+          "path": "/species/prebreeding_migration_start",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S10",
+          "value_sha256": "f48d24c7b60be04df6b4b29d1d6a65c4969758a8f25e1f4272d7a860c73d55ea"
+        },
+        {
+          "path": "/species/scientific_name",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S24",
+          "value_sha256": "51149fa91ead416518a1d2a19e7b2c76e0787790a2f3079ba35ee8808e6da3e3"
+        },
+        {
+          "path": "/species/species_code",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "|S6",
+          "value_sha256": "f076a372e302f3088768af86de1b0343230b1af6e9128d8e7290efd403276c56"
+        },
+        {
+          "path": "/transitions",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            },
+            {
+              "name": "storage.mode",
+              "shape": [
+                1
+              ],
+              "dtype": "|S8",
+              "value_sha256": "4dcaf512fe57578e4c5b9777e3d14703125f7d4d7602274834ed23e3744a0cc6"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            1
+          ],
+          "dtype": "int8",
+          "value_sha256": "26fd84be459dcda539e8609158704adf5e473bfd75f00bc4ca33446a6e2acb0c"
+        },
+        {
+          "path": "/uci",
+          "attributes": [
+            {
+              "name": "rhdf5-NA.OK",
+              "shape": [
+                1
+              ],
+              "dtype": "int32",
+              "value_sha256": "d2cbd465df1481b673b2925a190f21445cb2705f5cc88c7ff98bb80dd0c6a104"
+            }
+          ],
+          "kind": "dataset",
+          "shape": [
+            896,
+            53
+          ],
+          "dtype": "float64",
+          "value_sha256": "5653553d3cff8881e4ba77fe16480276f2a8cb560d4e9c38c806479c1cbb751b"
+        }
+      ]
+    }
+  },
+  "inputs": {
+    "config": {
+      "path": "configs/m8_bald_eagle_birdflow_rebuild.json",
+      "bytes": 5466,
+      "sha256": "68630535eaa2777ee4f65bab43ad930063995c609cf07fe14e9517c1e56218ff"
+    },
+    "preprocess_script": {
+      "path": "scripts/preprocess_m8_bald_eagle_birdflow.R",
+      "bytes": 1757,
+      "sha256": "101960eb7b0241597c7930778328efc9261c544a944464c6f19d8e71007a9476"
+    },
+    "frozen_hdf": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km.hdf5",
+      "bytes": 3373053,
+      "sha256": "57fa1fba381585304ac72b6539cc0c9fc67668629675cf15f315c7472dd10e8d"
+    },
+    "candidate_hdf": {
+      "path": "data/external/birdflow/reproduce_baleag_2023_150km_candidate_20260721c/baleag_2023_150km.hdf5",
+      "bytes": 3373053,
+      "sha256": "e7060ae05e7e384ce216dd556966ba3826337aa48d5faf87ab5aa308c6b3b7d1"
+    }
+  },
+  "hard_gates": {
+    "candidate_directory_independent": true,
+    "frozen_hdf_unchanged": true,
+    "complete_object_inventory_matches": true,
+    "all_nonvolatile_dataset_values_and_all_shapes_dtypes_attributes_match": true,
+    "volatile_preprocess_date_policy_passed": true,
+    "dataset_shapes_dtypes_values_and_attributes_match": true,
+    "credentials_serialized": false
+  }
+}

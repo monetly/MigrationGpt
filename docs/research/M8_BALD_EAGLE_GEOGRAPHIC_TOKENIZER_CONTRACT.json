@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-18T18:03:47.118413+00:00",
+  "status": "PASS_STRICT_GEOGRAPHIC_TOKENIZER_CONTRACT",
+  "method": "deterministic_equal_area_hierarchical_grid",
+  "scientific_role": "The tokenizer domain is derived only from the tracking-free BirdFlow grid. No individual tracking coordinate fits its boundaries.",
+  "contract": {
+    "location_only": true,
+    "out_of_domain_policy": "error",
+    "decoded_location": "represented_cell_center",
+    "round_trip_ids_exact": true,
+    "only_reconstruction_error": "quantization within the fine cell represented by the complete (S1, S2) token pair"
+  },
+  "grid": {
+    "latitude_parameterization": "sin(latitude)",
+    "latitude_min_degrees": 22.315564331580266,
+    "latitude_max_degrees": 77.16273202661674,
+    "longitude_min_degrees": -180.0,
+    "longitude_max_degrees": 180.0,
+    "coarse_bins_per_axis": 16,
+    "fine_bins_per_coarse_axis": 16,
+    "final_bins_per_axis": 256,
+    "representable_joint_cells": 65536,
+    "domain_padding_fraction": 0.05
+  },
+  "domain_contract_metrics": {
+    "coordinates": 896,
+    "unique_s1_codes": 56,
+    "unique_joint_s1_s2_cells": 896,
+    "round_trip_mismatches": 0,
+    "source_outside_encoded_cell": 0,
+    "decoded_center_outside_encoded_cell": 0,
+    "cell_error_bound_violations": 0,
+    "reconstruction_error_km": {
+      "mean": 27.62498933229698,
+      "p95": 54.77992586567202,
+      "maximum": 67.7098341598957
+    },
+    "represented_cell_center_error_bound_km": {
+      "minimum": 34.078683309562564,
+      "median": 52.71775918706412,
+      "maximum": 71.9130202746854
+    },
+    "represented_cell_diameter_km": {
+      "minimum": 68.12956709505191,
+      "median": 105.33743258186558,
+      "maximum": 143.78586658342334
+    }
+  },
+  "full_vocabulary_contract_metrics": {
+    "represented_s1_s2_cells": 65536,
+    "round_trip_mismatches": 0,
+    "decoded_centers_outside_cell": 0,
+    "fine_cell_area_km2": 2316.5968065496545,
+    "coarse_s1_cell_area_km2": 593048.7824767116,
+    "fine_cell_center_error_bound_km": {
+      "minimum": 34.04124437089908,
+      "median": 58.35172461647141,
+      "maximum": 72.75280688691764
+    },
+    "fine_cell_diameter_km": {
+      "minimum": 68.06941866456036,
+      "median": 116.62082161926655,
+      "maximum": 145.46690046600634
+    }
+  },
+  "input": {
+    "path": "data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_portable.npz",
+    "bytes": 101577608,
+    "sha256": "a7a1d53b7c48229f144414a22dddbdd7670d1e83b7092127afe8396159cbef73"
+  },
+  "input_provenance": {
+    "path": "docs/research/M8_BALD_EAGLE_BIRDFLOW_PORTABLE_EXPORT.json",
+    "bytes": 4204,
+    "sha256": "f026c5435ca08f3d15571cb56f570ac62f52fa47f02718719f8ee743975178f0"
+  },
+  "artifacts": [
+    {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  ],
+  "arguments": {
+    "domain_archive_path": "data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_portable.npz",
+    "output_dir": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer",
+    "latitude_array": "latitude",
+    "longitude_array": "longitude",
+    "padding_fraction": 0.05,
+    "domain_provenance_path": "docs/research/M8_BALD_EAGLE_BIRDFLOW_PORTABLE_EXPORT.json",
+    "report_path": "docs/research/M8_BALD_EAGLE_GEOGRAPHIC_TOKENIZER_CONTRACT.json"
+  }
+}

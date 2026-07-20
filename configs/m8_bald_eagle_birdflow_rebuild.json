@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "status": "FROZEN_PRETRAINING_TRACKING_FREE_REBUILD",
+  "species": {
+    "ebird_code": "baleag",
+    "scientific_name": "Haliaeetus leucocephalus",
+    "common_name": "Bald Eagle"
+  },
+  "model": {
+    "filename": "baleag_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "ebirdst_year": 2023,
+    "resolution_km": 150,
+    "week_count": 52,
+    "active_cells": 896,
+    "circular": true
+  },
+  "tracking_free_selection": {
+    "method": "LOO_ST098_and_LL",
+    "parameter_source_model": "baleag_2023_150km_obs1.0_ent0.001443_dist0.008658_pow0.2.hdf5",
+    "training_n_intervals": 1089,
+    "train_n_tracking": 0,
+    "test_n_tracking": 0,
+    "train_n_banding": 1089,
+    "test_n_banding": 467,
+    "source": {
+      "path": "data/external/m8_screening/metadata/validation_final_summary_filtered.csv",
+      "bytes": 643437,
+      "sha256": "efa98bbe1f70e9f5ae769a9bbe3dadc658b29c11fac7c3638484d90170491823"
+    },
+    "external_test_labels_used": false
+  },
+  "preprocessing": {
+    "script": {
+      "path": "scripts/preprocess_m8_bald_eagle_birdflow.R",
+      "bytes": 1757,
+      "sha256": "101960eb7b0241597c7930778328efc9261c544a944464c6f19d8e71007a9476"
+    },
+    "trim_quantile": 0.99,
+    "credential_environment_variable": "EBIRDST_KEY",
+    "credential_serialized": false,
+    "birdflowr": {
+      "repository": "https://github.com/birdflow-science/BirdFlowR",
+      "commit": "43145b321a3511f2b7d6984e83ae801380e7736f",
+      "version": "0.1.0.9076",
+      "preprocess_species_sha256": "e98a481cf28ebb9b3ca734a9cfe8e61788dcf35163e4dcfa5a3fe9e4a2e6fce5"
+    },
+    "pipeline_assets": {
+      "repository": "https://github.com/birdflow-science/BirdFlowPipeline",
+      "commit": "99873c79b039a11299bf9c63d049e82ecada833f",
+      "americas_clip": {
+        "path": "data/external/birdflow/pipeline_assets/americas_clip.rda",
+        "bytes": 78550,
+        "sha256": "1869a47846dd77bdc06fe0ffc1cd8917e2de4f63db94b151a7f4cf77da20e038"
+      },
+      "americas_crs": {
+        "path": "data/external/birdflow/pipeline_assets/americas_crs.rda",
+        "bytes": 594,
+        "sha256": "d182dbfc82ab724eb901d7c953e7e5b30d36ec808d8d45950b7809b74f838e99"
+      }
+    },
+    "projection": {
+      "method": "Lambert Azimuthal Equal Area",
+      "latitude_of_origin": 30.0,
+      "longitude_of_origin": -95.0,
+      "false_easting_m": 5500000.0,
+      "false_northing_m": 9500000.0
+    },
+    "proj_runtime": {
+      "version": "9.7.1",
+      "required_environment_variables": {
+        "PROJ_DATA": "/home/liuxh/miniconda3/envs/birdflow-rebuild/share/proj",
+        "PROJ_LIB": "/home/liuxh/miniconda3/envs/birdflow-rebuild/share/proj"
+      },
+      "proj_database": {
+        "bytes": 9674752,
+        "sha256": "a67b94325038ee6d4a3c932437a35bdbfa3393fd463bacd17c5e51afa3184b62"
+      },
+      "reason": "terra cannot resolve EPSG:8857 coordinate operations unless the pinned conda PROJ database path is explicit"
+    }
+  },
+  "source_inputs": [
+    {
+      "path": "data/external/ebirdst/2023/baleag/config.json",
+      "bytes": 17462,
+      "sha256": "3e865f9af45004e028f511a6c4409f5e5c5dab392002136b2d3cb4851c1abf70"
+    },
+    {
+      "path": "data/external/ebirdst/2023/baleag/weekly/baleag_abundance_lower_27km_2023.tif",
+      "bytes": 2462920,
+      "sha256": "13a5858bc47c6e91e988b2a45cb493f721a1c3a98d841a189a491975bd96717b"
+    },
+    {
+      "path": "data/external/ebirdst/2023/baleag/weekly/baleag_abundance_median_27km_2023.tif",
+      "bytes": 2463674,
+      "sha256": "c5a7de1587f11f973a101264cb9ff70e86ad9e5b7cb53db4fd4311f42327f603"
+    },
+    {
+      "path": "data/external/ebirdst/2023/baleag/weekly/baleag_abundance_upper_27km_2023.tif",
+      "bytes": 2464769,
+      "sha256": "109612a91997b4158f5e9835989267303d8cc9c04472689626bba7172fc83b13"
+    }
+  ],
+  "preprocessed_artifact": {
+    "path": "data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km.hdf5",
+    "bytes": 3373053,
+    "sha256": "57fa1fba381585304ac72b6539cc0c9fc67668629675cf15f315c7472dd10e8d",
+    "active_cells": 896,
+    "distribution_columns": 53,
+    "semantic_rerun_required": true
+  },
+  "training": {
+    "birdflowpy": {
+      "repository": "https://github.com/birdflow-science/BirdFlowPy",
+      "commit": "973a2cb082f411bb7d0d03fba1571b0438eb1cf6",
+      "update_hdf_sha256": "edee62096a214d536763a0462a0fd74f04b41c00b91daa3e4670ed6475bfa1bc"
+    },
+    "hyperparameters": {
+      "obs_weight": 1.0,
+      "ent_weight": 0.001443,
+      "dist_weight": 0.008658,
+      "dist_pow": 0.2,
+      "learning_rate": 0.1,
+      "training_steps": 600,
+      "rng_seed": 17,
+      "normalized": true
+    }
+  },
+  "environment": {
+    "r": "4.4.3",
+    "birdflowr": "0.1.0.9076",
+    "ebirdst": "3.2023.0",
+    "terra": "1.8.70",
+    "sf": "1.0.21",
+    "rhdf5": "2.50.0",
+    "python": "3.11.15",
+    "jax": "0.10.2",
+    "dm_haiku": "0.0.16",
+    "optax": "0.2.8",
+    "h5py": "3.16.0",
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "proj": "9.7.1",
+    "accelerator": "NVIDIA RTX 4070 Ti SUPER"
+  },
+  "validation": {
+    "mass_sum_tolerance": 1e-5,
+    "noncircular_flow_continuity_l1_max": 1e-5,
+    "finite_nonnegative_marginals_required": true,
+    "finite_loss_curves_required": true,
+    "total_loss_must_decrease": true,
+    "semantic_preprocess_rerun_must_match": true,
+    "semantic_preprocess_allowed_nondeterministic_datasets": [
+      "/metadata/birdflow_preprocess_date"
+    ]
+  }
+}

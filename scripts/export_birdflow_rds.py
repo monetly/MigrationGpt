@@ -19,6 +19,10 @@ from typing import Any
 
 import numpy as np
 
+DEFAULT_OFFICIAL_MODEL_URL = (
+    "https://birdflow-science.s3.amazonaws.com/collection/amewoo_prebreeding.Rds"
+)
+
 
 def _sha256(path: str | Path) -> str:
     digest = hashlib.sha256()
@@ -84,6 +88,7 @@ def export_birdflow_rds(
     output_path: str | Path,
     *,
     provenance_path: str | Path | None = None,
+    official_model_url: str | None = DEFAULT_OFFICIAL_MODEL_URL,
 ) -> tuple[Path, Path]:
     """Validate and export a BirdFlowR RDS model to a portable NPZ archive."""
     try:
@@ -256,14 +261,10 @@ def export_birdflow_rds(
 
     output_path.parent.mkdir(parents=True, exist_ok=True)
     np.savez_compressed(output_path, **arrays)
-    provenance = {
+    provenance: dict[str, Any] = {
         "created_at": datetime.now(timezone.utc).isoformat(),
         "script": str(Path(__file__).resolve()),
         "format": archive_metadata["format"],
-        "official_model_url": (
-            "https://birdflow-science.s3.amazonaws.com/collection/"
-            "amewoo_prebreeding.Rds"
-        ),
         "source": {
             "path": str(input_path),
             "bytes": input_path.stat().st_size,
@@ -281,6 +282,8 @@ def export_birdflow_rds(
         ],
         "week_joint_mass_range": [min(joint_totals), max(joint_totals)],
     }
+    if official_model_url is not None:
+        provenance["official_model_url"] = official_model_url
     provenance_path.parent.mkdir(parents=True, exist_ok=True)
     provenance_path.write_text(
         json.dumps(provenance, ensure_ascii=False, indent=2),
