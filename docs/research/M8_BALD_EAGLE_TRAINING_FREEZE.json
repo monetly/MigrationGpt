@@ -1,0 +1,1325 @@
+{
+  "schema_version": 1,
+  "milestone": "M8",
+  "created_at": "2026-07-20T17:00:58.531665+00:00",
+  "status": "ALL_40_CHECKPOINTS_FROZEN_BEFORE_EXTERNAL_SCORING",
+  "paper_eligible": false,
+  "source_commit": "ade737d6df813f4460dd71ef3c7d726bc5588de7",
+  "expected_checkpoint_count": 40,
+  "actual_checkpoint_count": 40,
+  "inputs": [
+    {
+      "path": "configs/m8_bald_eagle_paper_protocol.json",
+      "bytes": 13934,
+      "sha256": "79c723c582a9a75b5c3b1ef728add0921ef1779b15af3fa17469a60f5318ba7b"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_TOKEN_BENCHMARK.json",
+      "bytes": 22585,
+      "sha256": "7fc81485e077751b63ee88f5624222fd44824f03d3e90e1605b317878e3aff16"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_COHORT_AUDIT.json",
+      "bytes": 16754,
+      "sha256": "b63268369d75b958898039f592462bee338b5d986f035b80b67f2ebb19a51534"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_METHOD_PREFLIGHT.json",
+      "bytes": 5782,
+      "sha256": "ca8ec2a44ad116dd9626b772ad0b2f5e907868d8b8610b4d81d9d1c114ffeb9e"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_METHOD_FREEZE.json",
+      "bytes": 9540,
+      "sha256": "d27ff96ef45caf6f52226c1bac6a99bf0b65d14582208f63a652aae74c7efc27"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/run_manifest.json",
+      "bytes": 59730,
+      "sha256": "ac03d2c6bcf6c467bd4d3d6558613425841a08127a3c47445fdd4a4820aa1bff"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_development_tokens.parquet",
+      "bytes": 145663,
+      "sha256": "61dc6c29eaa514e83f2a689762cbd853871fee03ee8e20130a407aa1f57ffbb5"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_birdflow_s1_prior.npz",
+      "bytes": 564759,
+      "sha256": "9eeee33015181cb0515e839c0d8690640b381b06626ce035aee086e6a44807b2"
+    }
+  ],
+  "paired_initializations": [
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "e5cb791ac072f7c1a5069aec36eb70054714eb5677f53e38e4764aa456aae287"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "fbe6e52bd01332989cebc1b5dd4b0e2672b71ff79db2e0acb46512c06f8e95d1"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "783c028563b03b84e9618a8297da12a03c4a90b21201118beb134b70c26f9cb8"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "c67272701a5ff651bfba66b8454f12c97616097048d8af08e048bcbaabac3d56"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "085f3cf84ad864ae9b335da349f5bee49af92db6979a29ae28abb70d42bdaacf"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "ed18f0de02c4a2fb02e71f5a6e9a0fc4786bc1b1c7109578a4380f599658b009"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "739715d66a76cd9720c8e45b3c3363e65fbd5c20280885cf53d564c4e21859b1"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "452919f4af9f079c4c9325eb732bae2cb172238aad8b979a226921877b99bc5d"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "bfbd6293655baeedee0a5a2aa590630f5b38d93ff3f1238095db1abf2b0b4256"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/initialization/paired_initialization.json",
+      "bytes": 3951,
+      "sha256": "36182d8ba89b03366552517964e321fdeaad114a75f7630fc65ca9a098d5f9a5"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "b4b9e1e03820a5ab2110a6f7a419465ea2f4d1c118439db45418d1ec45278654"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "a96cbd7fa70a92f2c9096a8079b4d83a1b69f5833c65ab81c1b227d860b4cedf"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "f33410d76ac3625655cf66dfbd2be39c41dea6ba14d5a104e40336c87e4f0c48"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "e36e60950db838506f3a2d6caa9f2a5b4b88c73c37fe1f2c68214609d39665d0"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "5a4059d3d0cbccd32d44653e7a48af17400a2cfb0f67f6e07d5e1ca3a5a0979a"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "c4f59e0bfb689cf83c43d5a61cb05e5a951b8723ffa51747e955b3bf2764e702"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "b81ff2133ce0c6cdd93c0da334930dd801db290e33f56f614ee1c90db57af1f8"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "7e4af9bcc93d15f877199cc261ccf03b20e3d768c5441af05bafdcc75038cb72"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "dd52458b5920d4115fef9e2cda3b04de726725951eb1c75adca9e70df707bb3c"
+    },
+    {
+      "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/initialization/paired_initialization.json",
+      "bytes": 3956,
+      "sha256": "03e301168f4b466ea52db0e49f40b45e5097dede9c9bdc44c78620281f1e3706"
+    }
+  ],
+  "experiments": [
+    {
+      "budget_birds": 4,
+      "training_seed": 42,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/observation_only/stage_1/training_metrics.json",
+        "bytes": 25114,
+        "sha256": "443e7b25392d23ecee476a301fb6eb6f15425d9dd7b43fa3d2e537f9266e36e8"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3762,
+        "sha256": "3f89ea639ea99a835244eeda637d62294dbcc678a9f469a23f3bc2a1e6750e2c"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 479,
+          "sha256": "4e7e9015e98fde0420ccb36d938303543713d701819e1ec69cc4addd39d12603"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "859374b64b564cba552c138004c5e71dca0b1bb0bd357ee70d9343ecc4f49e04"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25424,
+        "sha256": "9bcbdb2e5c029ce62937dd3a1c992fda15f6a8b8133dc424853e776350f9d3e3"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4046,
+        "sha256": "2261fc4effad5daec3c387f85eeca68c5e4b863588becaff3716f7308c36149d"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "32ccd36ec86da19a6b2515aa1ec412dd4b26e081218b945b39502739e93f7571"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "6edade1451dd55755d1803220b73d82d956e376f613be3154ad729a51dce698a"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 43,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/observation_only/stage_1/training_metrics.json",
+        "bytes": 25127,
+        "sha256": "05ff99ab5b03168f25d2f5b2e5d438f8fa2c27e9680b17d671ca87d8c9493702"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3766,
+        "sha256": "14ea210d13d6f67940a064a91bf9c7a123600764507398e2d09fd7bdcb8802f9"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "a18cb1e56372aa96fc30685f6149adb634a3873c233e429da0e8aa3af8431981"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "98398e0bc7853403264c97d653aa4c569ac70b2cf3c85481be0e61685ab178e6"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25459,
+        "sha256": "18705d3b8afb40d09d35d7ce22c7461b64990ad21a0ad36f539106a1afef421d"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4050,
+        "sha256": "c4acb83d175893fd0554b4d3b808b6a4b036d1565848fd96f03153dc3abc51bd"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "b81233b903a1faa3a3fefab1bfbdbfee7657d8f48d0a5262cc3e82e2d66ea8a0"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "dddb33213f7d2aa0051849768a2205e822e8315c372d448cf0c82f5e0ea9c2ba"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 44,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/observation_only/stage_1/training_metrics.json",
+        "bytes": 25059,
+        "sha256": "7a058ae883734a040494ef0ed7df8d7fa884b4674ae018ed79e3d77e63c397c7"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3767,
+        "sha256": "83155672ca231535b58928aff9034829fecc61f0f70f2a842090ce0fcdc3854a"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "cc202b8d29b316db03ede9f2c89ad9d734f17543fb7051e2ce8e14c3a7862f89"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "d3c215f130aa7236dce7c39d3f43b799d29da6c9d8446593de797d64d273d083"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25262,
+        "sha256": "e740bf4e8fa197fcbeaa20d39adb6f242cbc52b554182cbcd6995f1cf3d70d11"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4051,
+        "sha256": "530e08003e998ee757adf44755a79bc2b222ddf00b9533b6ebb0e12a2fda1125"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "ed0555fb5f28fd30c9539e710b7a5f9364c4e09a0b0bb285a395ac1b261f90f1"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "0d3cf4d2fb04e019c9ab55d9868bf22d022e8494a9e4ec6d2acd1a835e197d32"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 45,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/observation_only/stage_1/training_metrics.json",
+        "bytes": 25025,
+        "sha256": "76beefdf62c3b837284313ba763f293e56123c3d3818ffe939ecbe8486311e27"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3765,
+        "sha256": "0d00d15d735e1954443beca26893c091764a5ed9aa5ce1dd7a07866b1a557f66"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 479,
+          "sha256": "17b7ddb7886297f3aba921ee5033962a4464d70bba425164f9fc391511ed4568"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "0cdf6699e768a86f1cd29241092b5105a1176085dccf4662f10e9354af8e11dc"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25409,
+        "sha256": "a10bd6d59df396a35170f3b77e7930a15cb2d1c608305e7ba83ee7736eb530a7"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4049,
+        "sha256": "c9d610a6302ea34909fe5aa5767c74c267a1f5417a0a0ee2823660d59dace347"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "d0fb69e2caed42cc05f5e0443c1f94e01a0e9f910cae9a71d06612d8a4248a24"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "dd45fec5694235e55ea632af14391ec2e36e5ecfdf0da593951361bc468329a7"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 46,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/observation_only/stage_1/training_metrics.json",
+        "bytes": 25080,
+        "sha256": "76eae27c8fabd2cd24eb23be293f7240211f89fe530de0b0fab83c8bd634b712"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3763,
+        "sha256": "56f7bcae1d8ceb8e5df9fc41d5dd5a70f749127e454c4ce7c9c143d8734bd7aa"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "45a9c44319e6ab035299e3190118411d8bd117aef8ef9f64dc12cbc2bd3343db"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "ce6759eaca97212be28ce617587d44d121006d21f923b5ee9560ba4ba07e086a"
+        }
+      ]
+    },
+    {
+      "budget_birds": 4,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25298,
+        "sha256": "f12fd8e2a7231cf96db59ac881db323dd0981f15210223021eae96401b63252b"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4046,
+        "sha256": "1214fc4d4a55c593b4a0ce6356e7980e993780bc2d750c5c1160d4e9174505f1"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "c7183edd54b6788e9d9b7e6401a1afd34a0c539087f4b56a20e7946181b628d3"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_4/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "48b88b2e955c90f411640573d08a5886b63c6cd02c0767914990a3a443293a7b"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 42,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/observation_only/stage_1/training_metrics.json",
+        "bytes": 25437,
+        "sha256": "ed0fdbc67a730f49c0e99a44277faacaef681397b88b783f81cd0d21386e5c98"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3768,
+        "sha256": "bee4ef8c29a187b5e901f03d857204b41d8d5bb47a725c430601d01e9807e3d3"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "5505ea84501ee539c51ed0d41ede277da75bd36dc5522348523d985376070bb0"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "77a4cee35899fe85d10a7d7f2837fe976c53fed3c1733dbe2a574fef8d40d958"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25704,
+        "sha256": "42f133b672b095206d2d48a837bca029b943b8bca057b693f1674a1969384aee"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4049,
+        "sha256": "81dfb06a381cf7a00a93d5244c68c44ef7928a619f242873c43caba12c633ad4"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "4927d28d71328930e015cf67cf82be96a3884f538987d15e5394e35c176e57a6"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "23c3910a662771722c15a17bb04c6445ce6ac40e99264c4b87b7cc8ba4952a2c"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 43,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/observation_only/stage_1/training_metrics.json",
+        "bytes": 25415,
+        "sha256": "28bf114db8634c47a713ed6efa1ef063d3b3c6d07de1ce7613211d1ef9189ac3"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3766,
+        "sha256": "005b6319148e4216bbbb5cc3514d92a7c1e5d2c36b5f10135651dbb573a70762"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "408634069e79e4c368df942caf836355ab0c9dfec31b7a2d751e9ae9d0c29571"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "bf647fb74a68b8f4d422efb34879c347728f95ea157c23e702e608d640ea6768"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25641,
+        "sha256": "012cd20d324fd726c8f8bb75848e7c60d0299cc2ca046f9b9d890685d89d4e61"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4050,
+        "sha256": "07ffb0d109b74b4981e0c1d9c59b86ad91f2181972a3a6b3e832ea4555909ca0"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "306cc07927132a50972f4e4607eb456a5ba38a0c3e817753106c299945c1c408"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "2b865c03b5b4884d07302a0e65b294b0d1d9fadb94931972894e5ecf5e0c2f65"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 44,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/observation_only/stage_1/training_metrics.json",
+        "bytes": 25357,
+        "sha256": "733a4ff01ee9159ebca08fbf2e3f46184554426226d0d7ed926a9880cc4fdaef"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3766,
+        "sha256": "9c4279286488bbb988751e9b59763514cc946d7f856532b7dc288cacbc125f30"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 479,
+          "sha256": "6d4d5f5d649993e3842d9a43d9a796461346e8622b4f9067846f06c8eb46fea8"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "9826b6856be8dbd415ba42cb3367dc81e53d88a9c38364141bd2bcac88b663db"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25537,
+        "sha256": "d06cdb6465e912b7b7b7cdbb5fc8ccfdd8949e0d057630087ccc6b70b905fb3b"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4046,
+        "sha256": "73f2dd4848e2b8b45b35ef39153730bd0a5839db1562cee14a0b2f4b2ea91b78"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "e40ff4e3c79ba4e747ad58c5bc0c7d9774e9876aedbec5c7d951b4f7ac943482"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "e8ac4c49493157eda6b2015bec1a1fb60825dad95eab14bf5e12a154a9344139"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 45,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/observation_only/stage_1/training_metrics.json",
+        "bytes": 25440,
+        "sha256": "0dc62dee297fa470d9477b024c542957acd83c9c79161f586ac296acce5ce49f"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3766,
+        "sha256": "1796b068f4fda9666ab08f854bff0b405bd4ccdde5d5221e954071f18c3ad9dc"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "93b691283289b5dd7ab764dde8ecd174e25acd5d6e9a0489d52125642bf0bfa6"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "ccea6b098be7ca04b71f444d06cc249f1190cb2c1c8d20c9a96e8be8216d82c8"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25740,
+        "sha256": "4ea174d902639ba100bac0b2a813bf39fe85fc8fd5fccccc2f5447c0549302e0"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4047,
+        "sha256": "6c37457be8bd433192ad245b1011881edb41c81c38852ef4bd218110507e2b13"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 479,
+          "sha256": "4c5184abcdefa401611f041798c53c4a29683384b12c1a50f916602c21075870"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "506807a7b41fca0db16c4aadc51070800625a14796c48991194f86aaa51c2c7f"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 46,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/observation_only/stage_1/training_metrics.json",
+        "bytes": 25423,
+        "sha256": "834c32835e3c8fb919b28d80295c141160680cc47b3be90683055aaf40aa14a0"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3766,
+        "sha256": "2bad3367f13bb75891ac218559c15ba110abe8b4658741af93413e26e9ce21ad"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "09d0cf7434424090a556bcbc2aed1de4b490c7a89268cac267c344807e509884"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "e8eda08baa4d003140f08a922fb90f82e273be6b59cada98794c40cc7eb69fcd"
+        }
+      ]
+    },
+    {
+      "budget_birds": 8,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25651,
+        "sha256": "5b026ef5eff0e731b07934d15f639fd325268009e1ceb05c82b17c2afeb41bd1"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4051,
+        "sha256": "f834a03a3c0028655d828a0cc9251de73b62eaf092a549ae6110401b0bed3937"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "b3256582d6643cde7beaf5ef2e21228b21ac4667c66470baf6d36692da00b047"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_8/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "4d4d2b75769771c61eb96f39d0eada297de950b9ecc8f9ba8176362695c43a86"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 42,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/observation_only/stage_1/training_metrics.json",
+        "bytes": 25689,
+        "sha256": "495e6b398ee066887fc9835160666666935082b463cb86c64830e3aefc65a616"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3770,
+        "sha256": "391d59f1bf664ce0cd7880b1d081ae73d6706a527b9b32ebed1ddc0dbd37bc97"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "0e9731aabe81970cb72d4880c3e5c6e52ebc911ee03c517b1841313d218f175c"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "dcfe5f1bfc02de2ffb59383efc4c2772b737bb2c3d560e1bfd5acc62dbee00e0"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25992,
+        "sha256": "bae2bb91e3d6351f00694bbfe2e0f251f2f54e84c31d107f75c129beb613def2"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4054,
+        "sha256": "930794b53ee28d6edb5f592c3233905ac53f0cab9beca0bea6ce08875e2c50b1"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 479,
+          "sha256": "028ea30cddd9e8097d2fb62d4430d67908e78984923719db466c1cf826200cfd"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "826a8af519708719dabaf50285faf5b5a31e52cd96e6f1f6aabb2f325084fff9"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 43,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/observation_only/stage_1/training_metrics.json",
+        "bytes": 25668,
+        "sha256": "f5056f276153a53d821f001c7f8f994a530b816042cd2158070150d0c3984d8a"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3775,
+        "sha256": "adf5587737a5702daf0a3a78d082791d67e7af14272476c1c8d51d81ef407c4a"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "40d523d698227cff21573b6fa514d6b8e56b30f8e724167d8e41f3b94b3b0421"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "27e54de74f14bcf7a4922e6dc342499478c87af278a6fea612035b9265e6a0df"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25994,
+        "sha256": "8a208e2a53c721af15326be23db7457e38872d45585989628c77a435b7e8f276"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4056,
+        "sha256": "3fda5696639ebdc6fe8ba50b759695d425e6c57792a1b6feb896c62fd2573257"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 478,
+          "sha256": "53de8b048c04b60ed251392a9e3825a3079ffb5ba347cc52880449cdd3c139d7"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "62b4bb6dd32b66356e4aa35dea5717eea0270e6e911d60d37c91d6b26c65c5d1"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 44,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/observation_only/stage_1/training_metrics.json",
+        "bytes": 25586,
+        "sha256": "83d84c511755c9c81a542d7a5b83498dcae63376b03fbef8f48386a931c8b66e"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3775,
+        "sha256": "c0bf6ea0dcc547d9b042dd156e0cb7e7819439a62745a987bc8e61dac8ce9e24"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "83c4bc99e89dd6e5a5ab38844d35a6d193af9252e24b810b90a5e56d36439c19"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "a55fb962081a8baff8452b6a3c77c1c5969f76a30cad751582ec80a793ce1335"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25975,
+        "sha256": "5e0195a6f6cbb368cba810faa159c081b7830c052f28090fad744ebc1b61cd7a"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4056,
+        "sha256": "874a03251ec7404afa8d705857606baa392c648c3779bb5f3b4b601bf8104691"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "4c225e05419218fb0d14851da59c83ed0812311346060e5ee824237e17c0f743"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "79f67939cbcfd890d61b8071dfe43e615fffc02a019d873bf69a880bcb0628a0"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 45,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/observation_only/stage_1/training_metrics.json",
+        "bytes": 25666,
+        "sha256": "0466e3cfa9bb06e021494305f19c4cf9f2277cf830475800d1cef5689940e804"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3771,
+        "sha256": "d964d4157ea184dd1de33084d45d4663486477f48bb31d543afed85151a9b17f"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "b9cc99d7d43af6bd695fcb73f0c2d5b10ae2a07b3082a089eee15b9da9ac7629"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "9bc9cdd43811f5220455bdff85342211ee34e699c073966aabc6311008ea4864"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 26006,
+        "sha256": "33807c136ca8a77060facdb9937ca4a75664d119ee478b6bdb50bb9301353e9a"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4056,
+        "sha256": "a4170433c886ea52c7a8adc4ff73fcf29f5af4ece580289d111adedde30f1033"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "9d1876f4726a25315247e15ff42cb93089dec3ab46d47ddf4e4227c7c93fa176"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "17f2b836544f8f5da70ac0621eb32d33e6aa398b747cb27646076a90da5e0260"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 46,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/observation_only/stage_1/training_metrics.json",
+        "bytes": 25664,
+        "sha256": "436621514c75f3d2a2c38c23273d779df76810fc01bf3c4e93769a4ba9b1ba56"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3777,
+        "sha256": "b7c40ac38455f5e716d60918b66c57a1f1585a93b1813a2b13ca95f02eb64b5f"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "6b74e7bc59bbf33c656441060e6cd7cd3824252cb2d17bb632cbcd367b084ee8"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "66835b902476a0a95c592bcdac8bc836cdb4787937aaa0ed866ceb1440de87b0"
+        }
+      ]
+    },
+    {
+      "budget_birds": 12,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 25994,
+        "sha256": "38215d2d56ba9f4e422c95643e32d103fa356b01d8051ae6868b9867f6cfbfec"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4058,
+        "sha256": "f61971456cc7fa21819540b6dd877d0b468620a1cc953f055db0b93851ab3d81"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "d9827d8eca4e7741ce3150b89e6c3807f38987bd99937c9fbf9f3686facd9ba8"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_12/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "efe9a2c5c729e82037208a83f4f7d989084684c7df5fed9e2b8aad9139fe4fac"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 42,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/observation_only/stage_1/training_metrics.json",
+        "bytes": 26131,
+        "sha256": "09e5e15070207ced6e9e094fd63b2b11ad8c768809db10f97e519db7f2abbb08"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3778,
+        "sha256": "9f410d76af91a8ed49eb9065ea424fc6c67df4f26d1c4d2ef9c1528fda26fb52"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "e5ba58a109025aec8a37c8ceeacb42e176d163acf04f97ced2ee03e67d5c2eee"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "6da1da657ecb26baa41eb5f82b29673ac45d18509d6cd7ce8d29208620a5014e"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 42,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 26444,
+        "sha256": "c96e80486dbeb3104ce427e148c0b651100be47784828b19b674dfdb8df8a64e"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4053,
+        "sha256": "c0c5b4312022233157354e94f2a7984d4751200fd4e8dca57b80018316a8a71a"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "e10b20fbf83f8d111f1e6833ae579af934b1badbe29b8a434808bc589d89239d"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_42/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "c4030792fd1e7660a7e3ab02f88b7bad1f0cb83c37ffa225973e585bb35c9334"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 43,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/observation_only/stage_1/training_metrics.json",
+        "bytes": 26129,
+        "sha256": "22ccb5b9a08da27f768fa482a7d1c74a57553b600d13948248e183c8baeebf3e"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3768,
+        "sha256": "70bbea0b297299935717e5c09dec8c090ab4ebf92734a33e7dda9b46514efb02"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 479,
+          "sha256": "8a37dd547f44d083191298f21d2d4ed258046faada1c3f074f4026eac5c03724"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "7897d0683f770d981958a463cbf02db7d6bae1917d3eda56f5b37c9151cb7635"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 43,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 26415,
+        "sha256": "97927fd82b1d581fc3cd40f3403123c4236a453379890144e3ae594017a59e3f"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4054,
+        "sha256": "1c0cd4f3d03204d703da99eca92f29bb6b17dde3e6b8aafc13290c5f390b624c"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "800ea201bcb96d4c0bac69325932d97ec6a1681d0bde9c056aed4983f4ea8b01"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_43/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "834f63893f12d0931998dd194217325f1ab66d3a74b99cc21803985ca1bcf2ea"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 44,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/observation_only/stage_1/training_metrics.json",
+        "bytes": 26093,
+        "sha256": "4b2ec8ddc11f22d94ab1b0a4b32746f5ff593854600a775ffe49a47dbcbcb6f5"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3774,
+        "sha256": "81f6180c919015936e5a52bb4171719100b48502efb30b1e0def52f7eae9f5ed"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "bf07fda2820295ef2f199aea934dec5508dd1d3dbcbf25a47fb148e540447fe3"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "4198b331838d4fbc6e15f8f15cfa743596f8a510cf5d2c2f626576b10d6cbb47"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 44,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 26366,
+        "sha256": "1559a1863c7cb1b6f1ceb74a5e780dc318ec2d62e58f975e0d5341ee8d00fa37"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4056,
+        "sha256": "dff19a9e26c3e51570576172b5b09f2465fdcfddcb234d7ad578c8fb5af32cb5"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "0689e67014280cdea218bf38667fdc263c9e10790d6e77fb2171c0db2536c8d8"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_44/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "81c99515fa1396b0b4affda9f6d76d2ee9b3ce4bfd2283e008e25eaa81513648"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 45,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/observation_only/stage_1/training_metrics.json",
+        "bytes": 26130,
+        "sha256": "89ed3d6e4e023ea11c8191014b711dd21709b8462dc2ec67ad3f3fabd77a5975"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3770,
+        "sha256": "9bb175320ff403cd16a0b2d5200f35939804441628b30a346c14b2585182a9b8"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "3df5c4f4c95b80aff452245fedbcf0365e436362c1459ffe73ed31e7a853450c"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "f449220578566020051cf0641a546dd544b55fdf9032c1e962d1d9f8c6b5fa58"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 45,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 26426,
+        "sha256": "82f85a49a1d23d94de7514a6d69adbcbce64e8c1980b382d64e3dd608fcf9473"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4053,
+        "sha256": "16c382f9de06bb2c5c7e373a65be28cafbfbf7f7661aa8dd34ae9f6403096e4f"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "e7460f80cb508d49a2884f0d601006657dfdde772a48323f92fb01ed3cb7af6b"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_45/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "349be877d73d1c58ef56a04c8c12fb431fe40b136336719cc27056ae1d0a9b99"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 46,
+      "model": "observation_only",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/observation_only/stage_1/training_metrics.json",
+        "bytes": 26130,
+        "sha256": "bd36bb6a6757f79a234d6e728c8bc4bc36f6a0041ca0b899c0bb3df74db1d302"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/observation_only/stage_1/calibration_metrics.json",
+        "bytes": 3773,
+        "sha256": "9864402a38b6cda24ec0b72c4f878157b297b659563c5a276be099c43cb1763a"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/observation_only/stage_1/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "57edca839daa8d78e4dcbeafc1f17d66059d6e20110ecccca6e38bfd5cdf245b"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/observation_only/stage_1/calibrated/trajectory_predictor.pt",
+          "bytes": 14044480,
+          "sha256": "12332e8c6b03151e80e72eb7279b5ac79e61f2716b884ca330d9f1dc42bb154f"
+        }
+      ]
+    },
+    {
+      "budget_birds": 20,
+      "training_seed": 46,
+      "model": "tracking_free_birdflow",
+      "development_only": true,
+      "external_test_scored": false,
+      "training_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/tracking_free_birdflow/stage_2/training_metrics.json",
+        "bytes": 26395,
+        "sha256": "66a928db3fe75e073b5c5c2ed05cc4db631f57f1ce8eb884253438405a2b7f5e"
+      },
+      "calibration_metrics": {
+        "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/tracking_free_birdflow/stage_2/calibration_metrics.json",
+        "bytes": 4056,
+        "sha256": "d84205af40af7f61b72df16e834c4d53b74a2098f727914b0adabc042cb2b805"
+      },
+      "calibrated_checkpoint": [
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor_config.json",
+          "bytes": 480,
+          "sha256": "305b8a8d7dad82f60f68e8108478b9c0d019693328e518ef6a38dd8a18d9e639"
+        },
+        {
+          "path": "results/m8_bald_eagle_token_experiment/budget_20/seed_46/tracking_free_birdflow/stage_2/calibrated/trajectory_predictor.pt",
+          "bytes": 14050324,
+          "sha256": "c0419ba8487d2d0e9011f21f18235e8ea59b970fa90b0df9388f65cb858cd6ff"
+        }
+      ]
+    }
+  ],
+  "hard_gates": {
+    "exact_forty_checkpoint_matrix_complete": true,
+    "paired_initializations_exact": true,
+    "development_only_training_and_calibration": true,
+    "external_test_file_opened": false,
+    "external_performance_scored": false,
+    "partial_result_review_allowed": false
+  },
+  "note": "This report contains artifact identities only. External-test scoring must remain disabled until this complete training freeze is committed."
+}
