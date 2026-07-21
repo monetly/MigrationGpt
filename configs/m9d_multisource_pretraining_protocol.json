@@ -1,0 +1,105 @@
+{
+  "schema_version": 1,
+  "milestone": "M9d",
+  "frozen_at": "2026-07-21T09:20:00Z",
+  "status": "FROZEN_BEFORE_FIRST_M9D_TARGET_SCORE",
+  "scope": "development_only_source_species_expansion",
+  "external_target_data_forbidden": true,
+  "frozen_inputs": {
+    "m9b_protocol": {
+      "path": "configs/m9b_cross_species_pretraining_protocol.json",
+      "bytes": 5775,
+      "sha256": "be3c6fa6f8ea3589aa54c6d95f54e5228b2c5dc2b672d7fa47e3ef5de8a68470"
+    },
+    "balanced_source_audit": {
+      "path": "docs/research/M9D_BALANCED_SOURCE_AUDIT.json",
+      "bytes": 14715,
+      "sha256": "220fe5ff48ef1d34a030b7dad29066ed6bf7966919fa8769dead161034bfb5d2"
+    }
+  },
+  "source_arms": {
+    "single_amewoo": {
+      "species": ["Scolopax minor"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/single_amewoo.parquet", "bytes": 32851, "sha256": "6dd3da04d55cf3655319cc7d15258416ac72c96dbec4d9db32c1199845fcd3aa"}
+    },
+    "single_turvul": {
+      "species": ["Cathartes aura"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/single_turvul.parquet", "bytes": 48526, "sha256": "b368779ff095b995e4ab2bc5610a1c4c22086965413c5a58d087299bc0777e11"}
+    },
+    "single_lobcur": {
+      "species": ["Numenius americanus"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/single_lobcur.parquet", "bytes": 56386, "sha256": "fa6796d332e0f139d98c2779ab26ff2a352d1a3a03f6e3c25504fc50ef5a6c94"}
+    },
+    "leave_out_amewoo": {
+      "species": ["Cathartes aura", "Numenius americanus"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/leave_out_amewoo.parquet", "bytes": 95851, "sha256": "ae7fbc99becbe2ac4c7110b9195e168662c59a0938c97b7702f0f4ba3135fc75"}
+    },
+    "leave_out_turvul": {
+      "species": ["Scolopax minor", "Numenius americanus"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/leave_out_turvul.parquet", "bytes": 89140, "sha256": "2220717f643b5d0b34ca2d711289278176319ee63fea40340f637fa6b1a7f3f8"}
+    },
+    "leave_out_lobcur": {
+      "species": ["Scolopax minor", "Cathartes aura"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/leave_out_lobcur.parquet", "bytes": 75058, "sha256": "eb77495cbcca53571765129d1d55c9d91a7b085ee82e5158accc65b5964ca104"}
+    },
+    "all_three": {
+      "species": ["Scolopax minor", "Cathartes aura", "Numenius americanus"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/all_three.parquet", "bytes": 127337, "sha256": "91d49ec09eded43c4f8f9235fd4c5d4576c6689765a0a475ba2f3ac7afc01662"}
+    },
+    "all_three_size_matched": {
+      "species": ["Scolopax minor", "Cathartes aura", "Numenius americanus"],
+      "artifact": {"path": "data/derived/m9d_balanced_sources/all_three_size_matched.parquet", "bytes": 44272, "sha256": "69eef044bf8a505cdf2ee6bd796b9e30e1ede0928e6dec8bf4b096c45241c1bc"}
+    }
+  },
+  "experiment": {
+    "budget_birds": 4,
+    "training_seeds": [42, 43, 44, 45, 46],
+    "output_root": "results/m9d_multisource_pretraining",
+    "execution_num_workers": 0,
+    "pretraining": {
+      "stage": 1,
+      "sequence_length": 64,
+      "stride": 32,
+      "min_sequence_length": 4,
+      "model_dim": 256,
+      "layers": 4,
+      "heads": 8,
+      "feedforward_dim": 1024,
+      "dropout": 0.1,
+      "epochs": 20,
+      "batch_size": 32,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "num_workers": 0,
+      "checkpoint_selection_metric": "predictive_loss"
+    },
+    "transfer_policy": {
+      "copied_prefixes": ["fine_embedding.", "position_embedding.", "transformer.", "input_norm.", "output_norm.", "fine_condition_norm.", "fine_head."],
+      "must_remain_m8_exact_prefixes": ["coarse_embedding.", "coarse_head.", "next_coarse_embedding.", "birdflow_projection.", "birdflow_logit_scale_raw"]
+    }
+  },
+  "evaluation": {
+    "unit": "bird",
+    "seed_handling": "Average five technical seeds within each of six held-out development calibration birds.",
+    "temperature": "Leave-one-bird-out S1/S2 temperature calibration within the six development birds for every arm and seed.",
+    "arm_gate": {
+      "minimum_positive_s2_birds": 4,
+      "s1_nll_improvement_floor": -0.01,
+      "joint_nll_must_be_positive": true,
+      "s2_top1_change_floor": 0.0
+    },
+    "primary_multisource_contrast": "all_three versus single_amewoo; positive NLL contrast favors all_three.",
+    "diversity_control": "all_three_size_matched versus the equal-weight mean of the three 69-window single-source arms.",
+    "leave_one_source_out": "Compare all_three with each two-species leave-out arm; positive means the omitted source contributed under the larger-data design.",
+    "inference": "10,000 equal-bird bootstrap replicates and exhaustive 2^6 sign-flip tests; development-only and exploratory.",
+    "bootstrap_seed": 20260721,
+    "bootstrap_replicates": 10000
+  },
+  "prospective_candidate_selection": {
+    "eligible_rule": "Pass every frozen arm gate.",
+    "selection_rule": "Among eligible arms, choose the largest mean bird S2 NLL improvement versus frozen M8 tracking-free BirdFlow; break exact ties lexicographically.",
+    "selected_development_effect_is_optimistically_biased": true,
+    "selected_arm_may_only_be_confirmed_on_new_prospective_external_data": true
+  }
+}

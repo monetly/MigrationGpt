@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "milestone": "M10b",
+  "created_at": "2026-07-21T09:48:39.533357+00:00",
+  "status": "PASS_FROZEN_EXTERNAL_COHORT",
+  "frozen_protocol": {
+    "path": "configs/m10b_argos_external_confirmation_protocol.json",
+    "bytes": 9379,
+    "sha256": "e0f492878a7fd283682aa8de83c69b7879290d66efb5b8461954acbf975f9fff"
+  },
+  "source": {
+    "study_id": "2943485",
+    "study_name": "NYSDEC Raptor Tracking",
+    "doi": "10.5441/001/1.s65q50j0",
+    "license": "CC0-1.0",
+    "repository_files": [
+      {
+        "path": "data/external/movebank/nysdec_2943485_argos/NYSDEC Raptor Tracking-argos.csv",
+        "bytes": 37281250,
+        "md5": "94e428963e7b85fbf74ebf7448794f92",
+        "sha256": "9b313842b4caac90f28e6a4ac633e9d44b60f2c76313d88fd8ca27d10bcff53b"
+      },
+      {
+        "path": "data/external/movebank/nysdec_2943485_argos/NYSDEC Raptor Tracking-reference-data.csv",
+        "bytes": 17242,
+        "md5": "3a1e7f4282b3d00ea82275ea91229f57",
+        "sha256": "9399ff4f45d0caaa78498ab142aae30a0faee0f352b72c5374f5f5971cf7bd95"
+      },
+      {
+        "path": "data/external/movebank/nysdec_2943485_argos/README.txt",
+        "bytes": 18396,
+        "md5": "7189d6d9f7e3fd6eb461d80ccbba675e",
+        "sha256": "7eb5c53084a24cde29f8fc0011809c4e51073c2a160ce42f8ab9411b75a8588e"
+      }
+    ],
+    "download_manifest": {
+      "path": "data/external/movebank/nysdec_2943485_argos/download_manifest.json",
+      "bytes": 1440,
+      "md5": "bb252eb65ee9cdec3e0e3ee44da61fd7",
+      "sha256": "4a461f08a7b613e4def676eba7c9186ca4da42e22d052360fad148f248c07d0b"
+    }
+  },
+  "quality": {
+    "raw_rows": 147090,
+    "duplicate_event_id_rows": 0,
+    "non_target_species_rows": 15517,
+    "target_species_rows": 131573,
+    "invisible_or_null_rows": 37346,
+    "required_null_rows": 0,
+    "invalid_geodetic_rows": 0,
+    "outlier_flagged_rows": 1,
+    "accepted_event_rows": 94226,
+    "accepted_birds": 55,
+    "source_outlier_columns": [
+      "algorithm-marked-outlier",
+      "manually-marked-outlier"
+    ],
+    "empty_outlier_flag_set_vacuously_passed": false,
+    "weekly_rows_before_domain": 4816,
+    "tokenizer_out_of_domain_weekly_rows": 0,
+    "iso_week_53_rows_dropped": 17,
+    "eligible_birds": 53,
+    "output_rows": 4794,
+    "output_segments": 323,
+    "scorable_transitions": 4471,
+    "minimum_rows_per_bird": 10,
+    "maximum_rows_per_bird": 207
+  },
+  "independence": {
+    "study_id_differs": true,
+    "exact_raw_individual_overlap": 0,
+    "exact_event_id_overlap": 0,
+    "exact_timestamp_coordinate_overlap": 0
+  },
+  "segment_contract": {
+    "actual_segments": 323,
+    "expected_segments": 323,
+    "invalid_within_segment_pairs": 0,
+    "passed": true
+  },
+  "artifact": {
+    "path": "data/derived/m10b_nysdec_bald_eagle_argos_external_tokens.parquet",
+    "bytes": 116698,
+    "sha256": "1452fa1cdba9a2d5b2a42a92be9d2ec07b4e436407ff7c2eb916fa3aa59ae468"
+  },
+  "raw_identifiers_serialized": false
+}

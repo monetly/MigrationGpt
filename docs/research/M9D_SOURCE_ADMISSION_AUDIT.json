@@ -1,0 +1,161 @@
+{
+  "schema_version": 1,
+  "milestone": "M9d-source-admission",
+  "created_at": "2026-07-21T09:08:38.294636+00:00",
+  "status": "PASS_TWO_ADDITIONAL_SOURCE_SPECIES",
+  "target_external_opened": false,
+  "target_external_scored": false,
+  "protocol": {
+    "path": "configs/m9d_source_admission_protocol.json",
+    "bytes": 4610,
+    "sha256": "023821916b700d1b57a64700277d91822237264c21166293a60f22ab6c6468c7"
+  },
+  "sources": [
+    {
+      "key": "turvul",
+      "registry_id": "MB-TURVUL-481458",
+      "scientific_name": "Cathartes aura",
+      "doi": "10.5441/001/1.f3qt46r2",
+      "license_evidence": {
+        "readme": "CC0 1.0",
+        "datacite_metadata": "CC BY 4.0",
+        "conflict_resolution": "Apply the more restrictive CC BY 4.0 obligations and cite the creators/DOI; do not claim the package is uniformly CC0."
+      },
+      "profile": {
+        "raw_rows": 1772639,
+        "duplicate_event_id_rows": 0,
+        "non_target_species_rows": 520235,
+        "target_species_rows": 1252404,
+        "invisible_or_null_rows": 2473,
+        "required_null_rows": 0,
+        "invalid_geodetic_rows": 0,
+        "outlier_flagged_rows": 0,
+        "accepted_event_rows": 1249931,
+        "accepted_birds": 72,
+        "weekly_rows_before_domain": 11811,
+        "tokenizer_out_of_domain_weekly_rows": 5164,
+        "week_53_rows_dropped": 8,
+        "rows": 6639,
+        "birds": 57,
+        "segments": 299,
+        "usable_segments": 202,
+        "usable_birds": 57,
+        "validation_birds": 10,
+        "training_windows": 237,
+        "validation_windows": 36,
+        "total_windows": 273,
+        "unique_s1": 29,
+        "unique_s2": 229,
+        "unique_joint": 610,
+        "unique_transitions": 1291
+      },
+      "segment_contract": {
+        "actual_segments": 299,
+        "expected_segments": 299,
+        "invalid_within_segment_pairs": 0,
+        "passed": true
+      },
+      "target_compatibility": {
+        "s1_overlap": 2,
+        "s2_overlap": 156,
+        "joint_overlap": 23,
+        "transition_overlap": 23
+      },
+      "inputs": [
+        {
+          "path": "data/Vultures Acopian Center USA GPS_2003-2021-gps.csv",
+          "bytes": 308969488,
+          "sha256": "28bd484037b8fd83697d4b901ef361342891ffa05488fb6ba6aa2c6cf9020e0d"
+        },
+        {
+          "path": "data/external/movebank/turkey_vulture_481458/README.txt",
+          "bytes": 24291,
+          "sha256": "4f4a19125369f7d70cc515cceec6823307c85be387b13f011bed918c1dd7cba9"
+        },
+        {
+          "path": "data/external/movebank/turkey_vulture_481458/reference-data.csv",
+          "bytes": 28159,
+          "sha256": "1b2d372f61d8d21d3be653b9fb8ccc6ade62af5edfff52af19bc530b1587c8a7"
+        }
+      ],
+      "artifact": {
+        "path": "data/derived/m9d_turvul_baleag_tokenizer_pretraining.parquet",
+        "bytes": 126534,
+        "sha256": "a44e4327647b78094ed4958d1623e961d487d9bea0d00ba87ac2d8202dbf857d"
+      }
+    },
+    {
+      "key": "lobcur",
+      "registry_id": "MB-LOBCUR-1418296656",
+      "scientific_name": "Numenius americanus",
+      "doi": "10.5441/001/1.698",
+      "license_evidence": {
+        "readme": "CC BY-NC 4.0",
+        "datacite_metadata": "CC BY-NC 4.0",
+        "conflict_resolution": "No conflict; attribution, DOI citation, and non-commercial restriction are retained."
+      },
+      "profile": {
+        "raw_rows": 810485,
+        "duplicate_event_id_rows": 0,
+        "non_target_species_rows": 0,
+        "target_species_rows": 810485,
+        "invisible_or_null_rows": 1261,
+        "required_null_rows": 388323,
+        "invalid_geodetic_rows": 0,
+        "outlier_flagged_rows": 0,
+        "accepted_event_rows": 420901,
+        "accepted_birds": 31,
+        "weekly_rows_before_domain": 2148,
+        "tokenizer_out_of_domain_weekly_rows": 35,
+        "week_53_rows_dropped": 16,
+        "rows": 2097,
+        "birds": 31,
+        "segments": 62,
+        "usable_segments": 49,
+        "usable_birds": 29,
+        "validation_birds": 5,
+        "training_windows": 71,
+        "validation_windows": 16,
+        "total_windows": 87,
+        "unique_s1": 10,
+        "unique_s2": 102,
+        "unique_joint": 165,
+        "unique_transitions": 453
+      },
+      "segment_contract": {
+        "actual_segments": 62,
+        "expected_segments": 62,
+        "invalid_within_segment_pairs": 0,
+        "passed": true
+      },
+      "target_compatibility": {
+        "s1_overlap": 0,
+        "s2_overlap": 74,
+        "joint_overlap": 0,
+        "transition_overlap": 0
+      },
+      "inputs": [
+        {
+          "path": "data/external/movebank/long_billed_curlew_1418296656/gps.csv",
+          "bytes": 205235051,
+          "sha256": "1ff3baba48b31715d05d86c16e6a8d1b00e1af60bdef46d1bdc4827925f79d82"
+        },
+        {
+          "path": "data/external/movebank/long_billed_curlew_1418296656/README.txt",
+          "bytes": 28217,
+          "sha256": "aaaaa1d298f6a3ef571bff2cc7decf2890a6305d68bd1caab1112d706758047d"
+        },
+        {
+          "path": "data/external/movebank/long_billed_curlew_1418296656/reference-data.csv",
+          "bytes": 10724,
+          "sha256": "f17c194cf38b4f6872dfa14429264bbaf50d120bc4cdd95b286d158188390153"
+        }
+      ],
+      "artifact": {
+        "path": "data/derived/m9d_lobcur_baleag_tokenizer_pretraining.parquet",
+        "bytes": 59321,
+        "sha256": "e8d0ed4d8f5f0c7df40e25171d1e05250ce31d093dacadb023bc40a4d8cd60a8"
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "milestone": "M9c",
+  "frozen_at": "2026-07-21T08:54:53Z",
+  "status": "FROZEN_BEFORE_FIRST_NEW_M9C_ABLATION_MODEL_SCORE",
+  "scope": "development_only_mechanism_ablation",
+  "prior_knowledge": {
+    "m9b_full_transfer_result_was_known_before_freeze": true,
+    "known_mean_bird_s2_nll_improvement": 0.1611907,
+    "consequence": "All M9c inference is exploratory mechanism evidence; it is not a new external confirmation."
+  },
+  "frozen_inputs": {
+    "m9b_protocol": {
+      "path": "configs/m9b_cross_species_pretraining_protocol.json",
+      "bytes": 5775,
+      "sha256": "be3c6fa6f8ea3589aa54c6d95f54e5228b2c5dc2b672d7fa47e3ef5de8a68470"
+    },
+    "source_tokens": {
+      "path": "data/derived/m9b_amewoo_baleag_tokenizer_pretraining.parquet",
+      "bytes": 44437,
+      "sha256": "bb1f48d179bdf0ccc024b10426e7048ba444544d3407c02142c39d4909cd960d"
+    },
+    "m8_run_manifest": {
+      "path": "results/m8_bald_eagle_token_experiment/run_manifest.json",
+      "bytes": 59730,
+      "sha256": "ac03d2c6bcf6c467bd4d3d6558613425841a08127a3c47445fdd4a4820aa1bff"
+    },
+    "m9b_development_report": {
+      "path": "docs/research/M9B_CROSS_SPECIES_PRETRAINING_DEVELOPMENT.json",
+      "bytes": 53019,
+      "sha256": "84e7aeccb60babdf37e7a0a39190446826786ef1e8015575e297f7ad6793c671"
+    }
+  },
+  "target_data_firewall": {
+    "development_tokens": "data/derived/m8_bald_eagle_development_tokens.parquet",
+    "calibration_role": "calibration",
+    "expected_birds": 6,
+    "external_test_forbidden": "data/derived/m8_bald_eagle_external_test_tokens.parquet",
+    "training_may_read_external_test": false,
+    "analysis_may_read_external_test": false,
+    "new_prospective_external_may_be_read": false
+  },
+  "experiment": {
+    "budget_birds": 4,
+    "training_seeds": [42, 43, 44, 45, 46],
+    "output_root": "results/m9c_mechanism_ablation",
+    "execution_num_workers": 0,
+    "arms": {
+      "random_no_birdflow": "Frozen M8 observation-only comparator.",
+      "random_birdflow": "Frozen M8 tracking-free BirdFlow comparator.",
+      "full_no_birdflow": "Genuine M9b fine plus shared transfer into the observation-only shell.",
+      "full_birdflow": "Frozen M9b fine plus shared transfer with BirdFlow.",
+      "fine_only_birdflow": "Fine embedding, fine condition norm, and fine head only.",
+      "shared_only_birdflow": "Position embedding, Transformer, input norm, and output norm only.",
+      "shuffled_full_birdflow": "Full transfer after the source S2 sequence is permuted within each trajectory segment."
+    },
+    "transfer_prefixes": {
+      "fine_only_birdflow": ["fine_embedding.", "fine_condition_norm.", "fine_head."],
+      "shared_only_birdflow": ["position_embedding.", "transformer.", "input_norm.", "output_norm."],
+      "full_birdflow": ["fine_embedding.", "position_embedding.", "transformer.", "input_norm.", "output_norm.", "fine_condition_norm.", "fine_head."],
+      "full_no_birdflow": ["fine_embedding.", "position_embedding.", "transformer.", "input_norm.", "output_norm.", "fine_condition_norm.", "fine_head."],
+      "shuffled_full_birdflow": ["fine_embedding.", "position_embedding.", "transformer.", "input_norm.", "output_norm.", "fine_condition_norm.", "fine_head."]
+    },
+    "protected_prefixes": {
+      "birdflow": ["coarse_embedding.", "coarse_head.", "next_coarse_embedding.", "birdflow_projection.", "birdflow_logit_scale_raw"],
+      "no_birdflow": ["coarse_embedding.", "coarse_head.", "next_coarse_embedding."]
+    },
+    "shuffled_negative_control": {
+      "input": "frozen_inputs.source_tokens",
+      "output_path": "data/derived/m9c_amewoo_s2_within_segment_shuffled.parquet",
+      "salt": "M9C-S2-NEGATIVE-CONTROL-20260721::",
+      "rule": "Independently permute spatial_fine_id within each trajectory-segment-id using a SHA-256-derived deterministic seed; preserve row order, S1, species, roles, coordinates, and the exact within-segment S2 marginal.",
+      "minimum_changed_fraction": 0.5,
+      "same_artifact_for_all_training_seeds": true
+    }
+  },
+  "evaluation": {
+    "unit": "bird",
+    "seed_handling": "Average the five technical training seeds within each held-out bird before inference.",
+    "temperature": "For every seed, arm, and held-out calibration bird, fit separate S1 and S2 temperatures on the other five birds.",
+    "primary_mechanism_contrast": "full_birdflow minus shuffled_full_birdflow, expressed as shuffled NLL minus genuine NLL so positive favors genuine source sequence.",
+    "primary_success_rule": "Mean bird S2 NLL contrast is positive and at least 4 of 6 bird effects are positive.",
+    "birdflow_interaction": "(random_birdflow NLL - full_birdflow NLL) - (random_no_birdflow NLL - full_no_birdflow NLL); positive means transfer gains are larger with BirdFlow.",
+    "fine_and_shared_decomposition": "Descriptive recovery of the full transfer effect relative to random_birdflow.",
+    "confidence_level": 0.95,
+    "bird_bootstrap_replicates": 10000,
+    "bootstrap_seed": 20260721,
+    "exact_sign_flip": "Enumerate all 2^6 signs on seed-averaged bird effects; report one-sided and two-sided p-values including equality, without a plus-one correction.",
+    "multiplicity": "Only the genuine-vs-shuffled S2 NLL contrast has a directional success rule. Interaction and component decompositions are exploratory and all outcomes are reported."
+  },
+  "stopping_and_reporting": {
+    "run_all_frozen_arms_regardless_of_direction": true,
+    "external_scoring_allowed": false,
+    "layer_two_may_proceed_regardless_of_m9c_result": true
+  }
+}

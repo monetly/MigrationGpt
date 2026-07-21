@@ -1,0 +1,186 @@
+{
+  "schema_version": 1,
+  "milestone": "M10",
+  "status": "FROZEN_BEFORE_EXTERNAL_EVENT_DOWNLOAD",
+  "frozen_at": "2026-07-21T09:37:10Z",
+  "scope": "prospectively_locked_independent_study_confirmation",
+  "interpretation": "Prospective with respect to first access to the external event payload, not prospective in calendar time; the archived tracks predate this protocol.",
+  "development_selection": {
+    "report": {
+      "path": "docs/research/M9D_MULTISOURCE_DEVELOPMENT.json",
+      "bytes": 315497,
+      "sha256": "bd0a712b9b4aa3ba908a99b418bc68da5e6519eeb20af46d632843d6bc18c94c"
+    },
+    "protocol": {
+      "path": "configs/m9d_multisource_pretraining_protocol.json",
+      "bytes": 5282,
+      "sha256": "b35b174aec9a7f835b72fed8dfa44f058bd2e12a041e0f8ab9a5998a3118483d"
+    },
+    "required_report_status": "SELECTED_PROSPECTIVE_CANDIDATE",
+    "required_selected_arm": "all_three",
+    "candidate_label": "m9d_all_three",
+    "comparator_label": "m8_tracking_free_birdflow",
+    "budget_birds": 4,
+    "training_seeds": [42, 43, 44, 45, 46],
+    "candidate_stage_template": "results/m9d_multisource_pretraining/seed_{seed}/all_three/target_finetune/stage_2",
+    "comparator_stage_template": "results/m8_bald_eagle_token_experiment/budget_4/seed_{seed}/tracking_free_birdflow/stage_2"
+  },
+  "external_source": {
+    "selection_basis": "Study and cohort were chosen using public study, reference, license, sensor, species-count, and identifier metadata only. No GPS event payload was requested before the protocol freeze receipt.",
+    "study_id": "2943485",
+    "study_name": "NYSDEC Raptor Tracking",
+    "scientific_name": "Haliaeetus leucocephalus",
+    "species_code": "baleag",
+    "sensor": "GPS",
+    "repository_doi": "10.5441/001/1.s65q50j0",
+    "repository_handle": "https://www.datarepository.movebank.org/handle/10255/move.817",
+    "repository_item_uuid": "94676483-537e-4bc0-bf64-f1a0825cad6e",
+    "license": "CC0-1.0",
+    "citation": "Nye P, Hewitt G, Swenson T (2018) Data from: New York State bald eagle report 2010. Movebank Data Repository. doi:10.5441/001/1.s65q50j0",
+    "metadata_observed_utc": "2026-07-21",
+    "study_metadata": {
+      "total_individuals": 78,
+      "exact_bald_eagle_reference_rows": 55,
+      "total_deployed_locations": 199556,
+      "download_access": true,
+      "m8_raw_individual_identifier_overlap": 0
+    },
+    "bitstreams": {
+      "gps": {
+        "uuid": "d53aa654-c316-4bad-8584-856823731caf",
+        "filename": "NYSDEC Raptor Tracking-gps.csv",
+        "output_path": "data/external/movebank/nysdec_2943485/NYSDEC Raptor Tracking-gps.csv",
+        "bytes": 15318911,
+        "md5": "2705bceff58a67837327d7fd323ef6aa"
+      },
+      "reference": {
+        "uuid": "46f02f4c-5be6-46d9-8cce-35855ffbb83f",
+        "filename": "NYSDEC Raptor Tracking-reference-data.csv",
+        "output_path": "data/external/movebank/nysdec_2943485/NYSDEC Raptor Tracking-reference-data.csv",
+        "bytes": 17242,
+        "md5": "3a1e7f4282b3d00ea82275ea91229f57"
+      },
+      "readme": {
+        "uuid": "6215f3f0-01e2-4cb7-aa8d-811ff7d9a6cf",
+        "filename": "README.txt",
+        "output_path": "data/external/movebank/nysdec_2943485/README.txt",
+        "bytes": 18396,
+        "md5": "7189d6d9f7e3fd6eb461d80ccbba675e"
+      }
+    }
+  },
+  "independence_firewall": {
+    "forbidden_m8_study_id": "430263960",
+    "forbidden_m8_external_event_path": "data/external/movebank/bald_eagle_430263960_full/events.csv",
+    "candidate_selection_may_read_external_events": false,
+    "temperature_calibration_may_read_external_events": false,
+    "model_fitting_may_read_external_events": false,
+    "models_may_be_changed_after_external_download": false,
+    "external_temperature_refit_forbidden": true,
+    "external_bird_exclusion_after_scoring_forbidden": true,
+    "required_exact_raw_individual_overlap": 0,
+    "required_exact_event_id_overlap": 0,
+    "required_exact_timestamp_coordinate_overlap": 0
+  },
+  "frozen_inputs": {
+    "development_tokens": {
+      "path": "data/derived/m8_bald_eagle_development_tokens.parquet",
+      "bytes": 145663,
+      "sha256": "61dc6c29eaa514e83f2a689762cbd853871fee03ee8e20130a407aa1f57ffbb5"
+    },
+    "birdflow_prior": {
+      "path": "data/derived/m8_bald_eagle_birdflow_s1_prior.npz",
+      "bytes": 564759,
+      "sha256": "9eeee33015181cb0515e839c0d8690640b381b06626ce035aee086e6a44807b2"
+    },
+    "tokenizer_config": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    "tokenizer_weights": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  },
+  "calibration": {
+    "role": "Use all six frozen M8 development calibration birds to fit one S1 and one S2 scalar temperature separately for every seed and arm.",
+    "external_data_forbidden": true,
+    "evaluation_sequence_length": 64,
+    "evaluation_chunking": "Partition each consecutive-week segment into non-overlapping transition chunks of at most 64 transitions; a boundary observation may be repeated as the final input/first input but every transition target is scored exactly once.",
+    "artifact": {
+      "path": "docs/research/M10_CALIBRATION_FREEZE.json",
+      "bytes": 19654,
+      "sha256": "b6b05172732866e8f5fa1baefff55f2682cd065ddaf7fe62990d4251cfb36a0c"
+    }
+  },
+  "cohort": {
+    "required_columns": [
+      "event-id",
+      "visible",
+      "timestamp",
+      "location-long",
+      "location-lat",
+      "individual-taxon-canonical-name",
+      "individual-local-identifier"
+    ],
+    "event_filters": [
+      "exact scientific-name match",
+      "visible is true",
+      "non-null required timestamp, coordinate, identifier and event ID",
+      "valid WGS84 longitude and latitude",
+      "every available canonical outlier flag is false or null"
+    ],
+    "duplicate_event_id_policy": "hard_fail_before_filtering",
+    "weekly_selection": "One real observation per individual and ISO week, nearest Thursday 12:00; ties use earlier timestamp then original row order.",
+    "interpolation": false,
+    "tokenizer_out_of_domain_policy": "drop_and_report_before_eligibility",
+    "iso_week_53_policy": "drop_and_resegment_before_eligibility",
+    "sequence_segmentation": "Split at every non-consecutive ISO-week adjacency; scoring chunks never cross segments.",
+    "minimum_unique_weekly_observations_per_bird": 10,
+    "minimum_consecutive_points_in_one_segment": 5,
+    "minimum_eligible_birds": 8,
+    "include_all_eligible_birds": true,
+    "pseudonym_rule": "m10- plus the first 16 hex digits of SHA-256('2943485::' plus the raw individual identifier).",
+    "output_path": "data/derived/m10_nysdec_bald_eagle_external_tokens.parquet",
+    "audit_path": "docs/research/M10_EXTERNAL_COHORT_AUDIT.json"
+  },
+  "evaluation": {
+    "unit": "bird",
+    "seed_handling": "Compute metrics for every frozen technical seed, then average the paired candidate-comparator effect within bird before inference.",
+    "transition_weighting": "Every eligible transition is scored once within a bird; metrics are transition-weighted within bird and birds receive equal weight in inference.",
+    "primary_endpoint": "S2 conditional next-token NLL improvement, comparator minus candidate; positive favors the candidate.",
+    "secondary_endpoints": [
+      "S1 next-token NLL improvement",
+      "joint S1+S2 NLL improvement",
+      "S2 top-1 accuracy change",
+      "S2 ECE change"
+    ],
+    "multiplicity": "One frozen candidate, one comparator and one primary endpoint; no multiplicity adjustment is required. Secondary endpoints are guardrails or descriptive.",
+    "inference": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20260722,
+      "bootstrap_unit": "bird",
+      "confidence_interval": 0.95,
+      "exact_test": "exhaustive paired bird-level sign-flip",
+      "alternative": "candidate S2 NLL is lower than comparator",
+      "alpha": 0.05
+    },
+    "confirmation_gate": {
+      "mean_s2_nll_improvement_must_be_positive": true,
+      "s2_bootstrap_95_ci_lower_must_be_positive": true,
+      "s2_exact_one_sided_sign_flip_p_max": 0.05,
+      "minimum_positive_s2_bird_fraction": 0.6,
+      "mean_s1_nll_improvement_floor": -0.01,
+      "mean_joint_nll_improvement_must_be_positive": true,
+      "mean_s2_top1_change_floor": 0.0
+    },
+    "output_path": "docs/research/M10_EXTERNAL_CONFIRMATION.json"
+  },
+  "decision_policy": {
+    "pass": "Supports an independent external confirmation claim for the locked M9d candidate, subject to the explicitly reported archived-cohort and single-study limitations.",
+    "fail": "Report the prospective failure without model, cohort, calibration, endpoint or threshold changes. Any subsequent model is a new development cycle requiring another untouched external cohort.",
+    "insufficient_cohort": "If fewer than eight birds meet frozen eligibility, declare M10 not testable on this study and do not weaken the gate or pool a post hoc study."
+  }
+}

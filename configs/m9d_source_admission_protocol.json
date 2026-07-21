@@ -1,0 +1,99 @@
+{
+  "schema_version": 1,
+  "milestone": "M9d-source-admission",
+  "frozen_at": "2026-07-21T09:03:00Z",
+  "status": "FROZEN_BEFORE_M9D_SOURCE_TOKENIZATION",
+  "purpose": "Admit two additional North American source species without target-label-dependent filtering.",
+  "target_species": "Haliaeetus leucocephalus",
+  "target_development_tokens": "data/derived/m8_bald_eagle_development_tokens.parquet",
+  "external_target_data_forbidden": true,
+  "tokenizer_directory": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best",
+  "tokenizer_domain": {
+    "latitude_min": 22.315564331580266,
+    "latitude_max": 77.16273202661674,
+    "longitude_min": -180.0,
+    "longitude_max": 180.0,
+    "out_of_domain_policy": "drop_and_start_new_consecutive_week_segment",
+    "clipping_allowed": false
+  },
+  "source_processing": {
+    "weekly_rule": "Nearest real observation to Thursday 12:00 in each bird and ISO week; no interpolation.",
+    "filter_order": [
+      "exact scientific-name match",
+      "visible is true",
+      "required timestamp/bird/coordinates are non-null",
+      "geodetic latitude/longitude are valid",
+      "all available algorithm/import/manual outlier flags are false or null",
+      "select one real weekly observation",
+      "drop tokenizer-out-of-domain weekly observations",
+      "drop ISO week 53",
+      "split at every non-consecutive ISO-week adjacency"
+    ],
+    "minimum_sequence_points": 5,
+    "validation_rule": "Identifier-only SHA-256 rank; min(10, max(2, floor(20% of usable birds))), while leaving at least two usable training birds.",
+    "validation_rank_salt": "M9D-SOURCE-VALIDATION-20260721::",
+    "pseudonym_salt": "M9D-SOURCE-PSEUDONYM-20260721::"
+  },
+  "sources": [
+    {
+      "key": "turvul",
+      "registry_id": "MB-TURVUL-481458",
+      "scientific_name": "Cathartes aura",
+      "study_id": "481458",
+      "doi": "10.5441/001/1.f3qt46r2",
+      "citation": "Bildstein KL, Barber D, Bechard MJ, Graña Grilli M, Therrien J. 2021. Data from: Study Vultures Acopian Center USA GPS (2003-2021). Movebank Data Repository.",
+      "license_evidence": {
+        "readme": "CC0 1.0",
+        "datacite_metadata": "CC BY 4.0",
+        "conflict_resolution": "Apply the more restrictive CC BY 4.0 obligations and cite the creators/DOI; do not claim the package is uniformly CC0."
+      },
+      "raw_gps": {
+        "path": "data/Vultures Acopian Center USA GPS_2003-2021-gps.csv",
+        "bytes": 308969488,
+        "sha256": "28bd484037b8fd83697d4b901ef361342891ffa05488fb6ba6aa2c6cf9020e0d",
+        "repository_md5": "8284f634ece5fe79ba634a01dea8c992"
+      },
+      "readme": {
+        "path": "data/external/movebank/turkey_vulture_481458/README.txt",
+        "bytes": 24291,
+        "sha256": "4f4a19125369f7d70cc515cceec6823307c85be387b13f011bed918c1dd7cba9"
+      },
+      "reference_data": {
+        "path": "data/external/movebank/turkey_vulture_481458/reference-data.csv",
+        "bytes": 28159,
+        "sha256": "1b2d372f61d8d21d3be653b9fb8ccc6ade62af5edfff52af19bc530b1587c8a7"
+      },
+      "output_path": "data/derived/m9d_turvul_baleag_tokenizer_pretraining.parquet"
+    },
+    {
+      "key": "lobcur",
+      "registry_id": "MB-LOBCUR-1418296656",
+      "scientific_name": "Numenius americanus",
+      "study_id": "1418296656",
+      "doi": "10.5441/001/1.698",
+      "citation": "Boyce AJ, Kelly JF, Cimprich PM. 2026. Data from: Study Full annual cycle movements of Long-billed Curlews breeding in Montana USA (Boyce SBCI). Movebank Data Repository.",
+      "license_evidence": {
+        "readme": "CC BY-NC 4.0",
+        "datacite_metadata": "CC BY-NC 4.0",
+        "conflict_resolution": "No conflict; attribution, DOI citation, and non-commercial restriction are retained."
+      },
+      "raw_gps": {
+        "path": "data/external/movebank/long_billed_curlew_1418296656/gps.csv",
+        "bytes": 205235051,
+        "sha256": "1ff3baba48b31715d05d86c16e6a8d1b00e1af60bdef46d1bdc4827925f79d82",
+        "repository_md5": "f2d6c340f91338139e3d8765008a3e63"
+      },
+      "readme": {
+        "path": "data/external/movebank/long_billed_curlew_1418296656/README.txt",
+        "bytes": 28217,
+        "sha256": "aaaaa1d298f6a3ef571bff2cc7decf2890a6305d68bd1caab1112d706758047d"
+      },
+      "reference_data": {
+        "path": "data/external/movebank/long_billed_curlew_1418296656/reference-data.csv",
+        "bytes": 10724,
+        "sha256": "f17c194cf38b4f6872dfa14429264bbaf50d120bc4cdd95b286d158188390153"
+      },
+      "output_path": "data/derived/m9d_lobcur_baleag_tokenizer_pretraining.parquet"
+    }
+  ]
+}

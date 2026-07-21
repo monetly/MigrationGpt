@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "milestone": "M10",
+  "created_at": "2026-07-21T09:43:35.195588+00:00",
+  "status": "STOP_INSUFFICIENT_FROZEN_EXTERNAL_COHORT",
+  "frozen_protocol": {
+    "path": "configs/m10_external_confirmation_protocol.json",
+    "bytes": 9278,
+    "sha256": "515516bb6d6d4fcf101251e27c04001fe577580f5ab47c0f2a16e88c55065379"
+  },
+  "source": {
+    "study_id": "2943485",
+    "study_name": "NYSDEC Raptor Tracking",
+    "doi": "10.5441/001/1.s65q50j0",
+    "license": "CC0-1.0",
+    "repository_files": [
+      {
+        "path": "data/external/movebank/nysdec_2943485/NYSDEC Raptor Tracking-gps.csv",
+        "bytes": 15318911,
+        "md5": "2705bceff58a67837327d7fd323ef6aa",
+        "sha256": "1b8d73f8f2617547ec1846a692a1f27e57ab610c3dd3039d0d88a5c82364cf4c"
+      },
+      {
+        "path": "data/external/movebank/nysdec_2943485/NYSDEC Raptor Tracking-reference-data.csv",
+        "bytes": 17242,
+        "md5": "3a1e7f4282b3d00ea82275ea91229f57",
+        "sha256": "9399ff4f45d0caaa78498ab142aae30a0faee0f352b72c5374f5f5971cf7bd95"
+      },
+      {
+        "path": "data/external/movebank/nysdec_2943485/README.txt",
+        "bytes": 18396,
+        "md5": "7189d6d9f7e3fd6eb461d80ccbba675e",
+        "sha256": "7eb5c53084a24cde29f8fc0011809c4e51073c2a160ce42f8ab9411b75a8588e"
+      }
+    ],
+    "download_manifest": {
+      "path": "data/external/movebank/nysdec_2943485/download_manifest.json",
+      "bytes": 1410,
+      "md5": "b6c53a862099f2845b272e67268716ef",
+      "sha256": "74ad0de773482badf1397bcfcf5f0af1bd8a0335e467a2cedce96859dffd9dd8"
+    }
+  },
+  "quality": {
+    "raw_rows": 94921,
+    "duplicate_event_id_rows": 0,
+    "non_target_species_rows": 8427,
+    "target_species_rows": 86494,
+    "invisible_or_null_rows": 0,
+    "required_null_rows": 0,
+    "invalid_geodetic_rows": 0,
+    "outlier_flagged_rows": 0,
+    "accepted_event_rows": 86494,
+    "accepted_birds": 7,
+    "source_outlier_columns": [],
+    "empty_outlier_flag_set_vacuously_passed": true,
+    "weekly_rows_before_domain": 1000,
+    "tokenizer_out_of_domain_weekly_rows": 0,
+    "iso_week_53_rows_dropped": 4,
+    "eligible_birds": 7,
+    "required_minimum_eligible_birds": 8
+  },
+  "independence": {
+    "study_id_differs": true,
+    "exact_raw_individual_overlap": 0,
+    "exact_event_id_overlap": 0,
+    "exact_timestamp_coordinate_overlap": 0
+  },
+  "segment_contract": {
+    "actual_segments": 54,
+    "expected_segments": 54,
+    "invalid_within_segment_pairs": 0,
+    "passed": true
+  },
+  "artifact": null,
+  "model_scoring_started": false,
+  "raw_identifiers_serialized": false,
+  "decision": "If fewer than eight birds meet frozen eligibility, declare M10 not testable on this study and do not weaken the gate or pool a post hoc study."
+}

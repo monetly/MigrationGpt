@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-07-21",
+  "status": "PASS_CONSTRAINED_PUBLICATION_EVIDENCE",
+  "supported_claim": "For the frozen four-target-bird Bald Eagle setting, selective cross-species trajectory pretraining improves conditional fine-scale next-location log loss over the M8 tracking-free BirdFlow baseline and the locked candidate generalizes to an independent archived NYSDEC Argos cohort.",
+  "layers": {
+    "mechanism_ablation": {
+      "status": "PASS",
+      "contrast": "genuine AMEWOO order minus within-segment shuffled S2 order",
+      "development_birds": 6,
+      "mean_s2_nll_improvement": 0.05717778205871582,
+      "positive_birds": 6,
+      "bootstrap_95_ci": [0.021677049001057946, 0.10132444699605307],
+      "one_sided_exact_sign_flip_p": 0.015625,
+      "interpretation": "The benefit is not explained only by the source S2 marginal. Shared transferred representations carry more evidence than the fine-only path, while a BirdFlow-by-transfer interaction was not detected."
+    },
+    "multisource_development": {
+      "status": "SELECTED_PROSPECTIVE_CANDIDATE",
+      "selected_arm": "all_three",
+      "sources": ["American Woodcock", "Turkey Vulture", "Long-billed Curlew"],
+      "development_birds": 6,
+      "mean_s2_nll_improvement_vs_m8": 0.4116293867429097,
+      "positive_birds": 6,
+      "bootstrap_95_ci": [0.2765052080154419, 0.5620809753735859],
+      "one_sided_exact_sign_flip_p": 0.015625,
+      "size_matched_diversity_control_s2": {
+        "mean": -0.06438116629918421,
+        "positive_birds": 2,
+        "bootstrap_95_ci": [-0.15521020491917936, 0.01774563921822445]
+      },
+      "interpretation": "All-three was the frozen development winner, but the equal-size control does not support a diversity-specific causal claim; the larger-data explanation remains primary."
+    },
+    "independent_external_confirmation": {
+      "status": "PASS_INDEPENDENT_EXTERNAL_CONFIRMATION",
+      "study": "NYSDEC Raptor Tracking",
+      "study_id": "2943485",
+      "sensor": "Argos Doppler Shift",
+      "doi": "10.5441/001/1.s65q50j0",
+      "eligible_birds": 53,
+      "scorable_transitions": 4471,
+      "mean_s2_nll_improvement": 0.2814542158594671,
+      "positive_birds": 36,
+      "bootstrap_95_ci": [0.14620232937470926, 0.43433268189430235],
+      "one_sided_exact_binomial_sign_p": 0.006330167901207107,
+      "mean_s1_nll_improvement": 1.7443925317728293,
+      "mean_joint_nll_improvement": 2.0258467476322966,
+      "mean_s2_top1_change": 0.01750046978089607,
+      "mean_s2_ece_change_candidate_minus_comparator": 0.04628209191251476,
+      "all_frozen_confirmation_checks_passed": true,
+      "calibration_caveat": "S2 ECE increased by 0.0463, so discrimination/log-loss improved while calibration worsened on this sensor-shift cohort."
+    }
+  },
+  "transparent_stops_and_amendments": {
+    "m10_gps": {
+      "status": "STOP_INSUFFICIENT_FROZEN_EXTERNAL_COHORT",
+      "eligible_birds": 7,
+      "required_birds": 8,
+      "model_scoring_started": false
+    },
+    "m10b_statistical_amendment": {
+      "status": "FROZEN_BLINDED_BEFORE_RESULT_DISCLOSURE",
+      "reason": "2^53 exhaustive mean sign flips were computationally infeasible.",
+      "replacement": "Exact paired one-sided binomial sign test",
+      "result_artifact_existed_at_amendment": false
+    }
+  },
+  "claim_boundaries": [
+    "This is an internally prospectively locked analysis, not a publicly registered trial.",
+    "The external cohort is archived historical data, so the result is not future-time prospective validation.",
+    "The independent confirmation is one study and one Argos sensor cohort.",
+    "The result supports the selected multisource recipe, not a causal claim that species diversity itself caused the gain.",
+    "External S2 calibration worsened even though NLL and top-1 accuracy improved.",
+    "The source and target evidence is North America-focused and should not be generalized globally without another cohort."
+  ],
+  "publication_readiness": {
+    "results_section_supported": true,
+    "defensible_manuscript_claim_supported": true,
+    "top_tier_or_broad_ecological_generalization_supported": false,
+    "remaining_before_submission": [
+      "Run a clean-environment replay or independent code audit of the frozen reports.",
+      "Prepare manuscript figures and a model/data flow diagram from the locked artifacts.",
+      "Include the exact eBird Status and Trends citation, DOI, required disclaimer and product terms.",
+      "Cite the NYSDEC Movebank dataset and related publications; contact the data creators as recommended by the repository README.",
+      "Describe the blinded statistical amendment and the unscored seven-bird GPS feasibility stop in Methods or Supplement.",
+      "Archive code, configuration, hashes and permissible derived artifacts without redistributing restricted eBird products."
+    ]
+  },
+  "inputs": [
+    {
+      "path": "docs/research/M9C_MECHANISM_ABLATION.json",
+      "status": "PASS_MECHANISM_ABLATION"
+    },
+    {
+      "path": "docs/research/M9D_MULTISOURCE_DEVELOPMENT.json",
+      "status": "SELECTED_PROSPECTIVE_CANDIDATE"
+    },
+    {
+      "path": "docs/research/M10_EXTERNAL_COHORT_AUDIT.json",
+      "status": "STOP_INSUFFICIENT_FROZEN_EXTERNAL_COHORT"
+    },
+    {
+      "path": "docs/research/M10B_EXTERNAL_COHORT_AUDIT.json",
+      "status": "PASS_FROZEN_EXTERNAL_COHORT"
+    },
+    {
+      "path": "docs/research/M10B_BLINDED_STATISTICAL_AMENDMENT.json",
+      "status": "FROZEN_BLINDED_BEFORE_RESULT_DISCLOSURE"
+    },
+    {
+      "path": "docs/research/M10B_EXTERNAL_CONFIRMATION.json",
+      "status": "PASS_INDEPENDENT_EXTERNAL_CONFIRMATION"
+    }
+  ]
+}

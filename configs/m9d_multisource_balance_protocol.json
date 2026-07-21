@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "milestone": "M9d-source-balance",
+  "frozen_at": "2026-07-21T09:12:00Z",
+  "status": "FROZEN_AFTER_SOURCE_ONLY_FEASIBILITY_AMENDMENT_BEFORE_TARGET_SCORE",
+  "amendment": {
+    "amended_at": "2026-07-21T09:15:00Z",
+    "target_scores_seen": false,
+    "reason": "Whole-segment selection could produce at most 69, not exactly 70, Long-billed Curlew training windows under the frozen hash order.",
+    "change": "Lower the standard training-window cap uniformly for every species from 70 to 69; all other rules remain unchanged."
+  },
+  "selection_uses_target_scores": false,
+  "external_target_data_forbidden": true,
+  "segment_rank_salt": "M9D-BALANCED-SEGMENTS-20260721::",
+  "standard_per_species_caps": {
+    "training_windows": 69,
+    "validation_windows": 16
+  },
+  "size_matched_per_species_caps": {
+    "training_windows": 23,
+    "validation_windows": 5
+  },
+  "selection_rule": "Rank positive-window trajectory segments by SHA-256 of salt, species key, role, and segment ID; admit a whole segment only when cumulative windows do not exceed its frozen cap; require the exact cap.",
+  "inputs": {
+    "source_admission_audit": {
+      "path": "docs/research/M9D_SOURCE_ADMISSION_AUDIT.json",
+      "bytes": 5472,
+      "sha256": "737ecfe590956d416a030cab6891f3101cee973bf78a32d42454486125870ae7"
+    },
+    "amewoo": {
+      "path": "data/derived/m9b_amewoo_baleag_tokenizer_pretraining.parquet",
+      "bytes": 44437,
+      "sha256": "bb1f48d179bdf0ccc024b10426e7048ba444544d3407c02142c39d4909cd960d"
+    },
+    "turvul": {
+      "path": "data/derived/m9d_turvul_baleag_tokenizer_pretraining.parquet",
+      "bytes": 126534,
+      "sha256": "a44e4327647b78094ed4958d1623e961d487d9bea0d00ba87ac2d8202dbf857d"
+    },
+    "lobcur": {
+      "path": "data/derived/m9d_lobcur_baleag_tokenizer_pretraining.parquet",
+      "bytes": 59321,
+      "sha256": "e8d0ed4d8f5f0c7df40e25171d1e05250ce31d093dacadb023bc40a4d8cd60a8"
+    }
+  },
+  "arms": {
+    "single_amewoo": ["amewoo"],
+    "single_turvul": ["turvul"],
+    "single_lobcur": ["lobcur"],
+    "leave_out_amewoo": ["turvul", "lobcur"],
+    "leave_out_turvul": ["amewoo", "lobcur"],
+    "leave_out_lobcur": ["amewoo", "turvul"],
+    "all_three": ["amewoo", "turvul", "lobcur"],
+    "all_three_size_matched": ["amewoo", "turvul", "lobcur"]
+  },
+  "output_directory": "data/derived/m9d_balanced_sources"
+}

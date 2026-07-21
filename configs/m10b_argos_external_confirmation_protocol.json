@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "milestone": "M10b",
+  "status": "FROZEN_BEFORE_EXTERNAL_EVENT_DOWNLOAD",
+  "frozen_at": "2026-07-21T09:44:18Z",
+  "scope": "second_prospectively_locked_independent_study_sensor_confirmation",
+  "interpretation": "Prospective with respect to first access to the Argos event payload, not prospective in calendar time. M10 GPS stopped at its frozen eligibility gate before any model score; M10b changes only the previously unopened repository sensor bitstream and is a new protocol.",
+  "development_selection": {
+    "required_selected_arm": "all_three",
+    "candidate_label": "m9d_all_three",
+    "comparator_label": "m8_tracking_free_birdflow",
+    "budget_birds": 4,
+    "training_seeds": [42, 43, 44, 45, 46],
+    "candidate_stage_template": "results/m9d_multisource_pretraining/seed_{seed}/all_three/target_finetune/stage_2",
+    "comparator_stage_template": "results/m8_bald_eagle_token_experiment/budget_4/seed_{seed}/tracking_free_birdflow/stage_2"
+  },
+  "prior_external_attempt": {
+    "protocol": {
+      "path": "configs/m10_external_confirmation_protocol.json",
+      "bytes": 9278,
+      "sha256": "515516bb6d6d4fcf101251e27c04001fe577580f5ab47c0f2a16e88c55065379"
+    },
+    "cohort_audit": {
+      "path": "docs/research/M10_EXTERNAL_COHORT_AUDIT.json",
+      "bytes": 2756,
+      "sha256": "8221aa51eb61d6ff2320b79b68a1b3a9773e5ef61a99b1bd5cf5d8758b228433"
+    },
+    "status": "STOP_INSUFFICIENT_FROZEN_EXTERNAL_COHORT",
+    "eligible_birds": 7,
+    "required_birds": 8,
+    "model_scoring_started": false,
+    "adaptation_basis": "Source feasibility only; no candidate or comparator prediction was computed on M10 GPS."
+  },
+  "external_source": {
+    "selection_basis": "The Argos bitstream was selected from official repository metadata after M10 GPS failed only its sample-size gate. The Argos event payload did not exist locally and was not requested before this M10b freeze.",
+    "study_id": "2943485",
+    "study_name": "NYSDEC Raptor Tracking",
+    "scientific_name": "Haliaeetus leucocephalus",
+    "species_code": "baleag",
+    "sensor": "Argos Doppler Shift",
+    "repository_doi": "10.5441/001/1.s65q50j0",
+    "repository_handle": "https://www.datarepository.movebank.org/handle/10255/move.817",
+    "repository_item_uuid": "94676483-537e-4bc0-bf64-f1a0825cad6e",
+    "license": "CC0-1.0",
+    "citation": "Nye P, Hewitt G, Swenson T (2018) Data from: New York State bald eagle report 2010. Movebank Data Repository. doi:10.5441/001/1.s65q50j0",
+    "metadata_observed_utc": "2026-07-21",
+    "event_bitstream_key": "argos",
+    "study_metadata": {
+      "total_individuals": 78,
+      "exact_bald_eagle_reference_rows": 55,
+      "total_deployed_locations": 199556,
+      "m8_raw_individual_identifier_overlap": 0
+    },
+    "bitstreams": {
+      "argos": {
+        "uuid": "8cef71ae-056f-4591-9b65-f111cac36a60",
+        "filename": "NYSDEC Raptor Tracking-argos.csv",
+        "output_path": "data/external/movebank/nysdec_2943485_argos/NYSDEC Raptor Tracking-argos.csv",
+        "bytes": 37281250,
+        "md5": "94e428963e7b85fbf74ebf7448794f92"
+      },
+      "reference": {
+        "uuid": "46f02f4c-5be6-46d9-8cce-35855ffbb83f",
+        "filename": "NYSDEC Raptor Tracking-reference-data.csv",
+        "output_path": "data/external/movebank/nysdec_2943485_argos/NYSDEC Raptor Tracking-reference-data.csv",
+        "bytes": 17242,
+        "md5": "3a1e7f4282b3d00ea82275ea91229f57"
+      },
+      "readme": {
+        "uuid": "6215f3f0-01e2-4cb7-aa8d-811ff7d9a6cf",
+        "filename": "README.txt",
+        "output_path": "data/external/movebank/nysdec_2943485_argos/README.txt",
+        "bytes": 18396,
+        "md5": "7189d6d9f7e3fd6eb461d80ccbba675e"
+      }
+    }
+  },
+  "independence_firewall": {
+    "forbidden_m8_study_id": "430263960",
+    "forbidden_m8_external_event_path": "data/external/movebank/bald_eagle_430263960_full/events.csv",
+    "candidate_selection_may_read_external_events": false,
+    "temperature_calibration_may_read_external_events": false,
+    "model_fitting_may_read_external_events": false,
+    "models_may_be_changed_after_external_download": false,
+    "external_temperature_refit_forbidden": true,
+    "external_bird_exclusion_after_scoring_forbidden": true,
+    "required_exact_raw_individual_overlap": 0,
+    "required_exact_event_id_overlap": 0,
+    "required_exact_timestamp_coordinate_overlap": 0
+  },
+  "frozen_inputs": {
+    "birdflow_prior": {
+      "path": "data/derived/m8_bald_eagle_birdflow_s1_prior.npz",
+      "bytes": 564759,
+      "sha256": "9eeee33015181cb0515e839c0d8690640b381b06626ce035aee086e6a44807b2"
+    },
+    "tokenizer_config": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    "tokenizer_weights": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  },
+  "calibration": {
+    "role": "Reuse the M10 development-only temperatures because candidate, comparator, seeds and exactly-once evaluation chunking are unchanged.",
+    "external_data_forbidden": true,
+    "evaluation_sequence_length": 64,
+    "evaluation_chunking": "Partition each consecutive-week segment into non-overlapping transition chunks of at most 64 transitions; every transition target is scored exactly once.",
+    "artifact": {
+      "path": "docs/research/M10_CALIBRATION_FREEZE.json",
+      "bytes": 19654,
+      "sha256": "b6b05172732866e8f5fa1baefff55f2682cd065ddaf7fe62990d4251cfb36a0c"
+    }
+  },
+  "cohort": {
+    "required_columns": [
+      "event-id",
+      "visible",
+      "timestamp",
+      "location-long",
+      "location-lat",
+      "individual-taxon-canonical-name",
+      "individual-local-identifier"
+    ],
+    "event_filters": [
+      "exact scientific-name match",
+      "visible is true",
+      "non-null required timestamp, coordinate, identifier and event ID",
+      "valid WGS84 longitude and latitude",
+      "every available canonical outlier flag is false or null"
+    ],
+    "duplicate_event_id_policy": "hard_fail_before_filtering",
+    "weekly_selection": "One real observation per individual and ISO week, nearest Thursday 12:00; ties use earlier timestamp then original row order.",
+    "interpolation": false,
+    "tokenizer_out_of_domain_policy": "drop_and_report_before_eligibility",
+    "iso_week_53_policy": "drop_and_resegment_before_eligibility",
+    "sequence_segmentation": "Split at every non-consecutive ISO-week adjacency; scoring chunks never cross segments.",
+    "minimum_unique_weekly_observations_per_bird": 10,
+    "minimum_consecutive_points_in_one_segment": 5,
+    "minimum_eligible_birds": 8,
+    "include_all_eligible_birds": true,
+    "pseudonym_rule": "m10- plus the first 16 hex digits of SHA-256('2943485::' plus the raw individual identifier).",
+    "output_path": "data/derived/m10b_nysdec_bald_eagle_argos_external_tokens.parquet",
+    "audit_path": "docs/research/M10B_EXTERNAL_COHORT_AUDIT.json"
+  },
+  "evaluation": {
+    "unit": "bird",
+    "seed_handling": "Compute metrics for every frozen technical seed, then average the paired candidate-comparator effect within bird before inference.",
+    "transition_weighting": "Every eligible transition is scored once within a bird; metrics are transition-weighted within bird and birds receive equal weight in inference.",
+    "primary_endpoint": "S2 conditional next-token NLL improvement, comparator minus candidate; positive favors the candidate.",
+    "secondary_endpoints": [
+      "S1 next-token NLL improvement",
+      "joint S1+S2 NLL improvement",
+      "S2 top-1 accuracy change",
+      "S2 ECE change"
+    ],
+    "multiplicity": "One frozen candidate, one comparator and one primary endpoint; no multiplicity adjustment is required. Secondary endpoints are guardrails or descriptive.",
+    "inference": {
+      "bootstrap_replicates": 10000,
+      "bootstrap_seed": 20260722,
+      "bootstrap_unit": "bird",
+      "confidence_interval": 0.95,
+      "exact_test": "exhaustive paired bird-level sign-flip",
+      "alternative": "candidate S2 NLL is lower than comparator",
+      "alpha": 0.05
+    },
+    "confirmation_gate": {
+      "mean_s2_nll_improvement_must_be_positive": true,
+      "s2_bootstrap_95_ci_lower_must_be_positive": true,
+      "s2_exact_one_sided_sign_flip_p_max": 0.05,
+      "minimum_positive_s2_bird_fraction": 0.6,
+      "mean_s1_nll_improvement_floor": -0.01,
+      "mean_joint_nll_improvement_must_be_positive": true,
+      "mean_s2_top1_change_floor": 0.0
+    },
+    "output_path": "docs/research/M10B_EXTERNAL_CONFIRMATION.json"
+  },
+  "decision_policy": {
+    "pass": "Supports an independent external confirmation claim for the locked M9d candidate, subject to archived-cohort, single-study and sensor limitations.",
+    "fail": "Report the prospective failure without model, cohort, calibration, endpoint or threshold changes. Any subsequent model is a new development cycle requiring another untouched external cohort.",
+    "insufficient_cohort": "If fewer than eight birds meet frozen eligibility, declare M10b not testable and stop without changing the gate."
+  }
+}

@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "milestone": "M9d-source-balance",
+  "created_at": "2026-07-21T09:11:49.043064+00:00",
+  "status": "PASS_EXACT_SPECIES_WINDOW_BALANCE",
+  "target_scores_opened": false,
+  "external_target_data_opened": false,
+  "protocol": {
+    "path": "configs/m9d_multisource_balance_protocol.json",
+    "bytes": 2385,
+    "sha256": "cebbc3e3980c7cd8959dc933a7470e8b1df3788f2f6943b0935d16a10c5887c7"
+  },
+  "arms": [
+    {
+      "arm": "single_amewoo",
+      "source_species": [
+        "amewoo"
+      ],
+      "selection": [
+        {
+          "source": "amewoo",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 65,
+          "selected_birds": 39,
+          "segment_set_digest": "fcba22164292826ca6cf072da21dd8d3b284282c7d0776fba6775a4e02e812a3"
+        },
+        {
+          "source": "amewoo",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 8,
+          "segment_set_digest": "6feca27b6835d07251ae987f9884d7922f990520d1f271009e8862b5a7765b86"
+        }
+      ],
+      "profile": {
+        "rows": 1248,
+        "birds": 47,
+        "segments": 80,
+        "training_windows": 69,
+        "validation_windows": 16,
+        "total_windows": 85,
+        "unique_s1": 18,
+        "unique_s2": 166,
+        "unique_joint": 297
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/single_amewoo.parquet",
+        "bytes": 32851,
+        "sha256": "6dd3da04d55cf3655319cc7d15258416ac72c96dbec4d9db32c1199845fcd3aa"
+      }
+    },
+    {
+      "arm": "single_turvul",
+      "source_species": [
+        "turvul"
+      ],
+      "selection": [
+        {
+          "source": "turvul",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 52,
+          "selected_birds": 30,
+          "segment_set_digest": "dc648dcfaa1ae20b5158fd77cea453cc556fa2ec9f6dd39e62bfa4d1eb1972e4"
+        },
+        {
+          "source": "turvul",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 6,
+          "segment_set_digest": "c728aaef06e4ca16b7bbd0a786a622b38d48ef1a2165d97f9864b20e7d795d31"
+        }
+      ],
+      "profile": {
+        "rows": 1946,
+        "birds": 36,
+        "segments": 67,
+        "training_windows": 69,
+        "validation_windows": 16,
+        "total_windows": 85,
+        "unique_s1": 28,
+        "unique_s2": 170,
+        "unique_joint": 290
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/single_turvul.parquet",
+        "bytes": 48526,
+        "sha256": "b368779ff095b995e4ab2bc5610a1c4c22086965413c5a58d087299bc0777e11"
+      }
+    },
+    {
+      "arm": "single_lobcur",
+      "source_species": [
+        "lobcur"
+      ],
+      "selection": [
+        {
+          "source": "lobcur",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 42,
+          "selected_birds": 24,
+          "segment_set_digest": "2c8df7bc291572b673ad99214d13c33eaba4a1703d87989eda5a55e9bf267e7d"
+        },
+        {
+          "source": "lobcur",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 6,
+          "selected_birds": 5,
+          "segment_set_digest": "d68f61eb3f413e698c0ad00bd7fe763a3b3873b18ddc09c5a2e5d3a4378c2751"
+        }
+      ],
+      "profile": {
+        "rows": 2031,
+        "birds": 29,
+        "segments": 48,
+        "training_windows": 69,
+        "validation_windows": 16,
+        "total_windows": 85,
+        "unique_s1": 10,
+        "unique_s2": 101,
+        "unique_joint": 162
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/single_lobcur.parquet",
+        "bytes": 56386,
+        "sha256": "fa6796d332e0f139d98c2779ab26ff2a352d1a3a03f6e3c25504fc50ef5a6c94"
+      }
+    },
+    {
+      "arm": "leave_out_amewoo",
+      "source_species": [
+        "turvul",
+        "lobcur"
+      ],
+      "selection": [
+        {
+          "source": "turvul",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 52,
+          "selected_birds": 30,
+          "segment_set_digest": "dc648dcfaa1ae20b5158fd77cea453cc556fa2ec9f6dd39e62bfa4d1eb1972e4"
+        },
+        {
+          "source": "turvul",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 6,
+          "segment_set_digest": "c728aaef06e4ca16b7bbd0a786a622b38d48ef1a2165d97f9864b20e7d795d31"
+        },
+        {
+          "source": "lobcur",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 42,
+          "selected_birds": 24,
+          "segment_set_digest": "2c8df7bc291572b673ad99214d13c33eaba4a1703d87989eda5a55e9bf267e7d"
+        },
+        {
+          "source": "lobcur",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 6,
+          "selected_birds": 5,
+          "segment_set_digest": "d68f61eb3f413e698c0ad00bd7fe763a3b3873b18ddc09c5a2e5d3a4378c2751"
+        }
+      ],
+      "profile": {
+        "rows": 3977,
+        "birds": 65,
+        "segments": 115,
+        "training_windows": 138,
+        "validation_windows": 32,
+        "total_windows": 170,
+        "unique_s1": 28,
+        "unique_s2": 187,
+        "unique_joint": 451
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/leave_out_amewoo.parquet",
+        "bytes": 95851,
+        "sha256": "ae7fbc99becbe2ac4c7110b9195e168662c59a0938c97b7702f0f4ba3135fc75"
+      }
+    },
+    {
+      "arm": "leave_out_turvul",
+      "source_species": [
+        "amewoo",
+        "lobcur"
+      ],
+      "selection": [
+        {
+          "source": "amewoo",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 65,
+          "selected_birds": 39,
+          "segment_set_digest": "fcba22164292826ca6cf072da21dd8d3b284282c7d0776fba6775a4e02e812a3"
+        },
+        {
+          "source": "amewoo",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 8,
+          "segment_set_digest": "6feca27b6835d07251ae987f9884d7922f990520d1f271009e8862b5a7765b86"
+        },
+        {
+          "source": "lobcur",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 42,
+          "selected_birds": 24,
+          "segment_set_digest": "2c8df7bc291572b673ad99214d13c33eaba4a1703d87989eda5a55e9bf267e7d"
+        },
+        {
+          "source": "lobcur",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 6,
+          "selected_birds": 5,
+          "segment_set_digest": "d68f61eb3f413e698c0ad00bd7fe763a3b3873b18ddc09c5a2e5d3a4378c2751"
+        }
+      ],
+      "profile": {
+        "rows": 3279,
+        "birds": 76,
+        "segments": 128,
+        "training_windows": 138,
+        "validation_windows": 32,
+        "total_windows": 170,
+        "unique_s1": 21,
+        "unique_s2": 220,
+        "unique_joint": 459
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/leave_out_turvul.parquet",
+        "bytes": 89140,
+        "sha256": "2220717f643b5d0b34ca2d711289278176319ee63fea40340f637fa6b1a7f3f8"
+      }
+    },
+    {
+      "arm": "leave_out_lobcur",
+      "source_species": [
+        "amewoo",
+        "turvul"
+      ],
+      "selection": [
+        {
+          "source": "amewoo",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 65,
+          "selected_birds": 39,
+          "segment_set_digest": "fcba22164292826ca6cf072da21dd8d3b284282c7d0776fba6775a4e02e812a3"
+        },
+        {
+          "source": "amewoo",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 8,
+          "segment_set_digest": "6feca27b6835d07251ae987f9884d7922f990520d1f271009e8862b5a7765b86"
+        },
+        {
+          "source": "turvul",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 52,
+          "selected_birds": 30,
+          "segment_set_digest": "dc648dcfaa1ae20b5158fd77cea453cc556fa2ec9f6dd39e62bfa4d1eb1972e4"
+        },
+        {
+          "source": "turvul",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 6,
+          "segment_set_digest": "c728aaef06e4ca16b7bbd0a786a622b38d48ef1a2165d97f9864b20e7d795d31"
+        }
+      ],
+      "profile": {
+        "rows": 3194,
+        "birds": 83,
+        "segments": 147,
+        "training_windows": 138,
+        "validation_windows": 32,
+        "total_windows": 170,
+        "unique_s1": 33,
+        "unique_s2": 236,
+        "unique_joint": 579
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/leave_out_lobcur.parquet",
+        "bytes": 75058,
+        "sha256": "eb77495cbcca53571765129d1d55c9d91a7b085ee82e5158accc65b5964ca104"
+      }
+    },
+    {
+      "arm": "all_three",
+      "source_species": [
+        "amewoo",
+        "turvul",
+        "lobcur"
+      ],
+      "selection": [
+        {
+          "source": "amewoo",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 65,
+          "selected_birds": 39,
+          "segment_set_digest": "fcba22164292826ca6cf072da21dd8d3b284282c7d0776fba6775a4e02e812a3"
+        },
+        {
+          "source": "amewoo",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 8,
+          "segment_set_digest": "6feca27b6835d07251ae987f9884d7922f990520d1f271009e8862b5a7765b86"
+        },
+        {
+          "source": "turvul",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 52,
+          "selected_birds": 30,
+          "segment_set_digest": "dc648dcfaa1ae20b5158fd77cea453cc556fa2ec9f6dd39e62bfa4d1eb1972e4"
+        },
+        {
+          "source": "turvul",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 15,
+          "selected_birds": 6,
+          "segment_set_digest": "c728aaef06e4ca16b7bbd0a786a622b38d48ef1a2165d97f9864b20e7d795d31"
+        },
+        {
+          "source": "lobcur",
+          "role": "training",
+          "window_cap": 69,
+          "observed_windows": 69,
+          "selected_segments": 42,
+          "selected_birds": 24,
+          "segment_set_digest": "2c8df7bc291572b673ad99214d13c33eaba4a1703d87989eda5a55e9bf267e7d"
+        },
+        {
+          "source": "lobcur",
+          "role": "validation",
+          "window_cap": 16,
+          "observed_windows": 16,
+          "selected_segments": 6,
+          "selected_birds": 5,
+          "segment_set_digest": "d68f61eb3f413e698c0ad00bd7fe763a3b3873b18ddc09c5a2e5d3a4378c2751"
+        }
+      ],
+      "profile": {
+        "rows": 5225,
+        "birds": 112,
+        "segments": 195,
+        "training_windows": 207,
+        "validation_windows": 48,
+        "total_windows": 255,
+        "unique_s1": 33,
+        "unique_s2": 248,
+        "unique_joint": 740
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/all_three.parquet",
+        "bytes": 127337,
+        "sha256": "91d49ec09eded43c4f8f9235fd4c5d4576c6689765a0a475ba2f3ac7afc01662"
+      }
+    },
+    {
+      "arm": "all_three_size_matched",
+      "source_species": [
+        "amewoo",
+        "turvul",
+        "lobcur"
+      ],
+      "selection": [
+        {
+          "source": "amewoo",
+          "role": "training",
+          "window_cap": 23,
+          "observed_windows": 23,
+          "selected_segments": 22,
+          "selected_birds": 18,
+          "segment_set_digest": "c95d5ecbee04a41c476e76f96175037836d65a7fea3ffe7f288906338574ce1e"
+        },
+        {
+          "source": "amewoo",
+          "role": "validation",
+          "window_cap": 5,
+          "observed_windows": 5,
+          "selected_segments": 5,
+          "selected_birds": 3,
+          "segment_set_digest": "f97ade2c640fc77804387f73d90be6e0af8e7e86ceaed592fdd833251d2f9c89"
+        },
+        {
+          "source": "turvul",
+          "role": "training",
+          "window_cap": 23,
+          "observed_windows": 23,
+          "selected_segments": 20,
+          "selected_birds": 16,
+          "segment_set_digest": "755a09731fb6633d0247a842430122fe5f014c7669b8d26581d6fa4cc1c14412"
+        },
+        {
+          "source": "turvul",
+          "role": "validation",
+          "window_cap": 5,
+          "observed_windows": 5,
+          "selected_segments": 5,
+          "selected_birds": 5,
+          "segment_set_digest": "648efd4dc8769257e69a3eec56c91131faf6cfdd3852544ae6d7dd50c9a04b31"
+        },
+        {
+          "source": "lobcur",
+          "role": "training",
+          "window_cap": 23,
+          "observed_windows": 23,
+          "selected_segments": 15,
+          "selected_birds": 14,
+          "segment_set_digest": "f8b261a0a2323497ceb7d2db2889a4b4d3b4eba24d437856d467a7f2b616a03a"
+        },
+        {
+          "source": "lobcur",
+          "role": "validation",
+          "window_cap": 5,
+          "observed_windows": 5,
+          "selected_segments": 2,
+          "selected_birds": 2,
+          "segment_set_digest": "baca838052c8ca4714253611672f0af045075c68f8e4d4479cfd53d394b8bde8"
+        }
+      ],
+      "profile": {
+        "rows": 1546,
+        "birds": 58,
+        "segments": 69,
+        "training_windows": 69,
+        "validation_windows": 15,
+        "total_windows": 84,
+        "unique_s1": 25,
+        "unique_s2": 179,
+        "unique_joint": 308
+      },
+      "artifact": {
+        "path": "data/derived/m9d_balanced_sources/all_three_size_matched.parquet",
+        "bytes": 44272,
+        "sha256": "69eef044bf8a505cdf2ee6bd796b9e30e1ede0928e6dec8bf4b096c45241c1bc"
+      }
+    }
+  ]
+}

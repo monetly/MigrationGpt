@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "milestone": "M10b",
+  "created_at": "2026-07-21T10:08:33Z",
+  "status": "FROZEN_BLINDED_BEFORE_RESULT_DISCLOSURE",
+  "reason": "The frozen exhaustive paired sign-flip test of the mean requires 2^53 enumerations for the eligible cohort and is computationally infeasible. The first scoring run was interrupted inside that enumeration before a result artifact was written or any effect estimate was displayed.",
+  "frozen_protocol": {
+    "path": "configs/m10b_argos_external_confirmation_protocol.json",
+    "bytes": 9379,
+    "sha256": "e0f492878a7fd283682aa8de83c69b7879290d66efb5b8461954acbf975f9fff"
+  },
+  "frozen_cohort_audit": {
+    "path": "docs/research/M10B_EXTERNAL_COHORT_AUDIT.json",
+    "bytes": 2963,
+    "sha256": "5e38a425f02cf4308d26ac3dd2b296c635591d34e1c017d56ae91eaa7eaec2d1"
+  },
+  "result_disclosure_state": {
+    "expected_result_path": "docs/research/M10B_EXTERNAL_CONFIRMATION.json",
+    "artifact_existed_at_amendment": false,
+    "effect_values_displayed_or_inspected": false,
+    "model_metric_records_serialized": false,
+    "failure_location": "First endpoint's exhaustive 2^53 sign-flip enumeration"
+  },
+  "single_permitted_change": {
+    "from": "Exhaustive paired bird-level sign-flip test of the mean effect",
+    "to": "Exact one-sided paired bird-level binomial sign test; zero effects are ties and are excluded from the binomial denominator",
+    "rationale": "The replacement remains exact, paired, bird-level, distribution-free and tests whether positive bird effects occur more often than chance without exponential enumeration of continuous magnitudes."
+  },
+  "unchanged": [
+    "external cohort and all 53 included birds",
+    "all event filtering and tokenization",
+    "candidate and comparator checkpoints",
+    "five technical seeds",
+    "development-only temperatures",
+    "bird-equal primary S2 NLL effect",
+    "10,000-replicate bird bootstrap confidence interval",
+    "one-sided alpha 0.05",
+    "minimum 60 percent positive birds",
+    "S1, joint NLL and S2 top-1 guardrails"
+  ],
+  "decision_rule": "Use the exact one-sided binomial sign-test p-value in the existing <=0.05 slot; every other frozen confirmation check remains unchanged."
+}

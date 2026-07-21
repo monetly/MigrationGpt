@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "milestone": "M10",
+  "created_at": "2026-07-21T09:37:10Z",
+  "status": "PASS_FROZEN_BEFORE_EXTERNAL_EVENT_DOWNLOAD",
+  "frozen_protocol": {
+    "path": "configs/m10_external_confirmation_protocol.json",
+    "bytes": 9278,
+    "sha256": "515516bb6d6d4fcf101251e27c04001fe577580f5ab47c0f2a16e88c55065379"
+  },
+  "external_event_payload": {
+    "path": "data/external/movebank/nysdec_2943485/NYSDEC Raptor Tracking-gps.csv",
+    "existed_at_freeze": false,
+    "opened_before_freeze": false
+  },
+  "metadata_only_selection_evidence": {
+    "movebank_study_id": "2943485",
+    "study_name": "NYSDEC Raptor Tracking",
+    "repository_doi": "10.5441/001/1.s65q50j0",
+    "repository_handle": "https://www.datarepository.movebank.org/handle/10255/move.817",
+    "license": "CC0-1.0",
+    "study_individuals": 78,
+    "exact_bald_eagle_reference_rows": 55,
+    "gps_bitstream_bytes": 15318911,
+    "gps_bitstream_official_md5": "2705bceff58a67837327d7fd323ef6aa",
+    "reference_bitstream_official_md5": "3a1e7f4282b3d00ea82275ea91229f57",
+    "readme_bitstream_official_md5": "7189d6d9f7e3fd6eb461d80ccbba675e",
+    "m8_raw_individual_identifier_overlap": 0,
+    "event_coordinates_or_event_timestamps_inspected": false
+  },
+  "locked_analysis": {
+    "candidate": "m9d_all_three",
+    "comparator": "m8_tracking_free_birdflow",
+    "training_seeds": [42, 43, 44, 45, 46],
+    "primary_endpoint": "bird-equal S2 conditional NLL improvement",
+    "minimum_eligible_birds": 8,
+    "calibration_artifact": {
+      "path": "docs/research/M10_CALIBRATION_FREEZE.json",
+      "bytes": 19654,
+      "sha256": "b6b05172732866e8f5fa1baefff55f2682cd065ddaf7fe62990d4251cfb36a0c"
+    },
+    "external_temperature_refit_forbidden": true,
+    "post_download_model_or_cohort_changes_forbidden": true
+  },
+  "checks": {
+    "development_candidate_selected_before_external_access": true,
+    "candidate_and_comparator_checkpoints_hashed": true,
+    "temperatures_fit_on_development_only": true,
+    "external_event_payload_absent": true,
+    "external_study_differs_from_m8": true,
+    "raw_individual_identifiers_do_not_overlap_m8": true,
+    "single_primary_endpoint_and_inference_rule_locked": true,
+    "insufficient_cohort_policy_locked": true
+  }
+}

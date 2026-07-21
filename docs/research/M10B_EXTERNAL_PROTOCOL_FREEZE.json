@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "milestone": "M10b",
+  "created_at": "2026-07-21T09:44:18Z",
+  "status": "PASS_FROZEN_BEFORE_ARGOS_EVENT_DOWNLOAD",
+  "frozen_protocol": {
+    "path": "configs/m10b_argos_external_confirmation_protocol.json",
+    "bytes": 9379,
+    "sha256": "e0f492878a7fd283682aa8de83c69b7879290d66efb5b8461954acbf975f9fff"
+  },
+  "external_event_payload": {
+    "path": "data/external/movebank/nysdec_2943485_argos/NYSDEC Raptor Tracking-argos.csv",
+    "bytes_expected": 37281250,
+    "official_md5": "94e428963e7b85fbf74ebf7448794f92",
+    "existed_at_freeze": false,
+    "opened_before_freeze": false
+  },
+  "adaptation_audit": {
+    "prior_attempt": "M10 GPS",
+    "prior_status": "STOP_INSUFFICIENT_FROZEN_EXTERNAL_COHORT",
+    "prior_eligible_birds": 7,
+    "prior_required_birds": 8,
+    "prior_model_scoring_started": false,
+    "changed_component": "Unopened official repository sensor bitstream only",
+    "unchanged_components": [
+      "candidate",
+      "comparator",
+      "five technical seeds",
+      "development-only temperatures",
+      "event filters",
+      "weekly selection",
+      "whole-bird eligibility",
+      "minimum eight birds",
+      "primary endpoint",
+      "inferential test",
+      "confirmation guardrails"
+    ]
+  },
+  "checks": {
+    "adaptation_used_no_model_scores": true,
+    "argos_event_payload_absent": true,
+    "candidate_and_comparator_unchanged": true,
+    "development_only_calibration_unchanged": true,
+    "cohort_and_statistical_gates_unchanged": true,
+    "external_study_differs_from_m8": true,
+    "raw_individual_identifiers_do_not_overlap_m8": true
+  }
+}

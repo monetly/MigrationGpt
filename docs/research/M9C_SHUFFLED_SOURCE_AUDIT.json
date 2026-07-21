@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "milestone": "M9c",
+  "created_at": "2026-07-21T09:00:53.452873+00:00",
+  "status": "PASS_SHUFFLED_NEGATIVE_CONTROL_CONTRACT",
+  "transformation": "Independently permute spatial_fine_id within each trajectory-segment-id using a SHA-256-derived deterministic seed; preserve row order, S1, species, roles, coordinates, and the exact within-segment S2 marginal.",
+  "audit": {
+    "rows": 1821,
+    "segments": 234,
+    "changed_s2_rows": 965,
+    "changed_fraction": 0.5299286106534871,
+    "global_s2_marginal_preserved": true,
+    "within_segment_s2_marginal_preserved": true,
+    "all_non_s2_columns_exact": true
+  },
+  "input": {
+    "path": "data/derived/m9b_amewoo_baleag_tokenizer_pretraining.parquet",
+    "bytes": 44437,
+    "sha256": "bb1f48d179bdf0ccc024b10426e7048ba444544d3407c02142c39d4909cd960d"
+  },
+  "artifact": {
+    "path": "data/derived/m9c_amewoo_s2_within_segment_shuffled.parquet",
+    "bytes": 44770,
+    "sha256": "918281246e27bb8625c62c70a496d8411a67e993145f1af4a9a59a366155b844"
+  }
+}
