@@ -1,0 +1,9 @@
+# Preserve the byte-for-byte formatting of the official Elsevier distribution.
+README -whitespace
+changelog.txt -whitespace
+elsarticle-harv.bst -whitespace
+elsarticle-template-harv.tex -whitespace
+elsarticle.cls -whitespace
+elsarticle.dtx -whitespace
+elsarticle.ins -whitespace
+manifest.txt -whitespace

@@ -1,0 +1,236 @@
+%% Draft prepared with the official Elsevier elsarticle 3.5 Harvard template.
+%% Replace all bracketed author metadata and drafting notes before submission.
+\documentclass[preprint,12pt,authoryear]{elsarticle}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{lineno}
+\usepackage{url}
+
+\journal{Ecological Informatics}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Selective cross-species trajectory pretraining improves data-scarce Bald Eagle next-location prediction}
+
+\author{[Author names to be inserted before submission]}
+\affiliation{organization={[Institution to be inserted]},
+             addressline={[Address to be inserted]},
+             city={[City]},
+             postcode={[Postcode]},
+             country={[Country]}}
+
+\begin{abstract}
+Predicting individual animal movement from few target-species trajectories is difficult because population-level occurrence products and individual tracking data describe different spatial and temporal scales. We evaluated selective cross-species trajectory pretraining for weekly Bald Eagle (\textit{Haliaeetus leucocephalus}) next-location prediction. Locations were encoded by a fixed hierarchical equal-area grid, and a causal Transformer predicted a coarse token (S1) followed by a within-cell token (S2). All models used the same Bald Eagle BirdFlow prior reconstructed solely from eBird Status and Trends products; the candidate additionally transferred fine-scale and shared temporal parameters pretrained on American Woodcock, Turkey Vulture, and Long-billed Curlew trajectories before fine-tuning on four Bald Eagles. In development-only mechanism tests, genuine source order outperformed a within-segment S2 shuffle by 0.057 S2 negative log-likelihood (NLL; six of six birds; 95\% bootstrap interval 0.022--0.101). The selected three-source model improved development S2 NLL by 0.412, although a size-matched control did not support an independent diversity effect. In a locked evaluation of an independent archived NYSDEC Argos cohort, the candidate improved S2 NLL by 0.281 (36 of 53 birds; 95\% interval 0.146--0.434; exact one-sided sign-test $p=0.0063$) and S2 top-1 accuracy by 0.0175. Expected calibration error worsened by 0.0463. Selective trajectory pretraining therefore improved conditional fine-scale prediction in this low-target-data setting, but the evidence does not establish a causal benefit of source-species diversity, broad ecological generalization, or improved calibration.
+\end{abstract}
+
+\begin{highlights}
+\item Cross-species pretraining improved fine-scale Bald Eagle prediction.
+\item Genuine source order beat a marginal-preserving sequence shuffle.
+\item A locked independent Argos cohort confirmed the S2 NLL benefit.
+\item Equal-sized controls did not support a causal species-diversity claim.
+\item External accuracy improved while probability calibration worsened.
+\end{highlights}
+
+\begin{keyword}
+animal movement \sep transfer learning \sep telemetry \sep BirdFlow \sep eBird \sep Transformer \sep external validation
+\end{keyword}
+
+\end{frontmatter}
+
+\linenumbers
+
+\section{Introduction}
+\label{sec:introduction}
+
+Animal movement links individual decisions to population redistribution, species interactions, and conservation outcomes \citep{nathan2008movement}. Satellite and GPS telemetry can resolve individual histories, but the number of tracked individuals is often small, uneven across species, and costly to expand. Public movement repositories have made existing telemetry more discoverable and reusable \citep{kranstauber2011movebank}, yet a common forecasting problem remains: how can a model learn useful temporal structure when only a few target-species individuals are available?
+
+Large-scale occurrence programs provide a complementary view. eBird Status and Trends products estimate weekly relative abundance from standardized citizen-science observations \citep{fink2024ebirdstatus}. BirdFlow converts such products into temporally coherent population-level movement distributions and flows \citep{fuentes2023birdflow,chen2026birdflow}. These distributions can supply seasonal geographic support without training on the focal telemetry cohort. They are not, however, individual trajectories. A population prior may identify plausible coarse regions while leaving local, history-conditioned next-location structure weakly identified, particularly when the target tracking budget is small.
+
+Transfer learning offers another source of information. Parameters learned from independently tracked species may encode reusable sequence dynamics even when coarse ranges do not overlap \citep{pan2010survey}. Naive transfer is risky because a model can import source-specific geography or exploit only token frequencies. In the present setting, American Woodcock and Bald Eagle trajectories shared many within-cell S2 codes but essentially no joint coarse--fine cells or adjacent transitions. This mismatch motivated a selective design: transfer fine-scale embeddings and shared temporal layers, retain the target model's coarse geographic and BirdFlow-specific initialization, and then fine-tune all parameters on the same small target cohort.
+
+We evaluated that design in three evidential layers. First, development-only ablations asked whether real source sequence order mattered beyond the within-segment S2 marginal and whether gains resided in fine-specific or shared temporal parameters. Second, a balanced multi-source experiment compared single-source, leave-one-source-out, full three-source, and size-matched arms and selected one candidate without reading a new external event payload. Third, the selected candidate was evaluated against the frozen target-specific BirdFlow model in an independent archived Bald Eagle study. The primary claim was deliberately narrow: selective cross-species pretraining would reduce bird-equal conditional S2 next-token NLL when only four target birds were used for training. We did not test whether source-species diversity itself was causal, whether the model would generalize prospectively in calendar time, or whether token-level gains implied better long-horizon ecological trajectories.
+
+\section{Materials and methods}
+\label{sec:methods}
+
+\subsection{Study design and evidence hierarchy}
+\label{sec:design}
+
+The analysis followed an internally frozen sequence of development and confirmation. Machine-readable protocols, cohort audits, model artifacts, and result files were bound by SHA-256 digests. ``Frozen'' refers to repository-local locking before the specified data access or score, not to a public preregistration.
+
+Layer 1 (M9c) was an exploratory mechanism analysis on six held-out development birds. The benefit of the original American Woodcock transfer model was already known before the ablation protocol was frozen, but all new ablation arms and contrasts were fixed before their scores were produced. Layer 2 (M9d) was a development-only multi-source comparison on the same six birds. A deterministic rule selected the eligible arm with the largest mean S2 NLL improvement over the frozen M8 BirdFlow comparator; this selection effect was treated as optimistic and was not the final confirmation.
+
+Layer 3 used a separate NYSDEC study. An initial GPS protocol required at least eight eligible birds and stopped before model scoring when only seven qualified. The threshold was not relaxed. A new protocol was then frozen before first access to the study's previously unopened Argos event payload. This second protocol preserved the candidate, comparator, five seeds, target-data budget, endpoint, temperature calibration, and decision guardrails. The design was prospective with respect to Argos payload access, but the telemetry itself was historical.
+
+\subsection{Target-species development cohort}
+\label{sec:targetdata}
+
+Target development data came from the Movebank study ``Bald Eagle (\textit{Haliaeetus leucocephalus}) in the Pacific Northwest'' (study 430263960; CC BY-NC 4.0) \citep{hancock2026baleagdata}. Rows were restricted to the exact scientific name, visible GPS locations, valid WGS84 coordinates and timestamps, and non-conflicting event identities. All individuals active in the post-release test period were excluded as whole birds from development, including tag-reuse checks. Development events ended before 15 April 2026, and overlap with the held-out M8 bird, tag, event, deployment, and exact timestamp--coordinate sets was zero.
+
+For each bird and ISO week, we selected the real observation nearest Thursday 12:00 UTC; no interpolation was used. ISO week 53 was removed and reported. A missing calendar week started a new segment, and training windows never crossed segment boundaries. The resulting development set contained 2,662 weekly observations from 26 birds. An identifier-only SHA-256 ranking assigned 20 birds to training and six to calibration, without using coordinates, manipulation metadata, or token labels. Training budgets were nested. The primary four-bird subset contained 337 weekly rows, seven segments, and 14 predictor windows; the remaining budgets were not used to select the final claim evaluated here. The six development calibration birds were never used to update network weights.
+
+\subsection{Population prior from eBird and BirdFlow}
+\label{sec:birdflow}
+
+We used Bald Eagle weekly relative-abundance products from eBird Status and Trends Data Version 2023 \citep{fink2024ebirdstatus}. A 52-week, 150-km BirdFlow model with 896 active cells was rebuilt using the all-species leave-one-species-out parameter row: observation weight 1.0, entropy regularization 0.001443, distance regularization 0.008658, distance power 0.2, learning rate 0.1, 600 steps, and seed 17. The corresponding selection row contained zero Bald Eagle tracking intervals, so ``tracking-free'' means that focal-species telemetry was not used to select or reconstruct this population prior. It does not mean that the final individual predictor was trained without telemetry.
+
+BirdFlow abundance and adjacent-week transition mass were projected into the same fixed coarse token space as tracking observations. A 5\% uniform background mixture prevented structural zeros. The log prior used a fixed scale of 0.0485873516 and a maximum relative logit range of 0.5, inherited without Bald Eagle outcome tuning. Structurally absent source-token/week rows used the next-week unsmoothed abundance row before the uniform mixture. The candidate and comparator received exactly the same eBird/BirdFlow inputs.
+
+\subsection{Hierarchical geographic representation}
+\label{sec:tokenizer}
+
+The tokenizer domain was fitted only to the portable Bald Eagle BirdFlow support in an equal-area latitude parameterization, with 5\% padding. Its latitude range was 22.3156--77.1627 degrees, longitude range was $-180$--180 degrees, and latitude was partitioned uniformly in $\sin(\mathrm{latitude})$. Sixteen bins per axis formed 256 coarse S1 cells. Each coarse cell was subdivided into $16\times16$ conditional S2 cells, yielding 256 bins per axis and 65,536 representable joint cells. Every accepted coordinate passed encode--decode--encode round-trip checks, and the tracking and BirdFlow projection paths used the same encoding function.
+
+For a weekly sequence $x_{1:t}$, the next-location distribution factorized as
+\begin{equation}
+p(s_{1,t+1},s_{2,t+1}\mid x_{1:t},w_{t+1}) =
+p(s_{1,t+1}\mid x_{1:t},w_{t+1})
+p(s_{2,t+1}\mid s_{1,t+1},x_{1:t},w_{t+1}),
+\end{equation}
+where $w_{t+1}$ is the target ISO week. S1 represented coarse geographic support and S2 represented a within-S1 location. The primary endpoint focused on the conditional S2 term.
+
+\subsection{Cross-species trajectory sources}
+\label{sec:sourcedata}
+
+Source telemetry comprised American Woodcock (\textit{Scolopax minor}; CC0 1.0) \citep{moore2021woodcockdata}, Turkey Vulture (\textit{Cathartes aura}) \citep{bildstein2021vulturedata}, and Long-billed Curlew (\textit{Numenius americanus}; CC BY-NC 4.0) \citep{boyce2026curlewdata}. The Turkey Vulture repository README stated CC0, whereas DataCite metadata stated CC BY 4.0; we conservatively applied the more restrictive attribution obligations and do not describe that package as uniformly CC0.
+
+All sources were filtered by exact species name, valid visible locations, required identifiers and timestamps, WGS84 bounds, duplicate event IDs, and available outlier flags. Weekly sampling, ISO-week-53 removal, and gap segmentation matched the target procedure. Source bird identifiers were one-way pseudonyms with source-specific namespaces. Bald Eagle records were prohibited from all source arms.
+
+The selected all-three arm contained 5,225 weekly rows from 112 source individuals and 195 segments. Each species contributed exactly 69 training and 16 validation windows, for 207 and 48 windows, respectively. The full arm represented 33 S1 codes, 248 S2 codes, and 740 joint cells under the target tokenizer. A size-matched three-species arm contained 23 training windows per species (69 total) and five validation windows per species. Each single-source arm contained 69 training and 16 validation windows. Deterministic identifier- and segment-based ranking selected all balanced subsets before target scoring.
+
+\subsection{Predictor, optimization, and selective transfer}
+\label{sec:model}
+
+The causal predictor used four Transformer layers \citep{vaswani2017attention}, model dimension 256, eight attention heads, feed-forward dimension 1,024, dropout 0.1, maximum sequence length 64, and separate S1 and conditional S2 heads. Source and target training used a window stride of 32, minimum sequence length four, batch size 32, 20 epochs, learning rate $3\times10^{-4}$, weight decay 0.01, gradient clipping at 1.0, and seeds 42--46. Checkpoints minimized predictive loss on the appropriate non-training birds, with strict improvement and earliest-epoch tie breaking.
+
+Source pretraining used the observation-only stage. For target initialization, we copied the S2 embedding, positional embedding, Transformer, input and output normalization, S2 conditioning normalization, and S2 head. The target model's S1 embedding and head, next-S1 conditioning embedding, BirdFlow projection, and BirdFlow logit-scale parameter remained exactly equal to the same-seed M8 initialization at the moment of transfer. All parameters were then fine-tuned on the identical four target birds. The comparator was the frozen same-seed M8 tracking-free BirdFlow model with random target initialization and otherwise identical architecture, training data, optimization, prior, checkpoint rule, and calibration.
+
+\subsection{Layer 1: mechanism ablations}
+\label{sec:m9c}
+
+Seven frozen arms decomposed the American Woodcock transfer: random initialization with and without BirdFlow; full fine-plus-shared transfer with and without BirdFlow; fine-only transfer; shared-temporal-only transfer; and full transfer from a shuffled source sequence. For the negative control, S2 tokens were independently permuted within each source trajectory segment using a deterministic SHA-256-derived seed. Row order, S1, species, role, coordinates, all non-S2 columns, and each segment's S2 marginal were preserved. The shuffle changed 965 of 1,821 S2 rows (53.0\%). The directional mechanism contrast was shuffled-model NLL minus genuine-model NLL; positive values favored genuine temporal order. Component and BirdFlow-interaction contrasts were exploratory.
+
+\subsection{Layer 2: multi-source development and candidate selection}
+\label{sec:m9d}
+
+We trained three single-source arms, three two-source leave-one-out arms, the all-three arm, and the size-matched all-three arm. An arm was eligible only if mean S2 and joint NLL improvements over M8 were positive, at least four of six development birds improved in S2 NLL, mean S1 NLL improvement was no less than $-0.01$, and S2 top-1 change was non-negative. Among eligible arms, the largest mean bird S2 NLL improvement selected the external candidate; exact ties would have been resolved lexicographically. Because the same six development birds were used for screening and selection, all Layer 2 effects were labeled development estimates rather than independent evidence.
+
+The diversity control compared the 69-window size-matched three-species arm with the equal-weight mean of the three 69-window single-source arms. This contrast was designed to separate a source-composition signal from the much larger training-window count in the full all-three arm; it did not randomize species identity and therefore remained associational.
+
+\subsection{Layer 3: independent archived-cohort confirmation}
+\label{sec:m10}
+
+The external data came from ``NYSDEC Raptor Tracking'' (Movebank study 2943485; CC0 1.0) \citep{nye2018nysdecdata}. The first frozen attempt used its GPS bitstream and required at least eight eligible birds. Seven qualified, so the run stopped before any candidate or comparator prediction. A second protocol selected the official Argos Doppler-shift bitstream from repository metadata and was frozen before that payload was downloaded.
+
+Argos events were filtered by exact species name, visibility, non-null event, bird, timestamp and coordinate fields, valid WGS84 bounds, and false or null canonical outlier flags. Of 147,090 raw rows, 94,226 Bald Eagle events from 55 birds were accepted before weekly eligibility. Weekly sampling and segmentation followed Section~\ref{sec:targetdata}; 17 ISO-week-53 rows were removed. Eligibility required at least 10 unique weekly observations and one segment with at least five points. All 53 eligible birds were retained, yielding 4,794 weekly observations, 323 segments, and 4,471 next-week transitions. Exact overlap with the M8 study was zero for raw individual identifiers, event IDs, and timestamp--coordinate pairs.
+
+Candidate and comparator checkpoints were unchanged after external download. One S1 and one S2 scalar temperature for each seed and arm were fitted on all six development calibration birds, bounded to $[0.05,20]$, and frozen before external scoring. External data were not used for calibration. Each consecutive-week segment was partitioned into non-overlapping chunks of at most 64 transitions; a boundary observation could be repeated as context, but each transition target was scored exactly once.
+
+\subsection{Outcomes and statistical analysis}
+\label{sec:statistics}
+
+For bird $i$, the primary effect was
+\begin{equation}
+\Delta_i = \mathrm{NLL}_{\mathrm{M8},i}^{S2} -
+           \mathrm{NLL}_{\mathrm{transfer},i}^{S2},
+\end{equation}
+so positive values favored transfer. Metrics were transition-weighted within a bird. Candidate--comparator effects were first computed for every seed and then averaged across the five technical seeds within each bird. Birds, not transitions, were the inferential units. The reported effect was $\bar{\Delta}=n^{-1}\sum_i\Delta_i$. Secondary outcomes were S1 NLL, joint S1+S2 NLL, S2 top-1 accuracy, and 15-bin S2 expected calibration error (ECE) \citep{guo2017calibration}. For ECE, candidate minus comparator was reported, so positive values indicated worse calibration.
+
+All intervals were equal-tailed 95\% percentile intervals from 10,000 equal-bird bootstrap resamples. Development analyses with six birds exhaustively enumerated all $2^6$ sign flips of the mean and reported inclusive one- and two-sided probabilities without a plus-one correction. Their inferential summaries were descriptive because of development reuse.
+
+The original external protocol specified exhaustive sign-flip enumeration of the mean. With 53 birds, $2^{53}$ enumerations were computationally infeasible. The first scoring attempt was interrupted inside the first enumeration before a result artifact was written, model metrics were serialized, or effect values were displayed. A repository-local blinded amendment was then frozen and replaced only this test with an exact paired one-sided binomial sign test, excluding zero effects from its denominator. The cohort, included birds, models, temperatures, endpoints, bootstrap, alpha level, 60\% positive-bird threshold, and guardrails were unchanged. This amendment was internal and was not a public preregistration.
+
+External confirmation required a positive mean S2 NLL effect, a positive lower bootstrap bound, exact one-sided $p\leq0.05$, at least 60\% positive birds, S1 NLL improvement no less than $-0.01$, positive joint NLL improvement, and non-negative S2 top-1 change. ECE was a descriptive diagnostic and was not a pass/fail guardrail.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Genuine source order contributed information beyond S2 frequency}
+\label{sec:results_m9c}
+
+In the development-only mechanism analysis, full American Woodcock transfer outperformed its within-segment shuffled counterpart by 0.0572 S2 NLL (six of six birds; 95\% bootstrap interval 0.0217--0.1013; one-sided exhaustive sign-flip $p=0.0156$). Joint NLL improved by 0.0617 (six of six birds; interval 0.0241--0.1046). Shared-temporal-only transfer improved S2 NLL over random initialization by 0.1278 (five of six; interval 0.0416--0.2288), whereas fine-only transfer improved it by 0.0436 with an interval crossing zero ($-0.0008$--0.0978). The estimated BirdFlow-by-transfer S2 interaction was 0.0064 and was not supported; transfer did not require a detectable positive BirdFlow synergy.
+
+\subsection{The full three-source arm was selected, but data volume confounded diversity}
+\label{sec:results_m9d}
+
+The all-three arm passed every development gate and was selected. Relative to the M8 comparator, it improved mean S2 NLL by 0.4116 (six of six birds; 95\% interval 0.2765--0.5621), joint NLL by 0.4313 (six of six; interval 0.2826--0.5842), and S2 top-1 accuracy by 0.0524. The size-matched diversity contrast was instead negative: $-0.0644$ S2 NLL (two of six positive; interval $-0.1552$--0.0177). Thus the development experiment selected the larger three-source arm but did not identify source-species diversity, independent of sample count, as the cause of its gain.
+
+\subsection{The locked candidate generalized to the independent Argos cohort}
+\label{sec:results_m10}
+
+The external confirmation gate passed (Table~\ref{tab:evidence}). S2 NLL improved by 0.2815 across 53 equal-weighted birds (95\% interval 0.1462--0.4343); 36 of 53 bird effects were positive (67.9\%), and the exact one-sided sign-test probability was 0.00633. S1 NLL improved by 1.7444 (53 of 53 birds), joint NLL by 2.0258 (53 of 53), and S2 top-1 accuracy by 0.0175. In contrast, S2 ECE increased by 0.0463 (95\% interval 0.0359--0.0570), indicating worse external confidence calibration despite improved log loss and classification accuracy.
+
+\begin{table}[t]
+\centering
+\small
+\caption{Three-layer evidence for selective cross-species transfer. Positive NLL differences favor the transfer candidate. Development $p$-values are descriptive; the external S2 test was the locked primary analysis after the blinded statistical amendment.}
+\label{tab:evidence}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.22\textwidth}>{\raggedright\arraybackslash}p{0.13\textwidth}>{\raggedright\arraybackslash}p{0.28\textwidth}>{\raggedright\arraybackslash}p{0.25\textwidth}}
+\toprule
+Contrast & Cohort & S2 NLL difference (95\% interval) & Positive birds; exact one-sided $p$ \\
+\midrule
+Genuine vs. shuffled & 6 development & 0.0572 (0.0217, 0.1013) & 6/6; $p=0.0156$ \\
+All-three vs. M8 & 6 development & 0.4116 (0.2765, 0.5621) & 6/6; $p=0.0156$ \\
+Size-matched control & 6 development & $-0.0644$ ($-0.1552$, 0.0177) & 2/6; $p=0.8906$ \\
+External Argos & 53 external & 0.2815 (0.1462, 0.4343) & 36/53; $p=0.00633$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+\label{sec:discussion}
+
+The strongest supported conclusion is specific: when the target training set was restricted to four Bald Eagles, selective pretraining on three independently sourced avian trajectory datasets improved conditional fine-scale next-week prediction over the same Bald Eagle model initialized without source pretraining. The external result is stronger than development fit alone because the candidate, comparator, temperatures, endpoint, and inclusion rules were locked before access to the scored Argos payload, and the 53-bird cohort came from a different Movebank study with no exact identifier, event, or timestamp--coordinate overlap.
+
+The mechanism evidence suggests that source pretraining learned more than an S2 frequency table. Preserving the S2 marginal while disrupting its order reduced performance, and shared temporal layers recovered more of the transfer effect than fine-specific parameters alone. At the same time, the absence of a supported BirdFlow-by-transfer interaction narrows the interpretation. The transfer gain can coexist with the population prior, but these data do not show that BirdFlow and cross-species pretraining reinforce one another synergistically.
+
+Several limitations prevent a broader claim. First, the multi-source selection experiment confounded the number of source windows with the number of species. The full arm used 207 training windows. Each single-source arm and the size-matched three-species arm used 69. The size-matched contrast was negative and imprecise. The present evidence therefore supports a selected multi-source pretraining recipe, not a causal effect of taxonomic or ecological diversity. A factorial follow-up should hold windows, individuals, geography, and tracking duration constant while varying source composition across multiple resamples.
+
+Second, confirmation used one archived external study and one scored sensor stream. It was prospective only with respect to payload access, not future calendar time. The failed GPS feasibility gate and successful Argos cohort belong to the same NYSDEC repository study, and only the Argos cohort was scored. Argos location uncertainty and study-specific sampling can change the effective prediction task. Replication should use a second independent study, future telemetry collected after model lock, and explicit sensor-error models before claiming broad Bald Eagle or cross-sensor generalization.
+
+Third, discrimination and calibration moved in opposite directions. External S2 NLL and top-1 accuracy improved, but ECE worsened by 0.0463. Scalar temperatures fitted on six GPS-era development birds did not transport adequately to the Argos cohort. The candidate should not be used for calibrated uncertainty statements without sensor-aware recalibration evaluated on a separate calibration cohort. Calibration methods that condition on sensor, season, observation density, or location quality are natural extensions, but they require another untouched evaluation set \citep{guo2017calibration}.
+
+Fourth, the outcome was a token-level conditional next-location score, not a complete ecological trajectory endpoint. A lower S2 NLL does not by itself establish smaller great-circle displacement error, better stopover identification, realistic migration timing, or improved long-horizon rollouts. The fixed grid also makes S2 a conditional local code whose physical cell dimensions vary with latitude and coarse-cell geometry. Future evaluation should pair proper scoring rules with distance error, multi-step coverage, route and timing metrics, and management-relevant decisions.
+
+Fifth, the target development sample was deliberately small: four training birds, only 14 target training windows, and six calibration birds. This setting tests data scarcity but leaves subgroup robustness unresolved. Age, sex, life stage, intervention history, migratory strategy, and geography were not powered for stratified inference. The result should not be extrapolated to all Bald Eagles, other species, or a complete annual cycle without additional cohorts and hierarchical uncertainty analysis.
+
+Finally, the evidence trail was internally frozen rather than publicly preregistered. The external statistical amendment was made after computation had begun, although the run was interrupted before effects were displayed or serialized and the amendment changed only an infeasible exact test. Full disclosure reduces, but does not remove, concerns about operational flexibility. A definitive replication should publicly time-stamp the protocol, use a pre-specified polynomial-time test, run in a clean independently audited environment, and archive a versioned code and aggregate-result release.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Selective cross-species trajectory pretraining improved weekly fine-scale Bald Eagle next-location NLL in a four-target-bird setting and retained that advantage in one locked independent archived Argos cohort. Genuine temporal order and shared sequence representations contributed to the development signal. The result is promising for telemetry-scarce prediction, but it does not establish a causal diversity benefit, general prospective validity, or calibrated uncertainty. Those boundaries define the next experiments rather than exceptions to the present finding.
+
+\section*{Data availability}
+
+The eBird input is eBird Status and Trends Data Version 2023 \citep{fink2024ebirdstatus}; access and reuse are governed by the eBird Status and Trends Products Terms of Use. Restricted eBird products are not redistributed by this project. The final submitted manuscript must include the current mandatory eBird disclaimer verbatim from \url{https://science.ebird.org/en/status-and-trends/products-access-terms-of-use}; this draft records the requirement without reproducing that long legal text. Source and target telemetry are available from the Movebank Data Repository at the DOIs cited in Sections~\ref{sec:targetdata}, \ref{sec:sourcedata}, and \ref{sec:m10}, subject to their individual licenses. Analysis code, frozen protocols, aggregate results, and provenance manifests are maintained at \url{https://github.com/monetly/MigrationGpt}; a versioned archival DOI should be added before submission. Raw identifiers are not included in aggregate result files.
+
+\section*{CRediT authorship contribution statement}
+
+[To be completed by the authors before submission using the journal's required CRediT roles.]
+
+\section*{Funding}
+
+[To be completed by the authors before submission.]
+
+\section*{Declaration of competing interest}
+
+[To be completed using Elsevier's declarations workflow before submission.]
+
+\section*{Declaration of generative AI and AI-assisted technologies in the manuscript preparation process}
+
+OpenAI Codex was used to help organize a repository-backed initial draft and improve language. Before submission, the authors must review and verify the manuscript, edit it to reflect their own interpretation, and replace this drafting note with the journal-required final declaration accepting full responsibility for the article.
+
+\section*{Acknowledgements}
+
+The authors thank the creators and maintainers of eBird, BirdFlow, Movebank, and the telemetry datasets cited in this article. Dataset-specific collaboration or acknowledgement requests should be confirmed with the data creators before submission.
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{references}
+
+\end{document}
