@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "milestone": "M9b-expansion",
+  "status": "FROZEN_AFTER_PRIMARY_PASS_BEFORE_EXPANSION_SCORES",
+  "freeze_date": "2026-07-21",
+  "parent_primary_result": {
+    "path": "docs/research/M9B_CROSS_SPECIES_PRETRAINING_DEVELOPMENT.json",
+    "bytes": 53019,
+    "sha256": "84e7aeccb60babdf37e7a0a39190446826786ef1e8015575e297f7ad6793c671"
+  },
+  "parent_protocol": {
+    "path": "configs/m9b_cross_species_pretraining_protocol.json",
+    "bytes": 5775,
+    "sha256": "be3c6fa6f8ea3589aa54c6d95f54e5228b2c5dc2b672d7fa47e3ef5de8a68470"
+  },
+  "source_audit": {
+    "path": "docs/research/M9B_CROSS_SPECIES_PRETRAINING_AUDIT.json",
+    "bytes": 2415,
+    "sha256": "687e4613619eaa4436b7e0b9040b770c534f3cecd078cda7b1f7c0a878acc5a8"
+  },
+  "expansion": {
+    "budgets_birds": [8, 12, 20],
+    "training_seeds": [42, 43, 44, 45, 46],
+    "reuse_source_pretraining_checkpoints": true,
+    "source_pretraining_root": "results/m9b_cross_species_pretraining",
+    "output_root": "results/m9b_cross_species_pretraining_expansion",
+    "execution_num_workers": 0,
+    "target_finetuning_rule": "For every budget and seed, use the corresponding frozen M8 tracking-free BirdFlow initialization, overwrite exactly the same 58 fine/shared tensors from that seed's already-frozen American Woodcock checkpoint, and reuse every M8 scientific training argument.",
+    "method_changes_allowed": false
+  },
+  "analysis": {
+    "evaluation": "Use the same six M8 development calibration birds and the frozen leave-one-bird-out temperature procedure used for the four-bird primary screen.",
+    "per_budget_checks": {
+      "minimum_positive_birds": 4,
+      "s1_nll_improvement_floor": -0.01,
+      "s2_top1_change_floor": 0.0
+    },
+    "minimum_passing_expansion_budgets": 2,
+    "external_test_opened": false,
+    "external_test_scoring_allowed": false,
+    "interpretation": "Development-only robustness across target-data budgets; not prospective external validation."
+  }
+}

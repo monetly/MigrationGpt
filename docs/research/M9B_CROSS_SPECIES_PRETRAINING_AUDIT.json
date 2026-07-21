@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "milestone": "M9b",
+  "created_at": "2026-07-21T08:28:38.361191+00:00",
+  "status": "PASS_SOURCE_ONLY_PRETRAINING_FIREWALL",
+  "source_species": "Scolopax minor",
+  "target_species_absent": true,
+  "external_test_opened": false,
+  "week_53_policy": "drop_and_report",
+  "segment_contract": {
+    "actual_segments": 234,
+    "expected_segments": 234,
+    "invalid_within_segment_pairs": 0,
+    "passed": true
+  },
+  "validation_bird_count": 10,
+  "validation_bird_set_digest": "26548e42dda665f0823972ae9a47cc3e69caed7212479f7e907eb891739abf04",
+  "profile": {
+    "input_rows": 1835,
+    "week_53_rows_dropped": 14,
+    "rows": 1821,
+    "birds": 68,
+    "segments": 234,
+    "usable_segments": 101,
+    "birds_with_usable_segments": 49,
+    "predictor_windows": 106,
+    "training_rows": 1517,
+    "training_birds": 58,
+    "training_windows": 85,
+    "validation_rows": 304,
+    "validation_birds": 10,
+    "validation_windows": 21,
+    "unique_s1": 19,
+    "unique_s2": 190,
+    "unique_joint_s1_s2": 389
+  },
+  "coordinate_range": {
+    "latitude": [
+      28.793,
+      60.075
+    ],
+    "longitude": [
+      -117.149,
+      -65.06900000000002
+    ]
+  },
+  "inputs": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/configs/m9b_cross_species_pretraining_protocol.json",
+      "bytes": 5775,
+      "sha256": "be3c6fa6f8ea3589aa54c6d95f54e5228b2c5dc2b672d7fa47e3ef5de8a68470"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/amewoo_weekly_observed.parquet",
+      "bytes": 95195,
+      "sha256": "a27fe62594cfcb02d47e7c6058450796c03a43e57513ee2f682e78548b156378"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  ],
+  "artifact": {
+    "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m9b_amewoo_baleag_tokenizer_pretraining.parquet",
+    "bytes": 44437,
+    "sha256": "bb1f48d179bdf0ccc024b10426e7048ba444544d3407c02142c39d4909cd960d"
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "schema_version": 1,
+  "milestone": "M9b",
+  "status": "FROZEN_BEFORE_FIRST_M9B_TARGET_MODEL_SCORE",
+  "freeze_date": "2026-07-21",
+  "scientific_question": "At the frozen four-Bald-Eagle training-bird budget, does selective initialization from independently tracked American Woodcock improve development-only S2 prediction beyond the frozen M8 tracking-free BirdFlow model?",
+  "source_data": {
+    "registry_id": "MB-AMEWOO-2021",
+    "scientific_name": "Scolopax minor",
+    "license": "CC0 1.0",
+    "citation_status": "VERIFIED",
+    "paper_use": true,
+    "weekly_input": {
+      "path": "data/derived/amewoo_weekly_observed.parquet",
+      "bytes": 95195,
+      "sha256": "a27fe62594cfcb02d47e7c6058450796c03a43e57513ee2f682e78548b156378"
+    },
+    "output_path": "data/derived/m9b_amewoo_baleag_tokenizer_pretraining.parquet",
+    "pseudonym_salt": "MB-AMEWOO-2021::",
+    "week_53_policy": "drop_and_report",
+    "sequence_segmentation": "Split each bird at every non-consecutive ISO-week adjacency; windows never cross segments.",
+    "validation_rank_salt": "20260721::",
+    "validation_usable_birds": 10,
+    "validation_bird_set_digest": "26548e42dda665f0823972ae9a47cc3e69caed7212479f7e907eb891739abf04",
+    "expected_profile": {
+      "input_rows": 1835,
+      "week_53_rows_dropped": 14,
+      "rows": 1821,
+      "birds": 68,
+      "segments": 234,
+      "usable_segments": 101,
+      "birds_with_usable_segments": 49,
+      "predictor_windows": 106,
+      "training_rows": 1517,
+      "training_birds": 58,
+      "training_windows": 85,
+      "validation_rows": 304,
+      "validation_birds": 10,
+      "validation_windows": 21,
+      "unique_s1": 19,
+      "unique_s2": 190,
+      "unique_joint_s1_s2": 389
+    }
+  },
+  "target_data_firewall": {
+    "target_scientific_name": "Haliaeetus leucocephalus",
+    "source_must_exclude_target_species": true,
+    "development_tokens": {
+      "path": "data/derived/m8_bald_eagle_development_tokens.parquet",
+      "bytes": 145663,
+      "sha256": "61dc6c29eaa514e83f2a689762cbd853871fee03ee8e20130a407aa1f57ffbb5"
+    },
+    "external_test_path": "data/derived/m8_bald_eagle_external_test_tokens.parquet",
+    "training_may_read_external_test": false,
+    "analysis_may_read_external_test": false,
+    "m8_benchmark": {
+      "path": "docs/research/M8_BALD_EAGLE_TOKEN_BENCHMARK.json",
+      "bytes": 22585,
+      "sha256": "7fc81485e077751b63ee88f5624222fd44824f03d3e90e1605b317878e3aff16"
+    },
+    "m8_prior": {
+      "path": "data/derived/m8_bald_eagle_birdflow_s1_prior.npz",
+      "bytes": 564759,
+      "sha256": "9eeee33015181cb0515e839c0d8690640b381b06626ce035aee086e6a44807b2"
+    },
+    "frozen_m8_results_root": "results/m8_bald_eagle_token_experiment",
+    "calibration_role": "calibration"
+  },
+  "tokenizer": {
+    "directory": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best",
+    "config": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    "weights": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    },
+    "out_of_domain_policy": "hard_failure",
+    "observed_compatibility": {
+      "source_s1": 19,
+      "target_development_s1": 9,
+      "s1_overlap": 1,
+      "source_s2": 190,
+      "target_development_s2": 171,
+      "s2_overlap": 125,
+      "source_joint_s1_s2": 389,
+      "target_development_joint_s1_s2": 206,
+      "joint_overlap": 0,
+      "transition_overlap": 0
+    }
+  },
+  "experiment": {
+    "primary_budget_birds": 4,
+    "training_seeds": [42, 43, 44, 45, 46],
+    "output_root": "results/m9b_cross_species_pretraining",
+    "execution_num_workers": 0,
+    "pretraining": {
+      "stage": 1,
+      "sequence_length": 64,
+      "stride": 32,
+      "min_sequence_length": 4,
+      "model_dim": 256,
+      "layers": 4,
+      "heads": 8,
+      "feedforward_dim": 1024,
+      "dropout": 0.1,
+      "epochs": 20,
+      "batch_size": 32,
+      "learning_rate": 0.0003,
+      "weight_decay": 0.01,
+      "grad_clip": 1.0,
+      "num_workers": 0,
+      "checkpoint_selection_metric": "predictive_loss"
+    },
+    "target_finetuning": "Reuse every M8 predictor and optimization setting exactly at the four-bird budget.",
+    "transfer_policy": {
+      "name": "fine_local_plus_shared_temporal",
+      "copied_prefixes": [
+        "fine_embedding.",
+        "position_embedding.",
+        "transformer.",
+        "input_norm.",
+        "output_norm.",
+        "fine_condition_norm.",
+        "fine_head."
+      ],
+      "must_remain_m8_exact_prefixes": [
+        "coarse_embedding.",
+        "coarse_head.",
+        "next_coarse_embedding.",
+        "birdflow_projection.",
+        "birdflow_logit_scale_raw"
+      ],
+      "all_parameters_finetuned_on_target": true
+    }
+  },
+  "development_gate": {
+    "evaluation": "Per held-out calibration bird, fit separate S1/S2 temperatures on the other five calibration birds, score the held-out bird, then average each bird across five paired seeds.",
+    "primary_metric": "mean_bird_s2_nll_improvement_m8_minus_m9b",
+    "primary_must_be_positive": true,
+    "minimum_positive_birds": 4,
+    "s1_nll_improvement_floor": -0.01,
+    "joint_nll_improvement_must_be_positive": true,
+    "s2_top1_change_floor": 0.0,
+    "on_fail": "Stop this mechanism; do not run larger budgets and do not rescore the M8 external cohort.",
+    "on_pass": "Freeze an expansion protocol for development budgets 8, 12, and 20 before any additional scoring."
+  }
+}

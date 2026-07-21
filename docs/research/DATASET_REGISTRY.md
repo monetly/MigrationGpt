@@ -91,6 +91,7 @@ eBird GeoTIFF 均为 52 bands、EPSG:8857、27 km 同网格，候选事件与周
 | `DERIVED-BF-CONTEXTUAL-S1` | `VERIFIED` | `data/derived/birdflow_tracking_s1_abundance.parquet`、`birdflow_tracking_s1_transitions.parquet`、`birdflow_tracking_s1_prior.npz` 与 provenance | `BF-AMEWOO-LEGACY-MODEL`、`DERIVED-AMEWOO-S1-ENCODED` 中排除 10 只验证鸟后的训练数据 | `scripts/calibrate_birdflow_to_tracking_s1.py`、`scripts/prepare_birdflow_prior.py` | `NO`，历史 M3/M5/M6 诊断；含目标物种 tracking 校准 |
 | `DERIVED-MC-ROLLOUTS` | `VERIFIED` | `results/paper/m3/rollouts/stage_1_heldout_52w.parquet` 至 `stage_3_heldout_52w.parquet` 与相邻 provenance JSON | 已核验追踪数据、冻结 tokenizer/predictor、`DERIVED-BF-CONTEXTUAL-S1` | `scripts/sample_trajectories.py`；逐条记录路径种子并自动写输入/模型/输出 SHA-256 | `YES`，M3 工程与 M4 输入；每阶段 10 鸟×100 路径×52 周，M3 QA 通过 |
 | `DERIVED-M8-BALEAG-WEEKLY` | `VERIFIED` | `data/derived/m8_bald_eagle_weekly.parquet` | `MB-BALEAG-430263960`、`EBIRD-ST-BALEAG-2023` | `scripts/audit_m8_pair_data.py`；每鸟每 ISO 周取最接近周四 12:00 的真实观测，不插值 | `NO`，86 行/7 只鸟、每鸟 10–14 周；待 prior/tokenizer/实验冻结 |
+| `DERIVED-M9B-AMEWOO-BALEAG-TOKENS` | `VERIFIED` | `data/derived/m9b_amewoo_baleag_tokenizer_pretraining.parquet` | `MB-AMEWOO-2021`、M8 frozen Bald Eagle tokenizer | `scripts/build_m9b_cross_species_pretraining.py`；删除并报告 week 53，缺失周分段，bird ID 单向假名化 | `YES`，只用于跨物种 predictor 预训练；不得作为 American Woodcock 独立测试，也不得读取 M8 external labels |
 
 投影固定使用“格点中心、长度 1、`delta_hours=0` 的静止空间原型”；不能使用 raster
 行列号作为 S1。默认 raster 值语义为 `cell_mass`。若输入是密度，只允许在投影等
@@ -231,4 +232,4 @@ intended_split:
 notes:
 ```
 
-最后更新：2026-07-18。
+最后更新：2026-07-21。
