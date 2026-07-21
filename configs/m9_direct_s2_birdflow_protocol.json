@@ -1,0 +1,95 @@
+{
+  "schema_version": 1,
+  "milestone": "M9-direct-S2",
+  "status": "DEVELOPMENT_PROTOCOL_NOT_EXTERNAL_FREEZE",
+  "created_date": "2026-07-21",
+  "parent_commit": "70e14a6f817e5a6a0d9b84979e946d3a3f1d99a6",
+  "hypothesis": "A target-week tracking-free BirdFlow conditional prior P(S2 | S1, week) improves fine-token NLL while leaving S1 unchanged.",
+  "data_firewall": {
+    "allowed_label_role": "M8 development calibration birds only",
+    "calibration_birds": 6,
+    "m8_external_birds_allowed_for_selection": false,
+    "new_external_scoring_allowed_before_freeze": false,
+    "tracking_labels_used_to_build_prior": false
+  },
+  "inherited_design": {
+    "source_milestone": "M8",
+    "budgets": [4, 8, 12, 20],
+    "seeds": [42, 43, 44, 45, 46],
+    "tokenizer_vocabulary": {"S1": 256, "S2": 256},
+    "transformer_weights_changed": false,
+    "s1_prior_changed": false,
+    "s1_temperature_changed": false
+  },
+  "fine_prior": {
+    "definition": "Normalize target-week BirdFlow abundance mass within each species/week/S1 row over S2.",
+    "source": "tracking-free portable BirdFlow archive used by M8",
+    "uses_target_week_abundance_only": true,
+    "uses_transition_matrix": false,
+    "uniform_background_mixture": 0.05,
+    "uniform_background_applied_exactly_once": true,
+    "unsupported_s1_fallback": "exact uniform S2 distribution",
+    "supported_row_sum_tolerance": 1e-6,
+    "weekly_mass_conservation_tolerance": 1e-8,
+    "forbidden_inputs": [
+      "Movebank target coordinate",
+      "external target token",
+      "manipulation metadata",
+      "M8 external error or score"
+    ]
+  },
+  "intervention": {
+    "formula": "z2_prime = z2 + beta * log(q2)",
+    "training_mode": "inference-and-calibration-only",
+    "teacher_forced_condition": "target S1",
+    "rollout_condition": "sampled next S1",
+    "beta_zero_reproduces_baseline": true
+  },
+  "calibration": {
+    "objective": "equal-bird-weighted S2 cross-entropy on six development calibration birds",
+    "parameters": ["birdflow_fine_prior_scale"],
+    "birdflow_fine_prior_scale_bounds": [0.0, 0.25],
+    "optimizer": "bounded logistic beta parameterization; float64 LBFGS, strong-Wolfe, lr=0.25, max_iter=100; evaluate beta=0 and beta=0.25 explicitly",
+    "s1_temperature_changed": false,
+    "s2_temperature_changed": false,
+    "tie_break": "smaller beta",
+    "leave_one_bird_out_refits": 6
+  },
+  "experiment_dimensions": {
+    "budgets": [4, 8, 12, 20],
+    "seeds": [42, 43, 44, 45, 46],
+    "arms": ["m8_s1_birdflow", "m9_direct_s2_birdflow"],
+    "expected_evaluations": 40,
+    "primary_development_budget": 4
+  },
+  "paired_rules": {
+    "checkpoint_weights_exactly_identical": true,
+    "history_tokens_exactly_identical": true,
+    "s1_logits_bitwise_identical": true,
+    "fine_prior_is_only_arm_difference_before_s2_calibration": true
+  },
+  "development_advance_gate": {
+    "aggregation": "Within budget, average metrics and paired bird effects over five seeds; for each held-out bird use the median leave-one-bird-out beta over seeds.",
+    "mean_s2_nll_improvement_positive": true,
+    "minimum_birds_with_positive_s2_nll_effect": 4,
+    "calibration_bird_count": 6,
+    "mean_joint_nll_improvement_positive": true,
+    "s1_logits_bitwise_identical": true,
+    "maximum_s2_top1_decline": 0.01,
+    "maximum_s2_ece15_increase": 0.02,
+    "minimum_positive_beta_leave_one_bird_out_fits": 4
+  },
+  "reporting_metrics": [
+    "S1 NLL",
+    "S2 NLL",
+    "joint NLL",
+    "S1 Top-1",
+    "S2 Top-1",
+    "Brier score",
+    "ECE-15",
+    "target probability",
+    "decoded geodesic error"
+  ],
+  "next_experiment_if_pass": "Freeze M9 direct-S2 method and derived checkpoints before scoring a genuinely new external cohort.",
+  "next_experiment_if_fail": "Set beta to zero and prioritize additional tracking-data or cross-species trajectory pretraining; do not tune on M8 external outcomes."
+}

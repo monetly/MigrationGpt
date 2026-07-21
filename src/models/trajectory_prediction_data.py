@@ -14,6 +14,7 @@ from torch import Tensor
 from torch.utils.data import Dataset, Sampler
 
 from .birdflow import BirdFlowPrior
+from .birdflow_s2 import BirdFlowFinePrior
 from .kronos_spatial_data import TrajectoryColumns, prepare_trajectory_frame
 
 
@@ -119,6 +120,7 @@ class TrajectoryPredictionDataset(Dataset):
         context_mean: Tensor | None = None,
         context_scale: Tensor | None = None,
         birdflow_prior: BirdFlowPrior | None = None,
+        birdflow_fine_prior: BirdFlowFinePrior | None = None,
         columns: PredictionColumns | None = None,
         sequence_group_column: str | None = None,
     ) -> None:
@@ -130,13 +132,14 @@ class TrajectoryPredictionDataset(Dataset):
         self.context_columns = tuple(context_columns)
         self.columns = columns or PredictionColumns()
         self.birdflow_prior = birdflow_prior
+        self.birdflow_fine_prior = birdflow_fine_prior
         self.sequence_group_column = sequence_group_column
         trajectory_columns = self.columns.trajectory
         required = {
             trajectory_columns.coarse_id,
             trajectory_columns.fine_id,
         }
-        if birdflow_prior is not None:
+        if birdflow_prior is not None or birdflow_fine_prior is not None:
             required.add(self.columns.species)
         if sequence_group_column is not None:
             required.add(sequence_group_column)
@@ -235,7 +238,7 @@ class TrajectoryPredictionDataset(Dataset):
                 )
                 trajectory["context"] = context
 
-            if birdflow_prior is not None:
+            if birdflow_prior is not None or birdflow_fine_prior is not None:
                 species_values = (
                     group[self.columns.species].drop_nulls().unique().to_list()
                 )
@@ -366,6 +369,20 @@ class TrajectoryPredictionDataset(Dataset):
                 birdflow.population_mask
             )
             result["flow_mask"] = self._pad_selected_bool(birdflow.flow_mask)
+        if self.birdflow_fine_prior is not None:
+            weeks = trajectory["weeks"]
+            coarse = trajectory["coarse"]
+            species = trajectory["species"]
+            if not isinstance(weeks, Tensor) or not isinstance(coarse, Tensor):
+                raise TypeError("Expected tensor BirdFlow fine-prior inputs")
+            if not isinstance(species, str):
+                raise TypeError("Expected string species name")
+            fine_prior = self.birdflow_fine_prior.sequence_prior(
+                species,
+                weeks[start + 1 : end],
+                coarse[start + 1 : end],
+            )
+            result["birdflow_fine_prior"] = self._pad_selected_matrix(fine_prior)
         return result
 
     def _padded_long(

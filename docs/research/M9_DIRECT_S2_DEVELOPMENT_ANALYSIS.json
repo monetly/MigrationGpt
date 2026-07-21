@@ -1,0 +1,383 @@
+{
+  "schema_version": 1,
+  "milestone": "M9-direct-S2",
+  "status": "development_analysis_complete",
+  "created_at": "2026-07-21T03:58:09.327508+00:00",
+  "external_labels_used": false,
+  "m8_external_results_used_for_selection": false,
+  "calibrations": 20,
+  "derived_arm_evaluations": 40,
+  "budgets": {
+    "4": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "mean_beta": 0.020585418164197455,
+      "mean_s2_nll_improvement": 0.0006392717361450196,
+      "mean_joint_nll_improvement": 0.0006392717361450196,
+      "mean_s2_top1_improvement": 0.0,
+      "mean_s2_ece15_increase": -0.000501074393590295,
+      "birds_with_positive_s2_nll_effect": 3,
+      "per_bird": {
+        "m8-23ccd9f1b3a4f185": {
+          "s2_nll_improvement": -0.004965782165527344,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": -0.001057577133178711
+        },
+        "m8-2be4f7d820f010d3": {
+          "s2_nll_improvement": -0.0028952598571777345,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0013586193323135375
+        },
+        "m8-725c3de389383cc2": {
+          "s2_nll_improvement": 0.0005052566528320312,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0015826880931854247
+        },
+        "m8-8723168cfc7986df": {
+          "s2_nll_improvement": 0.001173257827758789,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": -0.00024233460426330565
+        },
+        "m8-d09c57a02d9d75ca": {
+          "s2_nll_improvement": -0.006765556335449219,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0007012218236923217
+        },
+        "m8-d34ab7f86446d83e": {
+          "s2_nll_improvement": 0.016783714294433594,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0006638288497924805
+        }
+      },
+      "median_leave_one_bird_out_beta": {
+        "m8-23ccd9f1b3a4f185": 0.049092686046915364,
+        "m8-2be4f7d820f010d3": 0.040957630939831756,
+        "m8-725c3de389383cc2": 0.0235804816039769,
+        "m8-8723168cfc7986df": 0.022703653498621617,
+        "m8-d09c57a02d9d75ca": 0.06265091776317148,
+        "m8-d34ab7f86446d83e": 0.0
+      },
+      "birds_with_positive_median_leave_one_out_beta": 5
+    },
+    "8": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "mean_beta": 0.0,
+      "mean_s2_nll_improvement": 0.0,
+      "mean_joint_nll_improvement": 0.0,
+      "mean_s2_top1_improvement": 0.0,
+      "mean_s2_ece15_increase": 0.0,
+      "birds_with_positive_s2_nll_effect": 0,
+      "per_bird": {
+        "m8-23ccd9f1b3a4f185": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-2be4f7d820f010d3": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-725c3de389383cc2": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-8723168cfc7986df": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-d09c57a02d9d75ca": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-d34ab7f86446d83e": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        }
+      },
+      "median_leave_one_bird_out_beta": {
+        "m8-23ccd9f1b3a4f185": 0.01181813664270243,
+        "m8-2be4f7d820f010d3": 0.009713169032805793,
+        "m8-725c3de389383cc2": 0.0,
+        "m8-8723168cfc7986df": 0.0,
+        "m8-d09c57a02d9d75ca": 0.006573523447551455,
+        "m8-d34ab7f86446d83e": 0.0
+      },
+      "birds_with_positive_median_leave_one_out_beta": 3
+    },
+    "12": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "mean_beta": 0.0,
+      "mean_s2_nll_improvement": 0.0,
+      "mean_joint_nll_improvement": 0.0,
+      "mean_s2_top1_improvement": 0.0,
+      "mean_s2_ece15_increase": 0.0,
+      "birds_with_positive_s2_nll_effect": 0,
+      "per_bird": {
+        "m8-23ccd9f1b3a4f185": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-2be4f7d820f010d3": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-725c3de389383cc2": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-8723168cfc7986df": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-d09c57a02d9d75ca": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        },
+        "m8-d34ab7f86446d83e": {
+          "s2_nll_improvement": 0.0,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 0.0
+        }
+      },
+      "median_leave_one_bird_out_beta": {
+        "m8-23ccd9f1b3a4f185": 0.0,
+        "m8-2be4f7d820f010d3": 0.0,
+        "m8-725c3de389383cc2": 0.0,
+        "m8-8723168cfc7986df": 0.0,
+        "m8-d09c57a02d9d75ca": 0.00721780164917419,
+        "m8-d34ab7f86446d83e": 0.0
+      },
+      "birds_with_positive_median_leave_one_out_beta": 1
+    },
+    "20": {
+      "seeds": [
+        42,
+        43,
+        44,
+        45,
+        46
+      ],
+      "mean_beta": 0.0009533811750556712,
+      "mean_s2_nll_improvement": 4.621346791644498e-06,
+      "mean_joint_nll_improvement": 4.621346791644498e-06,
+      "mean_s2_top1_improvement": 0.0,
+      "mean_s2_ece15_increase": 6.320973237355365e-05,
+      "birds_with_positive_s2_nll_effect": 2,
+      "per_bird": {
+        "m8-23ccd9f1b3a4f185": {
+          "s2_nll_improvement": -0.0001772165298461914,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": -0.00017103850841522218
+        },
+        "m8-2be4f7d820f010d3": {
+          "s2_nll_improvement": -0.0002144336700439453,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": -0.00024454891681671145
+        },
+        "m8-725c3de389383cc2": {
+          "s2_nll_improvement": -0.0001368999481201172,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": -3.59952449798584e-05
+        },
+        "m8-8723168cfc7986df": {
+          "s2_nll_improvement": 8.611679077148437e-05,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": -1.9088387489318847e-06
+        },
+        "m8-d09c57a02d9d75ca": {
+          "s2_nll_improvement": -0.00030717849731445315,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 3.4065544605255126e-05
+        },
+        "m8-d34ab7f86446d83e": {
+          "s2_nll_improvement": 0.0007773399353027344,
+          "s2_top1_improvement": 0.0,
+          "s2_ece15_improvement": 4.016757011413574e-05
+        }
+      },
+      "median_leave_one_bird_out_beta": {
+        "m8-23ccd9f1b3a4f185": 0.0,
+        "m8-2be4f7d820f010d3": 0.008034392951709405,
+        "m8-725c3de389383cc2": 0.0017880844012055795,
+        "m8-8723168cfc7986df": 0.0,
+        "m8-d09c57a02d9d75ca": 0.010527154327107244,
+        "m8-d34ab7f86446d83e": 0.0
+      },
+      "birds_with_positive_median_leave_one_out_beta": 3
+    }
+  },
+  "primary_budget": 4,
+  "advance_to_new_external_freeze": {
+    "passed": false,
+    "checks": {
+      "mean_s2_nll_improvement_positive": true,
+      "minimum_birds_with_positive_s2_nll_effect": false,
+      "mean_joint_nll_improvement_positive": true,
+      "s1_logits_bitwise_identical": true,
+      "maximum_s2_top1_decline": true,
+      "maximum_s2_ece15_increase": true,
+      "minimum_positive_beta_leave_one_bird_out_fits": true
+    }
+  },
+  "inputs": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/configs/m9_direct_s2_birdflow_protocol.json",
+      "bytes": 3890,
+      "sha256": "bfd53ccc150bf74d27c6b0afc2aa9067a2c6ace03d4e3caf05951eb765744afc"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/docs/research/M8_BALD_EAGLE_TRAINING_FREEZE.json",
+      "bytes": 59751,
+      "sha256": "5cba07f418a64e30f21c14efa91e29f7693444126d1e1d2d109dd8b16f9276c6"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/docs/research/M9_BALD_EAGLE_S2_PRIOR_PROJECTION.json",
+      "bytes": 1846,
+      "sha256": "8d59e9b04400ee01a0d8273934f1295f55e2f19696c03d9fec0eb8fbf6b61af2"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_development_tokens.parquet",
+      "bytes": 145663,
+      "sha256": "61dc6c29eaa514e83f2a689762cbd853871fee03ee8e20130a407aa1f57ffbb5"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m8_bald_eagle_birdflow_s1_prior.npz",
+      "bytes": 564759,
+      "sha256": "9eeee33015181cb0515e839c0d8690640b381b06626ce035aee086e6a44807b2"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m9_bald_eagle_birdflow_s1_s2_prior.npz",
+      "bytes": 225346,
+      "sha256": "571f23fe72af8bc5362869a32e2d506518e6a6b87fc126c0bc3b5ee0b9a21450"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_4/seed_42/calibration.json",
+      "bytes": 6535,
+      "sha256": "54247c92a9ec9cde63a696b4c107b56febf7325914e83d87cc9ca09b3403da75"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_4/seed_43/calibration.json",
+      "bytes": 6168,
+      "sha256": "4de3b1508efb2c5e54198b9fc7eb523b134af1155d5ade274161d693e45d9920"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_4/seed_44/calibration.json",
+      "bytes": 6467,
+      "sha256": "aa44d4619aa2cd37913b8a194ad189121c8dd0af802dac03c12e2fd35c61482d"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_4/seed_45/calibration.json",
+      "bytes": 6527,
+      "sha256": "d35f4d877e7a03fcd930ea982c8daaf38da9af265b6dbe7bdb755e81854301cb"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_4/seed_46/calibration.json",
+      "bytes": 6528,
+      "sha256": "322d7beaad52232889b5902834c4ff6f9f4c45bd1f6566895aa7fcc7ef89cd89"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_8/seed_42/calibration.json",
+      "bytes": 6195,
+      "sha256": "202f7c02e9c39c0119a70bb42c67d432d96554e0cec718508d07fc9634b4c5c1"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_8/seed_43/calibration.json",
+      "bytes": 6093,
+      "sha256": "bbe9c425d59f64533179981ddec9b35a58634b79cf254d4e1ce135ad76fdf7a1"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_8/seed_44/calibration.json",
+      "bytes": 6134,
+      "sha256": "b2255afc16a521dba59242f0c577321d4a94e77eab0d30f0bbb6856cccb27a18"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_8/seed_45/calibration.json",
+      "bytes": 6200,
+      "sha256": "f67c3a0a8ca4260b877c36081d69cec26f22bb822762fe84d71c88ee54f886e9"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_8/seed_46/calibration.json",
+      "bytes": 6193,
+      "sha256": "0c905620d4f955c52e38e6a5e602ca371d871ac9b138b1523a2af46d09a098a0"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_12/seed_42/calibration.json",
+      "bytes": 6214,
+      "sha256": "59429cad0e8aa7da328f5b1483b66e25d3048caaea100dee37169726623653d3"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_12/seed_43/calibration.json",
+      "bytes": 6142,
+      "sha256": "1415edbd539740640510b87904d34a47260ba72d5e7e267e52a92fb209a752b8"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_12/seed_44/calibration.json",
+      "bytes": 6112,
+      "sha256": "5bed106332c32d4c6d019dc4d5bba5993bb26a5a6ab5f138295c40a2f682400d"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_12/seed_45/calibration.json",
+      "bytes": 6142,
+      "sha256": "ea3c7c7f4ad856f5b8f3ca466afcae9cbfe3a173343d116e1ee95188baf8bc59"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_12/seed_46/calibration.json",
+      "bytes": 6223,
+      "sha256": "141d805f381c152f60aaba79ffeaf6ec91a41dc34ff1ae3c8099f5375c43f59e"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_20/seed_42/calibration.json",
+      "bytes": 6519,
+      "sha256": "db955bb5957e53fd05672b8ff82232b060d30535ddf33d2a5b40ee19f8de7b6f"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_20/seed_43/calibration.json",
+      "bytes": 6173,
+      "sha256": "8b4d8f56dcc90e9c5aa9330497ade05e72c739d7bc6555b6e48bc10e50f47fdf"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_20/seed_44/calibration.json",
+      "bytes": 6112,
+      "sha256": "05f0441dd1e6c3a118363c5b3a3e0c214d808513829fe42e099ca54e9a610b31"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_20/seed_45/calibration.json",
+      "bytes": 6217,
+      "sha256": "bafe07e7e32c509d5f03357506e48ce5f7682de05666aafdd8fbd8a1c87d1001"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/results/m9_direct_s2/budget_20/seed_46/calibration.json",
+      "bytes": 6250,
+      "sha256": "65f8afe7a791ea6064fec38d5c28511f58097b6cf0127a90fb2c5fe7600aeedf"
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "milestone": "M9-direct-S2",
+  "created_at": "2026-07-21T03:53:22.845367+00:00",
+  "species": "baleag",
+  "source_species_label": "Bald Eagle",
+  "week_count": 52,
+  "s1_vocabulary_size": 256,
+  "s2_vocabulary_size": 256,
+  "mass_semantics": "joint target-week BirdFlow abundance over S1/S2",
+  "conditionalization": "performed at load time within species/week/S1",
+  "uniform_background_mixture": 0.05,
+  "qa": {
+    "source_cells": 896,
+    "s1_codes_used": 56,
+    "s2_codes_used": 248,
+    "joint_codes_used": 896,
+    "supported_species_week_s1_rows": 2266,
+    "total_species_week_s1_rows": 13312,
+    "weekly_mass_range": [
+      0.9999999930024916,
+      1.0000000065684196
+    ]
+  },
+  "script": "/home/liuxh/opensource/MigrationGpt/scripts/build_m9_direct_s2_prior.py",
+  "inputs": [
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/baleag_2023_150km_portable.npz",
+      "bytes": 101577608,
+      "sha256": "a7a1d53b7c48229f144414a22dddbdd7670d1e83b7092127afe8396159cbef73"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    {
+      "path": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    }
+  ],
+  "artifact": {
+    "path": "/home/liuxh/opensource/MigrationGpt/data/derived/m9_bald_eagle_birdflow_s1_s2_prior.npz",
+    "bytes": 225346,
+    "sha256": "571f23fe72af8bc5362869a32e2d506518e6a6b87fc126c0bc3b5ee0b9a21450"
+  }
+}
