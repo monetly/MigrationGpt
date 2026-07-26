@@ -207,11 +207,6 @@ American Woodcock BirdFlow 超参数选择，因此无论怎样重新切分，�
 | `LEGACY-021` | Vultures Acopian Center USA GPS 2003–2021 | `data/Vultures Acopian Center USA GPS_2003-2021-gps.csv` | `PENDING_CITATION` | `NO` |
 | `LEGACY-022` | e-Obs GPRS Himalayan Griffon, Bhutan-MPIAB | `data/e-Obs GPRS Himalayan Griffon - Bhutan-MPIAB_part-gps.csv` | `PENDING_CITATION` | `NO` |
 
-原始多段 GNSS 文件位于 `data/inference/sc/sc/`，Oriental Stork、Siberian Crane 和
-Black-faced Spoonbill 的合并/标准化 CSV 位于 `data/inference/`。这些文件是历史派生
-产物，父数据、许可和生成参数尚未完整登记，状态统一为
-`DERIVED + PENDING_PARENT/NO`。
-
 ## 派生数据登记模板
 
 每个新派生数据集必须在生成前复制并填写以下字段：

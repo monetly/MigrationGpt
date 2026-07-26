@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "script": "scripts/visualize/generate_m9_m10_paper_figures.py",
+  "figure_spec": "paper/ecological_informatics/FIGURE_SPEC.md",
+  "statistical_unit": "bird",
+  "effect_direction": "positive values favor transfer",
+  "ece_transformation": "M10b candidate-minus-comparator ECE was negated for favorable-positive display",
+  "inputs": [
+    {
+      "path": "results/m9c_mechanism_ablation/mechanism_analysis.json",
+      "bytes": 231186,
+      "sha256": "30e263614035c88035ff36d6d2a82249723ca752742530ca5560877d6de4595b"
+    },
+    {
+      "path": "results/m9d_multisource_pretraining/development_analysis.json",
+      "bytes": 315497,
+      "sha256": "bd0a712b9b4aa3ba908a99b418bc68da5e6519eeb20af46d632843d6bc18c94c"
+    },
+    {
+      "path": "docs/research/M10B_EXTERNAL_CONFIRMATION.json",
+      "bytes": 367378,
+      "sha256": "d35e7de8fcba83fb40e4bea9a2fbc84150880fbb29faccc14a16ad906cf0c210"
+    },
+    {
+      "path": "docs/research/M8_BALD_EAGLE_COHORT_AUDIT.json",
+      "bytes": 16754,
+      "sha256": "b63268369d75b958898039f592462bee338b5d986f035b80b67f2ebb19a51534"
+    },
+    {
+      "path": "docs/research/M9D_BALANCED_SOURCE_AUDIT.json",
+      "bytes": 14715,
+      "sha256": "220fe5ff48ef1d34a030b7dad29066ed6bf7966919fa8769dead161034bfb5d2"
+    },
+    {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    {
+      "path": "data/derived/m9d_balanced_sources/all_three.parquet",
+      "bytes": 127337,
+      "sha256": "91d49ec09eded43c4f8f9235fd4c5d4576c6689765a0a475ba2f3ac7afc01662"
+    },
+    {
+      "path": "data/derived/m8_bald_eagle_development_tokens.parquet",
+      "bytes": 145663,
+      "sha256": "61dc6c29eaa514e83f2a689762cbd853871fee03ee8e20130a407aa1f57ffbb5"
+    },
+    {
+      "path": "data/derived/m10b_nysdec_bald_eagle_argos_external_tokens.parquet",
+      "bytes": 116698,
+      "sha256": "1452fa1cdba9a2d5b2a42a92be9d2ec07b4e436407ff7c2eb916fa3aa59ae468"
+    },
+    {
+      "path": "scripts/visualize/ne_110m_admin_0_countries.geojson",
+      "bytes": 838726,
+      "sha256": "6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"
+    }
+  ],
+  "figure_data": [
+    {
+      "path": "paper/ecological_informatics/figure_data/fig02_spatial_occupancy.parquet",
+      "bytes": 12000,
+      "sha256": "c097596ede9958d85603c459a581dc2e9136e2224da409b9db869395dbe79ac1"
+    },
+    {
+      "path": "paper/ecological_informatics/figure_data/fig03_bird_effects.csv",
+      "bytes": 39353,
+      "sha256": "91b09737b137e9eea3472b9e33aff3e10786dacb4b3b34cf7f2229af1e2810d6"
+    },
+    {
+      "path": "paper/ecological_informatics/figure_data/fig03_summary.csv",
+      "bytes": 2343,
+      "sha256": "0fcd4b1bd21c84f9d522aea020c973d18809e2eafc7822e45d7558dbe02a24e2"
+    },
+    {
+      "path": "paper/ecological_informatics/figure_data/fig04_contrast_summary.csv",
+      "bytes": 1907,
+      "sha256": "816c6bfd767868d3e250551d06e1cb6187021614292db1dfa79b1d00cc94a36f"
+    },
+    {
+      "path": "paper/ecological_informatics/figure_data/fig04_diversity_bird_effects.csv",
+      "bytes": 373,
+      "sha256": "53513db67c707b55c9a1c211eb593d89342409a08fbf847a19407eb8e770cb41"
+    }
+  ],
+  "outputs": [
+    {
+      "path": "paper/ecological_informatics/figures/fig03_bird_level_evidence.pdf",
+      "bytes": 27146,
+      "sha256": "7a74aea73d62f0b1434bf0d6cd9ac4e04da774ccb3f1d13d808d4639f1de62c8"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig03_bird_level_evidence.svg",
+      "bytes": 37875,
+      "sha256": "36af314ea1397d9c2b3a3b5dd3b5e55295c76dfec731fe50e815a9e662ae3afd"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig03_bird_level_evidence.png",
+      "bytes": 217461,
+      "sha256": "5d344a3defd8205f3b26587dc0f39548a53b92c7a939d9c1a08c72c6feee38c6"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/figs03_external_diagnostics.pdf",
+      "bytes": 22916,
+      "sha256": "e926381feb44b3805641e3e34c11074ae81cbea40cf575a0a7603fcc4daac123"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/figs03_external_diagnostics.svg",
+      "bytes": 31035,
+      "sha256": "3802bfd85a4aa117f32eec4cffa112f5fa262ef735773c8f5201c64ed94573b1"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/figs03_external_diagnostics.png",
+      "bytes": 165511,
+      "sha256": "8bffff859d0ad29b1682594f759a4f2b11850c2ac64aebc0b3f03f7cf45e6d15"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig04_mechanism_and_sources.pdf",
+      "bytes": 26722,
+      "sha256": "92cf7747d8f60df2dea05246dc3fa4e5f4872e6f52eb20bc0e41cdc45fbc78af"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig04_mechanism_and_sources.svg",
+      "bytes": 35110,
+      "sha256": "d4bfef89fc0aa07ca51379d8d31ae72aa8548625ced938a42d8127ced8553da5"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig04_mechanism_and_sources.png",
+      "bytes": 256346,
+      "sha256": "e8576e2135a06177f1ec9dee87983d2916b036564ae5b679385d5753ce18195d"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/figs04_source_composition_arms.pdf",
+      "bytes": 22733,
+      "sha256": "926755754db3501b77a8366e73ae39bd9b1f7903a3f001aee6a6387984aba469"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/figs04_source_composition_arms.svg",
+      "bytes": 21791,
+      "sha256": "a88b15d13e9bfc95e3f2185ce94a634f23201aeaa72c8e4e06efd81a95a2ddb3"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/figs04_source_composition_arms.png",
+      "bytes": 169716,
+      "sha256": "1fb371746b4c6da28335aed546a8564433cb7417d016643f82ef05726d7b029d"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig02_cohort_spatial_coverage.pdf",
+      "bytes": 183055,
+      "sha256": "8f4784b109989e5b094499ca1555090e4e628a188f6db665ea90982e4a53519f"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig02_cohort_spatial_coverage.svg",
+      "bytes": 431012,
+      "sha256": "e8b200378d41145b5f82d550d0e92ba7f910b386017d680bfc01fe9904526fdd"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig02_cohort_spatial_coverage.png",
+      "bytes": 610720,
+      "sha256": "ac85742bb70942cca3d4cd830d8d38415712714c1313b36e5e9c9624b0e0189e"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig01_study_workflow.pdf",
+      "bytes": 28089,
+      "sha256": "12963f57f9c5aa4e2a7f1d68eac19f51d742a9a01820ccad091b3d5f404c0cf5"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig01_study_workflow.svg",
+      "bytes": 23392,
+      "sha256": "6c4342bb663fd06639716d9d3008b855639609316e132bf08f09f8ae13d68227"
+    },
+    {
+      "path": "paper/ecological_informatics/figures/fig01_study_workflow.png",
+      "bytes": 371912,
+      "sha256": "ece3447f474054100d45a08759d075110c9942ffb0d59893b4c9ed72fc0cf852"
+    }
+  ]
+}

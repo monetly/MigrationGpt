@@ -1,0 +1,14 @@
+section,label,analysis_class,mean,ci_low,ci_high,positive_birds,total_birds,training_windows,source_birds,selected_arm,arm
+component_probe,Genuine vs shuffled source,pre-specified,0.05717778205871582,0.021677049001057946,0.10132444699605307,6,6,,,true,
+component_probe,Shared transfer + BirdFlow,sensitivity,0.12776550849278767,0.04160858790079752,0.22877768278121946,5,6,,,false,
+component_probe,Fine-scale transfer + BirdFlow,sensitivity,0.043563946088155114,-0.0008042017618815107,0.09777553081512451,4,6,,,false,
+component_probe,BirdFlow × transfer,exploratory,0.006437830130259197,-0.028685426712036128,0.040325780709584556,4,6,,,false,
+source_arm,American Woodcock only,sensitivity,0.14742302497227985,0.052855896949768076,0.2759200056393941,6,6,69,47,false,single_amewoo
+source_arm,Turkey Vulture only,sensitivity,0.13561256726582846,0.013928898175557458,0.2791574577490487,5,6,69,36,false,single_turvul
+source_arm,Long-billed Curlew only,sensitivity,0.08906071980794272,0.02668713728586833,0.16775965690612793,5,6,69,29,false,single_lobcur
+source_arm,Without American Woodcock,sensitivity,0.22360326449076337,0.1236776351928711,0.32417080402374265,6,6,138,65,false,leave_out_amewoo
+source_arm,Without Turkey Vulture,sensitivity,0.30846712986628216,0.1523548205693563,0.48289743661880496,6,6,138,76,false,leave_out_turvul
+source_arm,Without Long-billed Curlew,sensitivity,0.2816788991292318,0.11960623264312743,0.42873134613037106,5,6,138,83,false,leave_out_lobcur
+source_arm,Three-source model,pre-specified,0.4116293867429097,0.2765052080154419,0.5620809753735859,6,6,207,112,true,all_three
+source_arm,"Three-source, size matched",sensitivity,0.059650937716166176,-0.012270657221476237,0.12791317303975422,4,6,69,58,false,all_three_size_matched
+quantity_composition_control,Equal-size composition contrast,sensitivity,-0.06438116629918421,-0.15521020491917936,0.01774563921822445,2,6,69,58,false,

@@ -1,5 +1,5 @@
 Cross-species pretraining improved fine-scale Bald Eagle prediction.
 Genuine source order beat a marginal-preserving sequence shuffle.
-A locked independent Argos cohort confirmed the S2 NLL benefit.
+A locked independent Argos cohort confirmed the fine-scale log-loss gain.
 Equal-sized controls did not support a causal species-diversity claim.
 External accuracy improved while probability calibration worsened.

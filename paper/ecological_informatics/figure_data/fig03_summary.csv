@@ -1,0 +1,14 @@
+layer,contrast,metric,mean,ci_low,ci_high,positive_birds,total_birds,test_method,p_one_sided
+development_component_probe,Genuine versus shuffled source signal,s1_nll,0.00455349882443746,-0.0014775415261586505,0.011395321289698281,3,6,exact_sign_flip,0.15625
+development_component_probe,Genuine versus shuffled source signal,s2_nll,0.05717778205871582,0.021677049001057946,0.10132444699605307,6,6,exact_sign_flip,0.015625
+development_component_probe,Genuine versus shuffled source signal,joint_nll,0.06173128088315328,0.024058190981547035,0.10458295941352845,6,6,exact_sign_flip,0.015625
+development_component_probe,Genuine versus shuffled source signal,s2_top1,0.011490078829228879,-0.0002587243914604187,0.028058421177168686,4,6,exact_sign_flip,0.09375
+development_transfer_contrast,Three-source transfer versus target-only,s1_nll,0.019634445508321125,-0.004040247698624929,0.054667699833710996,4,6,exact_sign_flip,0.15625
+development_transfer_contrast,Three-source transfer versus target-only,s2_nll,0.4116293867429097,0.2765052080154419,0.5620809753735859,6,6,exact_sign_flip,0.015625
+development_transfer_contrast,Three-source transfer versus target-only,joint_nll,0.43126383225123094,0.28255302061637244,0.5841923207044601,6,6,exact_sign_flip,0.015625
+development_transfer_contrast,Three-source transfer versus target-only,s2_top1,0.052422886776427424,0.007239145723481971,0.10141868758946658,5,6,exact_sign_flip,0.03125
+external_validation,Three-source transfer versus target-only,s1_nll,1.7443925317728293,1.5569906726873144,1.9355707567367917,53,53,exact_binomial_sign_test,1.1102230246251565e-16
+external_validation,Three-source transfer versus target-only,s2_nll,0.2814542158594671,0.14620232937470926,0.43433268189430235,36,53,exact_binomial_sign_test,0.006330167901207107
+external_validation,Three-source transfer versus target-only,joint_nll,2.0258467476322966,1.761512762443075,2.3071598451542403,53,53,exact_binomial_sign_test,1.1102230246251565e-16
+external_validation,Three-source transfer versus target-only,s2_top1,0.01750046978089607,0.009850351683760307,0.026701081998751687,27,53,exact_binomial_sign_test,1.0803341865539551e-7
+external_validation,Three-source transfer versus target-only,s2_ece_reduction,-0.04628209191251476,-0.05703919516366746,-0.0359291304776199,51,53,exact_binomial_sign_test,1.5898393712632242e-13

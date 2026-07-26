@@ -80,8 +80,7 @@ Experiments use bird-level splits, leave-one-bird-out temperature fitting where 
 MigrationGpt/
 ├── src/
 │   ├── models/                  # spatial tokenizer, predictor, BirdFlow prior, rollout
-│   ├── evaluation/              # trajectory, occupancy, calibration, and ecological metrics
-│   └── pre_process/             # telemetry cleaning and resampling
+│   └── evaluation/              # trajectory, occupancy, calibration, and ecological metrics
 ├── scripts/                     # data, training, evaluation, audit, and milestone entry points
 ├── configs/                     # frozen M6–M10 protocols and experiment contracts
 ├── tests/                       # model, data-firewall, evaluator, and evidence tests
@@ -93,7 +92,6 @@ MigrationGpt/
 
 Useful entry points:
 
-- [Project guide](docs/PROJECT_GUIDE.md)
 - [Hierarchical spatial encoding](docs/KRONOS_SPATIAL_ENCODING.md)
 - [Trajectory prediction pipeline](docs/TRAJECTORY_PREDICTION.md)
 - [Ecological evaluation](docs/ECOLOGICAL_EVALUATION.md)
@@ -103,7 +101,7 @@ Useful entry points:
 
 ## Installation
 
-The recorded development runtime is Python 3.10. The pinned requirements reflect the GPU research environment; `flash-attn` and `bitsandbytes` require a compatible PyTorch/CUDA setup. CPU is sufficient for many unit tests and report-generation steps, but full training is intended for a CUDA machine.
+The recorded development runtime is Python 3.10. CPU is sufficient for many unit tests and report-generation steps, but full training is intended for a CUDA machine.
 
 ```bash
 git clone https://github.com/monetly/MigrationGpt.git
@@ -178,7 +176,3 @@ latexmk -pdf -interaction=nonstopmode -halt-on-error migrationgpt_manuscript.tex
 ```
 
 The draft contains placeholders for author details, funding, CRediT roles, archival DOI, and final data-use language. It should not be submitted until the author checklist in the [manuscript README](paper/ecological_informatics/README.md) is complete and the frozen analyses have been replayed or independently audited in a clean environment.
-
-## Legacy path
-
-The original Qwen + H3 language-model workflow is still available through `scripts/train.py`, `scripts/inference.py`, and the preprocessing utilities. It is retained for historical reproduction and exploratory perplexity analysis. The M9–M10 publication evidence described above comes from the hierarchical trajectory-prediction pipeline, not from the legacy Qwen perplexity workflow.

@@ -1,12 +1,6 @@
 """Trajectory modelling helpers and the Kronos spatial tokenizer."""
 
 from .birdflow import BirdFlowPrior  # noqa: F401
-from .encoding import (  # noqa: F401
-    HybridEncodingConfig,
-    MigrationSequenceDataset,
-    SequenceWindowConfig,
-    TelemetryFeatureEngineer,
-)
 from .kronos_spatial import (  # noqa: F401
     KronosSpatialTokenizer,
     KronosSpatialTokenizerConfig,
@@ -20,17 +14,6 @@ from .kronos_spatial_data import (  # noqa: F401
     TrajectoryColumns,
     encode_spatial_dataframe,
     fit_standardizer_from_dataset,
-)
-from .tokenizer_utils import (  # noqa: F401
-    collect_h3_vocabulary,
-    create_h3_only_tokenizer,
-    ensure_tokenizer_has_h3_tokens,
-    load_h3_vocabulary,
-    replace_qwen_vocabulary,
-    save_h3_vocabulary,
-)
-from .training import (  # noqa: F401
-    compute_perplexity_by_bird,
 )
 from .trajectory_prediction_data import (  # noqa: F401
     PopulationGroupBatchSampler,
@@ -52,18 +35,6 @@ from .trajectory_rollout import (  # noqa: F401
 )
 
 __all__ = [
-    # V1 (legacy)
-    "HybridEncodingConfig",
-    "MigrationSequenceDataset",
-    "SequenceWindowConfig",
-    "TelemetryFeatureEngineer",
-    "collect_h3_vocabulary",
-    "ensure_tokenizer_has_h3_tokens",
-    "load_h3_vocabulary",
-    "save_h3_vocabulary",
-    "replace_qwen_vocabulary",
-    "create_h3_only_tokenizer",
-    "compute_perplexity_by_bird",
     # Kronos spatial tokenizer
     "KronosSpatialTokenizer",
     "KronosSpatialTokenizerConfig",
