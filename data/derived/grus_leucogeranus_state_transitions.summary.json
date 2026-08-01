@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "source_weekly_tokens": "data/derived/grus_leucogeranus_weekly_tokens.csv",
+  "state_definitions": {
+    "cross_s1": "move when target spatial_coarse_id differs from current spatial_coarse_id",
+    "geo250": "move when next weekly location is more than 250 km from current location"
+  },
+  "grain": "one adjacent weekly transition within one bird and one trajectory segment",
+  "rows": 159,
+  "bird_count": 7,
+  "segment_count_with_transitions": 9,
+  "duplicate_transition_keys": 0,
+  "split_bird_overlap": [],
+  "unassigned_birds": [],
+  "all": {
+    "transitions": 159,
+    "birds": [
+      "Grus leucogeranus_sc_31994674",
+      "Grus leucogeranus_sc_32052779",
+      "Grus leucogeranus_sc_34486900",
+      "Grus leucogeranus_sc_34558161",
+      "Grus leucogeranus_sc_34594059",
+      "Grus leucogeranus_sc_3864AD7A3",
+      "Grus leucogeranus_sc_3864AE694"
+    ],
+    "cross_s1": {
+      "stay": 135,
+      "move": 24
+    },
+    "geo250": {
+      "stay": 136,
+      "move": 23
+    },
+    "geo250_threshold_km": 250.0
+  },
+  "training": {
+    "transitions": 110,
+    "birds": [
+      "Grus leucogeranus_sc_31994674",
+      "Grus leucogeranus_sc_34486900",
+      "Grus leucogeranus_sc_34594059",
+      "Grus leucogeranus_sc_3864AD7A3",
+      "Grus leucogeranus_sc_3864AE694"
+    ],
+    "cross_s1": {
+      "stay": 94,
+      "move": 16
+    },
+    "geo250": {
+      "stay": 94,
+      "move": 16
+    },
+    "geo250_threshold_km": 250.0
+  },
+  "validation": {
+    "transitions": 49,
+    "birds": [
+      "Grus leucogeranus_sc_32052779",
+      "Grus leucogeranus_sc_34558161"
+    ],
+    "cross_s1": {
+      "stay": 41,
+      "move": 8
+    },
+    "geo250": {
+      "stay": 42,
+      "move": 7
+    },
+    "geo250_threshold_km": 250.0
+  }
+}

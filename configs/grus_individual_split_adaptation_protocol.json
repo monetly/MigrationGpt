@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "experiment": "grus_leucogeranus_individual_split_adaptation",
+  "status": "FROZEN_BEFORE_INDIVIDUAL_SPLIT_TRAINING",
+  "scope": "Pilot target-scarce adaptation of the frozen transfer Transformer using weekly Siberian Crane tokens. The split is by individual bird, never by random weekly rows.",
+  "species": "Grus leucogeranus",
+  "inputs": {
+    "tracking_csv": "data/inference/Grus leucogeranus_sc.csv",
+    "tokenizer_dir": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best",
+    "occurrence_prior_npz": "data/inference/grus_leucogeranus_transformer_prediction/Grus_leucogeranus_occurrence_only_prior.npz",
+    "weekly_tokens_csv": "data/derived/grus_leucogeranus_weekly_tokens.csv"
+  },
+  "weekly_sampling": {
+    "maximum_history": 64
+  },
+  "base_checkpoint": {
+    "seed": 42,
+    "path": "results/m9d_multisource_pretraining/seed_42/all_three/target_finetune/stage_2/best"
+  },
+  "split": {
+    "unit": "bird",
+    "seed": 42,
+    "validation_fraction": 0.2857142857142857,
+    "training_bird_ids": [
+      "Grus leucogeranus_sc_31994674",
+      "Grus leucogeranus_sc_34486900",
+      "Grus leucogeranus_sc_34594059",
+      "Grus leucogeranus_sc_3864AD7A3",
+      "Grus leucogeranus_sc_3864AE694"
+    ],
+    "validation_bird_ids": [
+      "Grus leucogeranus_sc_32052779",
+      "Grus leucogeranus_sc_34558161"
+    ],
+    "test_bird_ids": []
+  },
+  "training": {
+    "stage": 2,
+    "sequence_length": 64,
+    "stride": 64,
+    "min_sequence_length": 8,
+    "epochs": 30,
+    "batch_size": 4,
+    "learning_rate": 0.00001,
+    "weight_decay": 0.01,
+    "fixed_birdflow_prior_scale": true,
+    "birdflow_transition_weight": 0.0,
+    "checkpoint_selection_metric": "loss",
+    "device": "auto",
+    "seed": 42
+  },
+  "candidate_decoder": {
+    "source": "M12 development-selected interface",
+    "candidates": "current S1, top-3 target-week occurrence-prior S1 codes, and one 0.5x continuation of the latest observed displacement",
+    "birdflow_top_k": 3,
+    "motion_multiplier": 0.5,
+    "motion_scale_km": 100.0,
+    "motion_log_weight": 1.0,
+    "stay_log_bonus": 0.0,
+    "fine_log_weight": 1.0,
+    "target_coordinate_or_code_used_for_generation_or_ranking": false
+  },
+  "evaluation": {
+    "individual_overlap_required": false,
+    "validation_is_not_external_confirmation": true,
+    "comparators": ["geographic_persistence", "zero_shot_transfer"]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "experiment": "grus_leucogeranus_state_gate",
+  "species": "Grus leucogeranus",
+  "input_transitions": "data/derived/grus_leucogeranus_state_transitions.csv",
+  "split_protocol": "configs/grus_individual_split_adaptation_protocol.json",
+  "targets": ["state_cross_s1", "state_geo250"],
+  "features": [
+    "current_lat_norm",
+    "current_lon_norm",
+    "season_sin",
+    "season_cos",
+    "history_distance_log1p_km",
+    "history_speed_log1p_kmh",
+    "history_bearing_sin",
+    "history_bearing_cos",
+    "history_available",
+    "segment_age_weeks_log1p"
+  ],
+  "feature_policy": "Features are computed only from the current and prior observations; target coordinates and target token IDs are excluded.",
+  "model": {
+    "architecture": "single linear logit",
+    "class_weighting": "positive class weighted by training negative/positive count",
+    "threshold": "selected on training split by balanced accuracy"
+  },
+  "training": {
+    "seed": 42,
+    "epochs": 500,
+    "learning_rate": 0.03,
+    "weight_decay": 0.01,
+    "device": "cpu"
+  },
+  "baseline": "always stay",
+  "outputs": {
+    "root": "results/grus_leucogeranus_state_gate"
+  }
+}

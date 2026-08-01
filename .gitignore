@@ -32,6 +32,20 @@ htmlcov/
 
 # Project Specific - Data and Results
 data/
+!data/
+data/*
+!data/inference/
+data/inference/*
+!data/inference/grus_leucogeranus_prediction/
+data/inference/grus_leucogeranus_prediction/*
+!data/inference/grus_leucogeranus_prediction/grus_leucogeranus_trajectory_predictions.csv
+!data/inference/grus_leucogeranus_prediction/grus_leucogeranus_prediction_summary.json
+!data/inference/grus_leucogeranus_prediction/Grus_leucogeranus_birdflow_prior.npz
+!data/inference/grus_leucogeranus_transformer_prediction/
+data/inference/grus_leucogeranus_transformer_prediction/*
+!data/inference/grus_leucogeranus_transformer_prediction/grus_leucogeranus_transformer_predictions.csv
+!data/inference/grus_leucogeranus_transformer_prediction/grus_leucogeranus_transformer_prediction_summary.json
+!data/inference/grus_leucogeranus_transformer_prediction/Grus_leucogeranus_occurrence_only_prior.npz
 results/
 outputs/
 checkpoints/

@@ -1,0 +1,189 @@
+{
+  "experiment": "grus_leucogeranus_individual_split_adaptation",
+  "checkpoint": "/home/liuxh/opensource/MigrationGpt/results/grus_leucogeranus_individual_split/seed_42/stage_2/best",
+  "validation_birds": [
+    "Grus leucogeranus_sc_32052779",
+    "Grus leucogeranus_sc_34558161"
+  ],
+  "validation_transitions": 49,
+  "candidate": {
+    "pooled": {
+      "transitions": 49,
+      "mean_error_km": 237.37080724793984,
+      "median_error_km": 23.072892863548027,
+      "s1_top1": 0.6938775510204082,
+      "joint_top1": 0.4489795918367347,
+      "radius_100km": 0.5714285714285714,
+      "radius_250km": 0.6326530612244898,
+      "radius_500km": 0.8367346938775511
+    },
+    "equal_bird": {
+      "mean_error_km": 227.45404718420417,
+      "median_error_km": 22.950062092215923,
+      "s1_top1": 0.7017543859649122,
+      "joint_top1": 0.45350877192982453,
+      "radius_100km": 0.5631578947368421,
+      "radius_250km": 0.6228070175438596,
+      "radius_500km": 0.8570175438596491
+    },
+    "per_bird": [
+      {
+        "bird": "Grus leucogeranus_sc_32052779",
+        "transitions": 30,
+        "mean_error_km": 271.62870564993585,
+        "median_error_km": 23.80262478462235,
+        "s1_top1": 0.6666666666666666,
+        "joint_top1": 0.43333333333333335,
+        "radius_100km": 0.6,
+        "radius_250km": 0.6666666666666666,
+        "radius_500km": 0.7666666666666667
+      },
+      {
+        "bird": "Grus leucogeranus_sc_34558161",
+        "transitions": 19,
+        "mean_error_km": 183.27938871847246,
+        "median_error_km": 22.0974993998095,
+        "s1_top1": 0.7368421052631579,
+        "joint_top1": 0.47368421052631576,
+        "radius_100km": 0.5263157894736842,
+        "radius_250km": 0.5789473684210527,
+        "radius_500km": 0.9473684210526315
+      }
+    ]
+  },
+  "persistence": {
+    "pooled": {
+      "transitions": 49,
+      "mean_error_km": 148.86836796452084,
+      "median_error_km": 20.046676833445694,
+      "s1_top1": 0.8367346938775511,
+      "joint_top1": 0.673469387755102,
+      "radius_100km": 0.8571428571428571,
+      "radius_250km": 0.8571428571428571,
+      "radius_500km": 0.8775510204081632
+    },
+    "equal_bird": {
+      "mean_error_km": 135.32431106736271,
+      "median_error_km": 18.417880221789872,
+      "s1_top1": 0.8377192982456141,
+      "joint_top1": 0.6850877192982456,
+      "radius_100km": 0.8640350877192983,
+      "radius_250km": 0.8640350877192983,
+      "radius_500km": 0.8903508771929824
+    },
+    "per_bird": [
+      {
+        "bird": "Grus leucogeranus_sc_32052779",
+        "transitions": 30,
+        "mean_error_km": 195.65692815470368,
+        "median_error_km": 16.68905805740098,
+        "s1_top1": 0.8333333333333334,
+        "joint_top1": 0.6333333333333333,
+        "radius_100km": 0.8333333333333334,
+        "radius_250km": 0.8333333333333334,
+        "radius_500km": 0.8333333333333334
+      },
+      {
+        "bird": "Grus leucogeranus_sc_34558161",
+        "transitions": 19,
+        "mean_error_km": 74.99169398002175,
+        "median_error_km": 20.14670238617876,
+        "s1_top1": 0.8421052631578947,
+        "joint_top1": 0.7368421052631579,
+        "radius_100km": 0.8947368421052632,
+        "radius_250km": 0.8947368421052632,
+        "radius_500km": 0.9473684210526315
+      }
+    ]
+  },
+  "neural": {
+    "pooled": {
+      "transitions": 49,
+      "mean_error_km": 5280.938239956845,
+      "median_error_km": 7093.086422505321,
+      "s1_top1": 0.2653061224489796,
+      "joint_top1": 0.1836734693877551,
+      "radius_100km": 0.2653061224489796,
+      "radius_250km": 0.2653061224489796,
+      "radius_500km": 0.2653061224489796
+    },
+    "equal_bird": {
+      "mean_error_km": 5563.469616320575,
+      "median_error_km": 7486.374832901809,
+      "s1_top1": 0.21666666666666667,
+      "joint_top1": 0.15,
+      "radius_100km": 0.21666666666666667,
+      "radius_250km": 0.21666666666666667,
+      "radius_500km": 0.21666666666666667
+    },
+    "per_bird": [
+      {
+        "bird": "Grus leucogeranus_sc_32052779",
+        "transitions": 30,
+        "mean_error_km": 4304.920757973054,
+        "median_error_km": 7048.313301787366,
+        "s1_top1": 0.43333333333333335,
+        "joint_top1": 0.3,
+        "radius_100km": 0.43333333333333335,
+        "radius_250km": 0.43333333333333335,
+        "radius_500km": 0.43333333333333335
+      },
+      {
+        "bird": "Grus leucogeranus_sc_34558161",
+        "transitions": 19,
+        "mean_error_km": 6822.018474668096,
+        "median_error_km": 7924.436364016253,
+        "s1_top1": 0.0,
+        "joint_top1": 0.0,
+        "radius_100km": 0.0,
+        "radius_250km": 0.0,
+        "radius_500km": 0.0
+      }
+    ]
+  },
+  "oracle_s1": {
+    "pooled": {
+      "transitions": 49,
+      "mean_error_km": 137.4400277152021,
+      "median_error_km": 22.0974993998095,
+      "s1_top1": 1.0,
+      "joint_top1": 0.46938775510204084,
+      "radius_100km": 0.5918367346938775,
+      "radius_250km": 0.7142857142857143,
+      "radius_500km": 0.9591836734693877
+    },
+    "equal_bird": {
+      "mean_error_km": 143.5082518695122,
+      "median_error_km": 21.65793628294152,
+      "s1_top1": 1.0,
+      "joint_top1": 0.47017543859649125,
+      "radius_100km": 0.5798245614035087,
+      "radius_250km": 0.6798245614035088,
+      "radius_500km": 0.9666666666666667
+    },
+    "per_bird": [
+      {
+        "bird": "Grus leucogeranus_sc_32052779",
+        "transitions": 30,
+        "mean_error_km": 116.47707154576709,
+        "median_error_km": 21.218373166073537,
+        "s1_top1": 1.0,
+        "joint_top1": 0.4666666666666667,
+        "radius_100km": 0.6333333333333333,
+        "radius_250km": 0.8333333333333334,
+        "radius_500km": 0.9333333333333333
+      },
+      {
+        "bird": "Grus leucogeranus_sc_34558161",
+        "transitions": 19,
+        "mean_error_km": 170.53943219325734,
+        "median_error_km": 22.0974993998095,
+        "s1_top1": 1.0,
+        "joint_top1": 0.47368421052631576,
+        "radius_100km": 0.5263157894736842,
+        "radius_250km": 0.5263157894736842,
+        "radius_500km": 1.0
+      }
+    ]
+  }
+}

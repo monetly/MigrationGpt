@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "experiment": "grus_leucogeranus_zero_shot_transformer_prediction",
+  "status": "FROZEN_BEFORE_TRANSFORMER_SCORING",
+  "scope": "Exploratory zero-shot application of the five frozen M9d all-three transfer Transformer checkpoints to Siberian Crane weekly tracking histories. No Siberian Crane observation is used to update model weights or select decoder hyperparameters.",
+  "species": "Grus leucogeranus",
+  "inputs": {
+    "tracking_csv": "data/inference/Grus leucogeranus_sc.csv",
+    "combined_csv": "data/inference/Grus leucogeranus_combined.csv",
+    "occurrence_only_rule": "source_file is null",
+    "tokenizer_dir": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best"
+  },
+  "models": {
+    "label": "m9d_all_three_target_finetuned_transfer",
+    "seeds": [42, 43, 44, 45, 46],
+    "checkpoint_template": "results/m9d_multisource_pretraining/seed_{seed}/all_three/target_finetune/stage_2/best",
+    "weight_updates_on_grus": false,
+    "temperature": 1.0
+  },
+  "weekly_sampling": {
+    "selection": "one real observation per individual and ISO year-week nearest Thursday 12:00 UTC",
+    "interpolation": false,
+    "iso_week_53_policy": "drop",
+    "gap_policy": "split at non-consecutive ISO weeks",
+    "maximum_history": 64
+  },
+  "occurrence_prior": {
+    "week_count": 52,
+    "s1_vocabulary_size": 256,
+    "uniform_mixture": 0.05,
+    "empty_week_fallback": "all-week occurrence S1 distribution",
+    "transitions": null,
+    "evaluation_tracking_rows_allowed": false
+  },
+  "candidate_decoder": {
+    "source": "M12 development-selected interface",
+    "candidates": "current S1, top-3 target-week occurrence-prior S1 codes, and one 0.5x continuation of the latest observed displacement",
+    "birdflow_top_k": 3,
+    "motion_multiplier": 0.5,
+    "motion_scale_km": 100.0,
+    "motion_log_weight": 1.0,
+    "stay_log_bonus": 0.0,
+    "fine_log_weight": 1.0,
+    "target_coordinate_or_code_used_for_generation_or_ranking": false
+  },
+  "evaluation": {
+    "prediction_rows": "transitions only; initial observations are excluded",
+    "primary_descriptive_metrics": [
+      "candidate-routed point error",
+      "S1 top-1",
+      "joint S1-S2 top-1",
+      "candidate S1 recall",
+      "oracle-S1 conditional S2 NLL",
+      "oracle-S1 conditional S2 top-1"
+    ],
+    "comparators": [
+      "geographic persistence",
+      "free neural S1-S2 decoding",
+      "occurrence-prior S1 plus Transformer S2"
+    ],
+    "inference_unit": "bird",
+    "confirmatory_claim": false
+  },
+  "outputs": {
+    "directory": "data/inference/grus_leucogeranus_transformer_prediction",
+    "predictions_csv": "grus_leucogeranus_transformer_predictions.csv",
+    "summary_json": "grus_leucogeranus_transformer_prediction_summary.json",
+    "occurrence_prior_npz": "Grus_leucogeranus_occurrence_only_prior.npz"
+  }
+}

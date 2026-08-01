@@ -1,0 +1,706 @@
+{
+  "schema_version": 1,
+  "experiment": "grus_leucogeranus_zero_shot_transformer_prediction",
+  "status": "COMPLETE_ZERO_SHOT_TRANSFORMER_SCORING",
+  "scope": "Exploratory zero-shot application of the five frozen M9d all-three transfer Transformer checkpoints to Siberian Crane weekly tracking histories. No Siberian Crane observation is used to update model weights or select decoder hyperparameters.",
+  "device": "cpu",
+  "species": "Grus leucogeranus",
+  "models": {
+    "label": "m9d_all_three_target_finetuned_transfer",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "ensemble": "arithmetic mean of seed-level categorical probabilities",
+    "grus_weight_updates": false
+  },
+  "cohort": {
+    "birds": 7,
+    "weekly_nodes": 170,
+    "segments": 11,
+    "prediction_transitions": 159,
+    "initial_nodes_excluded_from_predictions": 11
+  },
+  "occurrence_only_prior_audit": {
+    "raw_occurrence_rows": 2608,
+    "in_domain_occurrence_rows": 2606,
+    "out_of_domain_occurrence_rows": 2,
+    "occurrence_individuals": 135,
+    "empty_weeks_using_global_fallback": [
+      27
+    ],
+    "evaluation_bird_identifier_overlap": 0,
+    "transitions_in_prior": false
+  },
+  "candidate_decoder": {
+    "source": "M12 development-selected interface",
+    "candidates": "current S1, top-3 target-week occurrence-prior S1 codes, and one 0.5x continuation of the latest observed displacement",
+    "birdflow_top_k": 3,
+    "motion_multiplier": 0.5,
+    "motion_scale_km": 100.0,
+    "motion_log_weight": 1.0,
+    "stay_log_bonus": 0.0,
+    "fine_log_weight": 1.0,
+    "target_coordinate_or_code_used_for_generation_or_ranking": false
+  },
+  "metrics": {
+    "decoders": {
+      "candidate": {
+        "pooled": {
+          "transitions": 159,
+          "mean_error_km": 466.84620560746436,
+          "median_error_km": 389.9022262167261,
+          "s1_top1": 0.7421383647798742,
+          "joint_top1": 0.1069182389937107,
+          "radius_100km": 0.1761006289308176,
+          "radius_250km": 0.3584905660377358,
+          "radius_500km": 0.6289308176100629
+        },
+        "equal_bird": {
+          "mean_error_km": 466.92801741636407,
+          "median_error_km": 380.42765695477067,
+          "s1_top1": 0.7466742894101613,
+          "joint_top1": 0.10240655401945724,
+          "radius_100km": 0.17095157247958606,
+          "radius_250km": 0.32602281433229774,
+          "radius_500km": 0.6357629865755017
+        },
+        "per_bird": [
+          {
+            "bird": "Grus leucogeranus_sc_31994674",
+            "transitions": 30,
+            "mean_error_km": 457.8922155800895,
+            "median_error_km": 248.14763859053193,
+            "s1_top1": 0.6666666666666666,
+            "joint_top1": 0.2,
+            "radius_100km": 0.3,
+            "radius_250km": 0.5,
+            "radius_500km": 0.5666666666666667
+          },
+          {
+            "bird": "Grus leucogeranus_sc_32052779",
+            "transitions": 30,
+            "mean_error_km": 524.5580191530795,
+            "median_error_km": 571.8001543499986,
+            "s1_top1": 0.7,
+            "joint_top1": 0.13333333333333333,
+            "radius_100km": 0.2,
+            "radius_250km": 0.4666666666666667,
+            "radius_500km": 0.5
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34486900",
+            "transitions": 19,
+            "mean_error_km": 446.37938015791815,
+            "median_error_km": 389.6869539127732,
+            "s1_top1": 0.8421052631578947,
+            "joint_top1": 0.0,
+            "radius_100km": 0.10526315789473684,
+            "radius_250km": 0.15789473684210525,
+            "radius_500km": 0.7368421052631579
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34558161",
+            "transitions": 19,
+            "mean_error_km": 489.18282747535017,
+            "median_error_km": 390.0730559127329,
+            "s1_top1": 0.7368421052631579,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.05263157894736842,
+            "radius_500km": 0.6842105263157895
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34594059",
+            "transitions": 21,
+            "mean_error_km": 464.70678540527877,
+            "median_error_km": 390.0429560437693,
+            "s1_top1": 0.9047619047619048,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.047619047619047616,
+            "radius_500km": 0.7619047619047619
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AD7A3",
+            "transitions": 31,
+            "mean_error_km": 420.3874165346961,
+            "median_error_km": 222.3039951061487,
+            "s1_top1": 0.7096774193548387,
+            "joint_top1": 0.16129032258064516,
+            "radius_100km": 0.25806451612903225,
+            "radius_250km": 0.6129032258064516,
+            "radius_500km": 0.6451612903225806
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AE694",
+            "transitions": 9,
+            "mean_error_km": 465.38947760813596,
+            "median_error_km": 450.93884476744046,
+            "s1_top1": 0.6666666666666666,
+            "joint_top1": 0.2222222222222222,
+            "radius_100km": 0.3333333333333333,
+            "radius_250km": 0.4444444444444444,
+            "radius_500km": 0.5555555555555556
+          }
+        ]
+      },
+      "neural": {
+        "pooled": {
+          "transitions": 159,
+          "mean_error_km": 7545.52792469618,
+          "median_error_km": 7554.88985815148,
+          "s1_top1": 0.0,
+          "joint_top1": 0.0,
+          "radius_100km": 0.0,
+          "radius_250km": 0.0,
+          "radius_500km": 0.0
+        },
+        "equal_bird": {
+          "mean_error_km": 7518.557791350663,
+          "median_error_km": 7868.454487714175,
+          "s1_top1": 0.0,
+          "joint_top1": 0.0,
+          "radius_100km": 0.0,
+          "radius_250km": 0.0,
+          "radius_500km": 0.0
+        },
+        "per_bird": [
+          {
+            "bird": "Grus leucogeranus_sc_31994674",
+            "transitions": 30,
+            "mean_error_km": 7626.822334051506,
+            "median_error_km": 8087.6839338691625,
+            "s1_top1": 0.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_32052779",
+            "transitions": 30,
+            "mean_error_km": 7833.726176047917,
+            "median_error_km": 8485.628954532305,
+            "s1_top1": 0.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34486900",
+            "transitions": 19,
+            "mean_error_km": 7239.807024563208,
+            "median_error_km": 7552.32597865801,
+            "s1_top1": 0.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34558161",
+            "transitions": 19,
+            "mean_error_km": 7241.211996052284,
+            "median_error_km": 7552.150335726741,
+            "s1_top1": 0.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34594059",
+            "transitions": 21,
+            "mean_error_km": 7395.1648407993325,
+            "median_error_km": 7555.041639201192,
+            "s1_top1": 0.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AD7A3",
+            "transitions": 31,
+            "mean_error_km": 7629.3687347166415,
+            "median_error_km": 8486.130307684338,
+            "s1_top1": 0.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AE694",
+            "transitions": 9,
+            "mean_error_km": 7663.803433223752,
+            "median_error_km": 7360.220264327478,
+            "s1_top1": 0.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          }
+        ]
+      },
+      "prior_transformer": {
+        "pooled": {
+          "transitions": 159,
+          "mean_error_km": 1070.2925841452002,
+          "median_error_km": 1207.0851007062727,
+          "s1_top1": 0.37735849056603776,
+          "joint_top1": 0.11320754716981132,
+          "radius_100km": 0.1320754716981132,
+          "radius_250km": 0.3018867924528302,
+          "radius_500km": 0.3522012578616352
+        },
+        "equal_bird": {
+          "mean_error_km": 1097.8468091844727,
+          "median_error_km": 713.5948262364183,
+          "s1_top1": 0.3428101744376301,
+          "joint_top1": 0.10701484895033282,
+          "radius_100km": 0.12130056323604711,
+          "radius_250km": 0.24833589349718382,
+          "radius_500km": 0.3214980615902275
+        },
+        "per_bird": [
+          {
+            "bird": "Grus leucogeranus_sc_31994674",
+            "transitions": 30,
+            "mean_error_km": 944.1233133560246,
+            "median_error_km": 478.58299708306487,
+            "s1_top1": 0.5333333333333333,
+            "joint_top1": 0.23333333333333334,
+            "radius_100km": 0.26666666666666666,
+            "radius_250km": 0.5,
+            "radius_500km": 0.5
+          },
+          {
+            "bird": "Grus leucogeranus_sc_32052779",
+            "transitions": 30,
+            "mean_error_km": 814.4019943348297,
+            "median_error_km": 249.71504920211316,
+            "s1_top1": 0.6,
+            "joint_top1": 0.1,
+            "radius_100km": 0.16666666666666666,
+            "radius_250km": 0.5,
+            "radius_500km": 0.5666666666666667
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34486900",
+            "transitions": 19,
+            "mean_error_km": 1436.8625850461938,
+            "median_error_km": 1211.0953525807718,
+            "s1_top1": 0.10526315789473684,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34558161",
+            "transitions": 19,
+            "mean_error_km": 1433.4596580444847,
+            "median_error_km": 1207.142591839926,
+            "s1_top1": 0.10526315789473684,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.0
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34594059",
+            "transitions": 21,
+            "mean_error_km": 1302.042157937452,
+            "median_error_km": 1207.2036478130788,
+            "s1_top1": 0.09523809523809523,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.047619047619047616
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AD7A3",
+            "transitions": 31,
+            "mean_error_km": 897.9732778545878,
+            "median_error_km": 230.6457131161892,
+            "s1_top1": 0.5161290322580645,
+            "joint_top1": 0.1935483870967742,
+            "radius_100km": 0.1935483870967742,
+            "radius_250km": 0.5161290322580645,
+            "radius_500km": 0.5806451612903226
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AE694",
+            "transitions": 9,
+            "mean_error_km": 856.0646777177351,
+            "median_error_km": 410.77843201978544,
+            "s1_top1": 0.4444444444444444,
+            "joint_top1": 0.2222222222222222,
+            "radius_100km": 0.2222222222222222,
+            "radius_250km": 0.2222222222222222,
+            "radius_500km": 0.5555555555555556
+          }
+        ]
+      },
+      "persistence": {
+        "pooled": {
+          "transitions": 159,
+          "mean_error_km": 153.83774730604728,
+          "median_error_km": 20.116627170503534,
+          "s1_top1": 0.8490566037735849,
+          "joint_top1": 0.6792452830188679,
+          "radius_100km": 0.8427672955974843,
+          "radius_250km": 0.8553459119496856,
+          "radius_500km": 0.8930817610062893
+        },
+        "equal_bird": {
+          "mean_error_km": 144.46325478222792,
+          "median_error_km": 19.255451745349966,
+          "s1_top1": 0.8484348351677966,
+          "joint_top1": 0.6858332467112482,
+          "radius_100km": 0.8464298226364683,
+          "radius_250km": 0.8559536321602778,
+          "radius_500km": 0.9009963464729412
+        },
+        "per_bird": [
+          {
+            "bird": "Grus leucogeranus_sc_31994674",
+            "transitions": 30,
+            "mean_error_km": 231.06012760686417,
+            "median_error_km": 19.8846444393825,
+            "s1_top1": 0.8,
+            "joint_top1": 0.5333333333333333,
+            "radius_100km": 0.7333333333333333,
+            "radius_250km": 0.8,
+            "radius_500km": 0.8666666666666667
+          },
+          {
+            "bird": "Grus leucogeranus_sc_32052779",
+            "transitions": 30,
+            "mean_error_km": 195.65692815470368,
+            "median_error_km": 16.68905805740098,
+            "s1_top1": 0.8333333333333334,
+            "joint_top1": 0.6333333333333333,
+            "radius_100km": 0.8333333333333334,
+            "radius_250km": 0.8333333333333334,
+            "radius_500km": 0.8333333333333334
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34486900",
+            "transitions": 19,
+            "mean_error_km": 73.76221806479249,
+            "median_error_km": 21.009676156944753,
+            "s1_top1": 0.8947368421052632,
+            "joint_top1": 0.631578947368421,
+            "radius_100km": 0.8947368421052632,
+            "radius_250km": 0.8947368421052632,
+            "radius_500km": 0.9473684210526315
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34558161",
+            "transitions": 19,
+            "mean_error_km": 74.99169398002175,
+            "median_error_km": 20.14670238617876,
+            "s1_top1": 0.8421052631578947,
+            "joint_top1": 0.7368421052631579,
+            "radius_100km": 0.8947368421052632,
+            "radius_250km": 0.8947368421052632,
+            "radius_500km": 0.9473684210526315
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34594059",
+            "transitions": 21,
+            "mean_error_km": 46.318451136997254,
+            "median_error_km": 20.102911707201123,
+            "s1_top1": 0.9523809523809523,
+            "joint_top1": 0.8571428571428571,
+            "radius_100km": 0.9523809523809523,
+            "radius_250km": 0.9523809523809523,
+            "radius_500km": 0.9523809523809523
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AD7A3",
+            "transitions": 31,
+            "mean_error_km": 197.93627569527857,
+            "median_error_km": 27.625165420475014,
+            "s1_top1": 0.8387096774193549,
+            "joint_top1": 0.7419354838709677,
+            "radius_100km": 0.8387096774193549,
+            "radius_250km": 0.8387096774193549,
+            "radius_500km": 0.8709677419354839
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AE694",
+            "transitions": 9,
+            "mean_error_km": 191.51708883693752,
+            "median_error_km": 9.33000404986664,
+            "s1_top1": 0.7777777777777778,
+            "joint_top1": 0.6666666666666666,
+            "radius_100km": 0.7777777777777778,
+            "radius_250km": 0.7777777777777778,
+            "radius_500km": 0.8888888888888888
+          }
+        ]
+      },
+      "oracle_s1": {
+        "pooled": {
+          "transitions": 159,
+          "mean_error_km": 373.91843591131845,
+          "median_error_km": 389.5697710156146,
+          "s1_top1": 1.0,
+          "joint_top1": 0.11949685534591195,
+          "radius_100km": 0.22012578616352202,
+          "radius_250km": 0.42138364779874216,
+          "radius_500km": 0.6792452830188679
+        },
+        "equal_bird": {
+          "mean_error_km": 390.07407724379084,
+          "median_error_km": 324.6450715193524,
+          "s1_top1": 1.0,
+          "joint_top1": 0.1117767537122376,
+          "radius_100km": 0.2094914706120139,
+          "radius_250km": 0.3626323874201633,
+          "radius_500km": 0.6713565788511217
+        },
+        "per_bird": [
+          {
+            "bird": "Grus leucogeranus_sc_31994674",
+            "transitions": 30,
+            "mean_error_km": 302.01467694662904,
+            "median_error_km": 218.37823718316034,
+            "s1_top1": 1.0,
+            "joint_top1": 0.23333333333333334,
+            "radius_100km": 0.4,
+            "radius_250km": 0.6333333333333333,
+            "radius_500km": 0.6333333333333333
+          },
+          {
+            "bird": "Grus leucogeranus_sc_32052779",
+            "transitions": 30,
+            "mean_error_km": 369.1236872788064,
+            "median_error_km": 222.69699381128817,
+            "s1_top1": 1.0,
+            "joint_top1": 0.13333333333333333,
+            "radius_100km": 0.2,
+            "radius_250km": 0.5666666666666667,
+            "radius_500km": 0.6333333333333333
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34486900",
+            "transitions": 19,
+            "mean_error_km": 423.22696338366467,
+            "median_error_km": 389.6869539127732,
+            "s1_top1": 1.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.15789473684210525,
+            "radius_250km": 0.15789473684210525,
+            "radius_500km": 0.7368421052631579
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34558161",
+            "transitions": 19,
+            "mean_error_km": 460.73008956293415,
+            "median_error_km": 390.0730559127329,
+            "s1_top1": 1.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.05263157894736842,
+            "radius_250km": 0.10526315789473684,
+            "radius_500km": 0.6842105263157895
+          },
+          {
+            "bird": "Grus leucogeranus_sc_34594059",
+            "transitions": 21,
+            "mean_error_km": 484.817300018466,
+            "median_error_km": 390.0671467373757,
+            "s1_top1": 1.0,
+            "joint_top1": 0.0,
+            "radius_100km": 0.0,
+            "radius_250km": 0.0,
+            "radius_500km": 0.7142857142857143
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AD7A3",
+            "transitions": 31,
+            "mean_error_km": 278.5036665963222,
+            "median_error_km": 214.19551221388508,
+            "s1_top1": 1.0,
+            "joint_top1": 0.1935483870967742,
+            "radius_100km": 0.3225806451612903,
+            "radius_250km": 0.7419354838709677,
+            "radius_500km": 0.7419354838709677
+          },
+          {
+            "bird": "Grus leucogeranus_sc_3864AE694",
+            "transitions": 9,
+            "mean_error_km": 412.1021569197134,
+            "median_error_km": 447.41760086425154,
+            "s1_top1": 1.0,
+            "joint_top1": 0.2222222222222222,
+            "radius_100km": 0.3333333333333333,
+            "radius_250km": 0.3333333333333333,
+            "radius_500km": 0.5555555555555556
+          }
+        ]
+      }
+    },
+    "candidate_s1_recall_pooled": 0.9182389937106918,
+    "oracle_s1_conditional_s2": {
+      "pooled_nll": 4.910206199661027,
+      "pooled_top1": 0.11949685534591195,
+      "equal_bird_nll": 4.9490976196134975,
+      "equal_bird_top1": 0.1117767537122376
+    },
+    "per_bird_conditional": [
+      {
+        "individual-local-identifier": "Grus leucogeranus_sc_31994674",
+        "transitions": 30,
+        "oracle_s1_s2_nll": 4.6098692510189885,
+        "oracle_s1_s2_top1": 0.23333333333333334,
+        "candidate_s1_recall": 0.8333333333333334
+      },
+      {
+        "individual-local-identifier": "Grus leucogeranus_sc_32052779",
+        "transitions": 30,
+        "oracle_s1_s2_nll": 4.5813450466044205,
+        "oracle_s1_s2_top1": 0.13333333333333333,
+        "candidate_s1_recall": 0.9666666666666667
+      },
+      {
+        "individual-local-identifier": "Grus leucogeranus_sc_34486900",
+        "transitions": 19,
+        "oracle_s1_s2_nll": 5.686052526781725,
+        "oracle_s1_s2_top1": 0.0,
+        "candidate_s1_recall": 0.8947368421052632
+      },
+      {
+        "individual-local-identifier": "Grus leucogeranus_sc_34558161",
+        "transitions": 19,
+        "oracle_s1_s2_nll": 5.40777795476873,
+        "oracle_s1_s2_top1": 0.0,
+        "candidate_s1_recall": 0.8947368421052632
+      },
+      {
+        "individual-local-identifier": "Grus leucogeranus_sc_34594059",
+        "transitions": 21,
+        "oracle_s1_s2_nll": 5.618897859893659,
+        "oracle_s1_s2_top1": 0.0,
+        "candidate_s1_recall": 1.0
+      },
+      {
+        "individual-local-identifier": "Grus leucogeranus_sc_3864AD7A3",
+        "transitions": 31,
+        "oracle_s1_s2_nll": 4.434048014824226,
+        "oracle_s1_s2_top1": 0.1935483870967742,
+        "candidate_s1_recall": 0.9032258064516129
+      },
+      {
+        "individual-local-identifier": "Grus leucogeranus_sc_3864AE694",
+        "transitions": 9,
+        "oracle_s1_s2_nll": 4.305692683402734,
+        "oracle_s1_s2_top1": 0.2222222222222222,
+        "candidate_s1_recall": 1.0
+      }
+    ]
+  },
+  "interpretation": {
+    "transformer_used": true,
+    "target_s1_used_by_candidate_decoder": false,
+    "target_s1_used_only_for_oracle_conditional_diagnostic": true,
+    "confirmatory_claim": false
+  },
+  "artifacts": {
+    "protocol": {
+      "path": "configs/grus_transformer_prediction_protocol.json",
+      "bytes": 2864,
+      "sha256": "530b4463733e55f8a793cfc01ca3b224c090f1aae10984a832b0eecfa764b9ad"
+    },
+    "tracking_input": {
+      "path": "data/inference/Grus leucogeranus_sc.csv",
+      "bytes": 3785156,
+      "sha256": "edf5a18578b15448b775f9d7fb616126b231b08aee2d033514b42cc88f490aa5"
+    },
+    "combined_input": {
+      "path": "data/inference/Grus leucogeranus_combined.csv",
+      "bytes": 4003420,
+      "sha256": "3838e1fb138c7bdfb973e229d9327cc89c0e4b7cb53f60cdc2ece70618428d89"
+    },
+    "tokenizer_config": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer_config.json",
+      "bytes": 958,
+      "sha256": "9f912eb2af3e864b8280120d8f07eee4029d48879084c74c0fa3f40b7d874f43"
+    },
+    "tokenizer_weights": {
+      "path": "data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best/spatial_tokenizer.pt",
+      "bytes": 2208,
+      "sha256": "5e935731b3a9f13d1f5b33d5cb940e8c3c4bc3cc62c42cc60a5851b4ab9c0844"
+    },
+    "occurrence_prior": {
+      "path": "data/inference/grus_leucogeranus_transformer_prediction/Grus_leucogeranus_occurrence_only_prior.npz",
+      "bytes": 1629,
+      "sha256": "32859792408148b3e754bad486344276ecfe8392bbae450d5a75328116ad3187"
+    },
+    "predictions": {
+      "path": "data/inference/grus_leucogeranus_transformer_prediction/grus_leucogeranus_transformer_predictions.csv",
+      "bytes": 80790,
+      "sha256": "6b95c2cb1e007b7fdd393d57b2ee93f105267bae84ba0cfc551853682f2b86b5"
+    },
+    "checkpoints": [
+      {
+        "path": "results/m9d_multisource_pretraining/seed_42/all_three/target_finetune/stage_2/best/trajectory_predictor_config.json",
+        "bytes": 450,
+        "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_42/all_three/target_finetune/stage_2/best/trajectory_predictor.pt",
+        "bytes": 14050324,
+        "sha256": "97188768aa31f9c412f03731c27c63573a12915f535c07cadad13c19ee9b8441"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_43/all_three/target_finetune/stage_2/best/trajectory_predictor_config.json",
+        "bytes": 450,
+        "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_43/all_three/target_finetune/stage_2/best/trajectory_predictor.pt",
+        "bytes": 14050324,
+        "sha256": "5133867ba73734c62e9e5c3f253bc6ced69159e4da1ef829db0d2457866fd28a"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_44/all_three/target_finetune/stage_2/best/trajectory_predictor_config.json",
+        "bytes": 450,
+        "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_44/all_three/target_finetune/stage_2/best/trajectory_predictor.pt",
+        "bytes": 14050324,
+        "sha256": "63caf576194f5a2677489584bca780dfd76749b76d3a4724c6de92b528e61a9b"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_45/all_three/target_finetune/stage_2/best/trajectory_predictor_config.json",
+        "bytes": 450,
+        "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_45/all_three/target_finetune/stage_2/best/trajectory_predictor.pt",
+        "bytes": 14050324,
+        "sha256": "dc46ca1f9b8d77cff1169d0fa69406156b5830e33f444a61b25d3bfe02e38ab8"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_46/all_three/target_finetune/stage_2/best/trajectory_predictor_config.json",
+        "bytes": 450,
+        "sha256": "8bc7256e65f02fa5e4789bb5d50c58fcddb958fa33cb1d030dad85e504d24cdb"
+      },
+      {
+        "path": "results/m9d_multisource_pretraining/seed_46/all_three/target_finetune/stage_2/best/trajectory_predictor.pt",
+        "bytes": 14050324,
+        "sha256": "6c156cc994cfcc48f37fa1306ef4b86aeb72914596365817066f6e5107be5c26"
+      }
+    ]
+  }
+}

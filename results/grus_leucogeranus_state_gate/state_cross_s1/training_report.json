@@ -1,0 +1,173 @@
+{
+  "target": "state_cross_s1",
+  "model_type": "linear_logit",
+  "feature_names": [
+    "current_lat_norm",
+    "current_lon_norm",
+    "season_sin",
+    "season_cos",
+    "history_distance_log1p_km",
+    "history_speed_log1p_kmh",
+    "history_bearing_sin",
+    "history_bearing_cos",
+    "history_available",
+    "segment_age_weeks_log1p"
+  ],
+  "training": {
+    "rows": 110,
+    "positive": 16,
+    "negative": 94,
+    "positive_weight": 5.875,
+    "epochs": 500,
+    "best_training_loss": 0.9936134815216064,
+    "final_training_loss": 0.9936807751655579,
+    "seed": 42,
+    "threshold_selection": "training_balanced_accuracy",
+    "selected_training_metrics": {
+      "rows": 110,
+      "positive": 16,
+      "negative": 94,
+      "threshold": 0.4,
+      "accuracy": 0.6454545454545455,
+      "balanced_accuracy": 0.7406914893617021,
+      "precision_move": 0.27450980392156865,
+      "recall_move": 0.875,
+      "f1_move": 0.4179104477611941,
+      "predicted_move_rate": 0.4636363636363636,
+      "log_loss": 0.5837438908490268,
+      "brier": 0.19690658268696012,
+      "confusion": {
+        "tn": 57,
+        "fp": 37,
+        "fn": 2,
+        "tp": 14
+      }
+    }
+  },
+  "baseline": {
+    "training": {
+      "rows": 110,
+      "positive": 16,
+      "negative": 94,
+      "threshold": 0.5,
+      "accuracy": 0.8545454545454545,
+      "balanced_accuracy": 0.5,
+      "precision_move": 0.0,
+      "recall_move": 0.0,
+      "f1_move": 0.0,
+      "predicted_move_rate": 0.0,
+      "log_loss": 2.3444503415714726,
+      "brier": 0.14545454545454545,
+      "confusion": {
+        "tn": 94,
+        "fp": 0,
+        "fn": 16,
+        "tp": 0
+      }
+    },
+    "validation": {
+      "rows": 49,
+      "positive": 8,
+      "negative": 41,
+      "threshold": 0.5,
+      "accuracy": 0.8367346938775511,
+      "balanced_accuracy": 0.5,
+      "precision_move": 0.0,
+      "recall_move": 0.0,
+      "f1_move": 0.0,
+      "predicted_move_rate": 0.0,
+      "log_loss": 2.631525879003575,
+      "brier": 0.16326530612244897,
+      "confusion": {
+        "tn": 41,
+        "fp": 0,
+        "fn": 8,
+        "tp": 0
+      }
+    }
+  },
+  "gate": {
+    "training": {
+      "rows": 110,
+      "positive": 16,
+      "negative": 94,
+      "threshold": 0.4,
+      "accuracy": 0.6454545454545455,
+      "balanced_accuracy": 0.7406914893617021,
+      "precision_move": 0.27450980392156865,
+      "recall_move": 0.875,
+      "f1_move": 0.4179104477611941,
+      "predicted_move_rate": 0.4636363636363636,
+      "log_loss": 0.5837438908490268,
+      "brier": 0.19690658268696012,
+      "confusion": {
+        "tn": 57,
+        "fp": 37,
+        "fn": 2,
+        "tp": 14
+      }
+    },
+    "validation": {
+      "rows": 49,
+      "positive": 8,
+      "negative": 41,
+      "threshold": 0.4,
+      "accuracy": 0.6326530612244898,
+      "balanced_accuracy": 0.6798780487804879,
+      "precision_move": 0.2727272727272727,
+      "recall_move": 0.75,
+      "f1_move": 0.39999999999999997,
+      "predicted_move_rate": 0.4489795918367347,
+      "log_loss": 0.623807284448828,
+      "brier": 0.211872510471983,
+      "confusion": {
+        "tn": 25,
+        "fp": 16,
+        "fn": 2,
+        "tp": 6
+      }
+    }
+  },
+  "per_bird_validation": {
+    "Grus leucogeranus_sc_32052779": {
+      "rows": 30,
+      "positive": 5,
+      "negative": 25,
+      "threshold": 0.4,
+      "accuracy": 0.6333333333333333,
+      "balanced_accuracy": 0.7,
+      "precision_move": 0.2857142857142857,
+      "recall_move": 0.8,
+      "f1_move": 0.4210526315789473,
+      "predicted_move_rate": 0.4666666666666667,
+      "log_loss": 0.6382249581317107,
+      "brier": 0.21519885787418655,
+      "confusion": {
+        "tn": 15,
+        "fp": 10,
+        "fn": 1,
+        "tp": 4
+      }
+    },
+    "Grus leucogeranus_sc_34558161": {
+      "rows": 19,
+      "positive": 3,
+      "negative": 16,
+      "threshold": 0.4,
+      "accuracy": 0.631578947368421,
+      "balanced_accuracy": 0.6458333333333333,
+      "precision_move": 0.25,
+      "recall_move": 0.6666666666666666,
+      "f1_move": 0.36363636363636365,
+      "predicted_move_rate": 0.42105263157894735,
+      "log_loss": 0.6010425365284869,
+      "brier": 0.20662038299481947,
+      "confusion": {
+        "tn": 10,
+        "fp": 6,
+        "fn": 1,
+        "tp": 2
+      }
+    }
+  }
+}

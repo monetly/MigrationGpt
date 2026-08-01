@@ -1,0 +1,59 @@
+{
+  "species": "Grus leucogeranus",
+  "species_chinese": "白鹤",
+  "birds_evaluated": 7,
+  "total_prediction_steps": 170,
+  "overall_mean_error_km": 584.8931054123148,
+  "overall_median_error_km": 583.0196254802202,
+  "per_bird_summary": [
+    {
+      "bird_id": "Grus leucogeranus_sc_3864AD7A3",
+      "weeks_count": 32,
+      "mean_error_km": 571.2677933184954,
+      "median_error_km": 572.38224471225,
+      "final_error_km": 563.3982015658054
+    },
+    {
+      "bird_id": "Grus leucogeranus_sc_32052779",
+      "weeks_count": 31,
+      "mean_error_km": 482.0087950548498,
+      "median_error_km": 482.4773045634922,
+      "final_error_km": 350.96548834755976
+    },
+    {
+      "bird_id": "Grus leucogeranus_sc_3864AE694",
+      "weeks_count": 12,
+      "mean_error_km": 607.328515889293,
+      "median_error_km": 513.914409463563,
+      "final_error_km": 367.89115800791393
+    },
+    {
+      "bird_id": "Grus leucogeranus_sc_34486900",
+      "weeks_count": 21,
+      "mean_error_km": 628.304605663366,
+      "median_error_km": 600.5912603516903,
+      "final_error_km": 478.9889705801403
+    },
+    {
+      "bird_id": "Grus leucogeranus_sc_34558161",
+      "weeks_count": 21,
+      "mean_error_km": 651.6754100134362,
+      "median_error_km": 670.4654738184975,
+      "final_error_km": 570.4293208374439
+    },
+    {
+      "bird_id": "Grus leucogeranus_sc_31994674",
+      "weeks_count": 31,
+      "mean_error_km": 584.2064293339176,
+      "median_error_km": 583.1065546597488,
+      "final_error_km": 588.729721100432
+    },
+    {
+      "bird_id": "Grus leucogeranus_sc_34594059",
+      "weeks_count": 22,
+      "mean_error_km": 633.2301844529767,
+      "median_error_km": 682.832472670188,
+      "final_error_km": 369.43764112994154
+    }
+  ]
+}

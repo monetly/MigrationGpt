@@ -1,0 +1,44 @@
+{
+  "species": "Grus leucogeranus",
+  "species_chinese": "白鹤",
+  "total_tracking_steps": 170,
+  "birds_count": 7,
+  "tokenizer_bounds": {
+    "lat_min": 15.831004,
+    "lat_max": 70.31673,
+    "lon_min": 86.5979,
+    "lon_max": 146.79657
+  },
+  "strategies": {
+    "oracle_s1_oracle_s2_lower_bound": {
+      "s2_top1_accuracy": 1.0,
+      "mean_error_km": 7.853409290313721,
+      "median_error_km": 8.608207702636719,
+      "p25_error_km": 4.766762733459473,
+      "p75_error_km": 11.100574493408203,
+      "p95_error_km": 12.058025360107422,
+      "min_error_km": 0.5223961472511292,
+      "max_error_km": 16.353343963623047
+    },
+    "oracle_s1_center_s2": {
+      "s2_top1_accuracy": 0.0,
+      "mean_error_km": 128.420654296875,
+      "median_error_km": 144.0345001220703,
+      "p25_error_km": 93.87503814697266,
+      "p75_error_km": 167.16802978515625,
+      "p95_error_km": 189.73721313476562,
+      "min_error_km": 37.15516662597656,
+      "max_error_km": 278.1585693359375
+    },
+    "oracle_s1_persistence_s2": {
+      "s2_top1_accuracy": 0.047058823529411764,
+      "mean_error_km": 110.09636688232422,
+      "median_error_km": 81.56046295166016,
+      "p25_error_km": 30.732524871826172,
+      "p75_error_km": 178.98223876953125,
+      "p95_error_km": 249.26904296875,
+      "min_error_km": 1.3213796615600586,
+      "max_error_km": 516.0010375976562
+    }
+  }
+}

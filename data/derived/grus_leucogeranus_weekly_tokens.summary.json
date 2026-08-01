@@ -1,0 +1,41 @@
+{
+  "created_at": "2026-08-01T11:10:27.071464+00:00",
+  "species": "Grus leucogeranus",
+  "tracking_input": "/home/liuxh/opensource/MigrationGpt/data/inference/Grus leucogeranus_sc.csv",
+  "tokenizer": "/home/liuxh/opensource/MigrationGpt/data/external/birdflow/rebuild_baleag_2023_150km/geographic_tokenizer/best",
+  "output": "/home/liuxh/opensource/MigrationGpt/data/derived/grus_leucogeranus_weekly_tokens.csv",
+  "rows": 170,
+  "birds": [
+    "Grus leucogeranus_sc_31994674",
+    "Grus leucogeranus_sc_32052779",
+    "Grus leucogeranus_sc_34486900",
+    "Grus leucogeranus_sc_34558161",
+    "Grus leucogeranus_sc_34594059",
+    "Grus leucogeranus_sc_3864AD7A3",
+    "Grus leucogeranus_sc_3864AE694"
+  ],
+  "bird_count": 7,
+  "segments": [
+    "Grus leucogeranus_sc_31994674::segment-0",
+    "Grus leucogeranus_sc_32052779::segment-0",
+    "Grus leucogeranus_sc_34486900::segment-0",
+    "Grus leucogeranus_sc_34486900::segment-1",
+    "Grus leucogeranus_sc_34558161::segment-0",
+    "Grus leucogeranus_sc_34558161::segment-1",
+    "Grus leucogeranus_sc_34594059::segment-0",
+    "Grus leucogeranus_sc_3864AD7A3::segment-0",
+    "Grus leucogeranus_sc_3864AE694::segment-0",
+    "Grus leucogeranus_sc_3864AE694::segment-1",
+    "Grus leucogeranus_sc_3864AE694::segment-2"
+  ],
+  "segment_count": 11,
+  "weekly_nodes_by_bird": {
+    "Grus leucogeranus_sc_31994674": 31,
+    "Grus leucogeranus_sc_32052779": 31,
+    "Grus leucogeranus_sc_34486900": 21,
+    "Grus leucogeranus_sc_34558161": 21,
+    "Grus leucogeranus_sc_34594059": 22,
+    "Grus leucogeranus_sc_3864AD7A3": 32,
+    "Grus leucogeranus_sc_3864AE694": 12
+  }
+}

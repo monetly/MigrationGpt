@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "experiment": "grus_leucogeranus_state_definitions",
+  "species": "Grus leucogeranus",
+  "source_weekly_tokens": "data/derived/grus_leucogeranus_weekly_tokens.csv",
+  "split_protocol": "configs/grus_individual_split_adaptation_protocol.json",
+  "grain": "one adjacent weekly transition within one bird and one trajectory segment",
+  "definitions": {
+    "cross_s1": {
+      "label": "move if target spatial_coarse_id != current spatial_coarse_id",
+      "threshold": null,
+      "purpose": "coarse routing state aligned with the Transformer S1 decoder"
+    },
+    "geo250": {
+      "label": "move if next weekly haversine displacement > 250 km",
+      "threshold_km": 250.0,
+      "purpose": "behavioral movement state independent of tokenizer cell boundaries"
+    }
+  },
+  "leakage_rule": "labels use the next weekly observation only as the outcome; model features must be built from current and prior observations",
+  "outputs": {
+    "transition_csv": "data/derived/grus_leucogeranus_state_transitions.csv",
+    "summary_json": "data/derived/grus_leucogeranus_state_transitions.summary.json"
+  }
+}
